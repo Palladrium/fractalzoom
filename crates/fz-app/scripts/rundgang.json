@@ -1,0 +1,32 @@
+{
+  "window": [1280, 800],
+  "actions": [
+    {"do": "log", "text": "Rundgang: alle Reiter und Dialoge bei 1280×800"},
+    {"do": "wait_done", "timeout_ms": 60000},
+    {"do": "screenshot", "file": "01-start-hinweis.png"},
+    {"do": "hint", "show": false},
+    {"do": "tab", "name": "fraktale"},
+    {"do": "wait_done", "timeout_ms": 90000},
+    {"do": "screenshot", "file": "02-fraktale.png"},
+    {"do": "tab", "name": "farben"},
+    {"do": "wait_ms", "ms": 300},
+    {"do": "screenshot", "file": "03-farben.png"},
+    {"do": "tab", "name": "orte"},
+    {"do": "wait_done", "timeout_ms": 90000},
+    {"do": "screenshot", "file": "04-orte.png"},
+    {"do": "tab", "name": "ansicht"},
+    {"do": "screenshot", "file": "05-ansicht.png"},
+    {"do": "dialog", "name": "export"},
+    {"do": "screenshot", "file": "06-export.png"},
+    {"do": "dialog", "name": "settings"},
+    {"do": "screenshot", "file": "07-einstellungen.png"},
+    {"do": "dialog", "name": "help"},
+    {"do": "screenshot", "file": "08-hilfe.png"},
+    {"do": "dialog", "name": "none"},
+    {"do": "dialog", "name": "fractal_menu"},
+    {"do": "wait_ms", "ms": 200},
+    {"do": "screenshot", "file": "09-fraktalmenue.png"},
+    {"do": "dialog", "name": "none"},
+    {"do": "quit"}
+  ]
+}

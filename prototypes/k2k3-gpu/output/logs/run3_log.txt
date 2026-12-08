@@ -1,0 +1,141 @@
+[gpu] Backends(DX12): Adapter ["AMD Radeon(TM) Graphics", "NVIDIA GeForce RTX 3060", "Microsoft Basic Render Driver"]
+[gpu] öffne Gerät auf 'NVIDIA GeForce RTX 3060' (Dx12, Treiber 32.0.15.6094 )
+[gpu] Selbsttest: fma fused 1/65536 -> dfexp nutzt Dekker-Produkt; two_sum geschützt 65536/65536
+[szene] s1e12 Zoom 1e12 800×450: 103 Bit, Referenz 998 It. (Period) in 0.00 s, Pixelabstand 2^-46.7
+[wahrheit] s1e12 360000 Pixel, Methode plain, aus Cache
+[probe] nvidia-dx12 f32 64×64: 4 Submits, GPU 0.6 ms (max Submit 0.38 ms), 14.80 Mrd. It/s
+[bench] nvidia-dx12 s1e12 f32: 80.02 Mrd. It/s, GPU 9 ms, 7 Submits; 360000 Pixel: anderes n 36169 (10.047 %), davon |Δn|>1/innen↔außen 26811, max |Δn| innen↔außen; |Δμ| Mittel 6.49e0, p50 1.48e-4, p99 1.88e2, max 2.40e3; |Δμ|>0,01: 20.755 %, >0,1: 12.808 %, >1: 8.015 %
+[probe] nvidia-dx12 f32r 64×64: 4 Submits, GPU 1.4 ms (max Submit 0.89 ms), 6.51 Mrd. It/s
+[bench] nvidia-dx12 s1e12 f32r: 41.45 Mrd. It/s, GPU 18 ms, 7 Submits; 360000 Pixel: anderes n 36224 (10.062 %), davon |Δn|>1/innen↔außen 26781, max |Δn| innen↔außen; |Δμ| Mittel 6.54e0, p50 1.49e-4, p99 1.90e2, max 2.36e3; |Δμ|>0,01: 20.778 %, >0,1: 12.802 %, >1: 8.012 %
+[probe] nvidia-dx12 fexp 64×64: 4 Submits, GPU 1.8 ms (max Submit 1.17 ms), 5.08 Mrd. It/s
+[bench] nvidia-dx12 s1e12 fexp: 22.18 Mrd. It/s, GPU 33 ms, 9 Submits; 360000 Pixel: anderes n 36224 (10.062 %), davon |Δn|>1/innen↔außen 26781, max |Δn| innen↔außen; |Δμ| Mittel 6.54e0, p50 1.49e-4, p99 1.90e2, max 2.36e3; |Δμ|>0,01: 20.778 %, >0,1: 12.802 %, >1: 8.012 %
+[probe] nvidia-dx12 dfexp 64×64: 4 Submits, GPU 2.9 ms (max Submit 1.82 ms), 3.15 Mrd. It/s
+[bench] nvidia-dx12 s1e12 dfexp: 10.11 Mrd. It/s, GPU 73 ms, 11 Submits; 360000 Pixel: anderes n 1728 (0.480 %), davon |Δn|>1/innen↔außen 1272, max |Δn| innen↔außen; |Δμ| Mittel 3.10e-1, p50 5.96e-8, p99 9.15e-3, max 9.86e2; |Δμ|>0,01: 0.980 %, >0,1: 0.607 %, >1: 0.383 %
+[bench] nvidia-dx12 s1e12 f64: SHADER_F64 fehlt
+[bench] Chaos-Test für 39401 Pixel: 0.3 s
+[szene] m1e30 Zoom 1e30 800×450: 163 Bit, Referenz 3087 It. (Period) in 0.01 s, Pixelabstand 2^-106.5
+[wahrheit] m1e30 360000 Pixel, Methode plain, aus Cache
+[probe] nvidia-dx12 f32 64×64: 6 Submits, GPU 11.1 ms (max Submit 5.80 ms), 12.01 Mrd. It/s
+[bench] nvidia-dx12 m1e30 f32: 78.26 Mrd. It/s, GPU 68 ms, 13 Submits; 360000 Pixel: anderes n 91774 (25.493 %), davon |Δn|>1/innen↔außen 69277, max |Δn| 9008; |Δμ| Mittel 1.88e1, p50 9.88e-3, p99 3.21e2, max 9.01e3; |Δμ|>0,01: 49.901 %, >0,1: 32.245 %, >1: 20.657 %
+[probe] nvidia-dx12 f32r 64×64: 6 Submits, GPU 27.0 ms (max Submit 14.29 ms), 4.95 Mrd. It/s
+[bench] nvidia-dx12 m1e30 f32r: 40.93 Mrd. It/s, GPU 131 ms, 16 Submits; 360000 Pixel: anderes n 91807 (25.502 %), davon |Δn|>1/innen↔außen 69435, max |Δn| innen↔außen; |Δμ| Mittel 1.89e1, p50 9.91e-3, p99 3.20e2, max 9.01e3; |Δμ|>0,01: 49.923 %, >0,1: 32.294 %, >1: 20.669 %
+[probe] nvidia-dx12 fexp 64×64: 7 Submits, GPU 33.2 ms (max Submit 13.25 ms), 4.02 Mrd. It/s
+[bench] nvidia-dx12 m1e30 fexp: 22.05 Mrd. It/s, GPU 243 ms, 23 Submits; 360000 Pixel: anderes n 91807 (25.502 %), davon |Δn|>1/innen↔außen 69435, max |Δn| innen↔außen; |Δμ| Mittel 1.89e1, p50 9.91e-3, p99 3.20e2, max 9.01e3; |Δμ|>0,01: 49.923 %, >0,1: 32.294 %, >1: 20.669 %
+[probe] nvidia-dx12 dfexp 64×64: 8 Submits, GPU 56.3 ms (max Submit 15.59 ms), 2.37 Mrd. It/s
+[bench] nvidia-dx12 m1e30 dfexp: 10.38 Mrd. It/s, GPU 516 ms, 41 Submits; 360000 Pixel: anderes n 5247 (1.458 %), davon |Δn|>1/innen↔außen 3873, max |Δn| 2614; |Δμ| Mittel 9.34e-1, p50 1.12e-7, p99 2.22e0, max 2.61e3; |Δμ|>0,01: 3.006 %, >0,1: 1.844 %, >1: 1.164 %
+[bench] nvidia-dx12 m1e30 f64: SHADER_F64 fehlt
+[bench] Chaos-Test für 97192 Pixel: 4.1 s
+[szene] m4e40 Zoom 4e40 800×450: 198 Bit, Referenz 5060 It. (Period) in 0.01 s, Pixelabstand 2^-141.7
+[wahrheit] m4e40 360000 Pixel, Methode plain, aus Cache
+[bench] nvidia-dx12 m4e40 f32: Pixelabstand 2^-142 unter dem Bereich von f32
+[probe] nvidia-dx12 f32r 64×64: 21 Submits, GPU 257.1 ms (max Submit 17.09 ms), 2.60 Mrd. It/s
+[bench] nvidia-dx12 m4e40 f32r: 43.85 Mrd. It/s, GPU 268 ms, 25 Submits; 360000 Pixel: anderes n 117793 (32.720 %), davon |Δn|>1/innen↔außen 89789, max |Δn| innen↔außen; |Δμ| Mittel 2.64e1, p50 3.58e-2, p99 3.91e2, max 8.22e3; |Δμ|>0,01: 62.489 %, >0,1: 41.423 %, >1: 26.996 %
+[probe] nvidia-dx12 fexp 64×64: 9 Submits, GPU 66.1 ms (max Submit 15.74 ms), 10.14 Mrd. It/s
+[bench] nvidia-dx12 m4e40 fexp: 23.48 Mrd. It/s, GPU 501 ms, 40 Submits; 360000 Pixel: anderes n 117793 (32.720 %), davon |Δn|>1/innen↔außen 89789, max |Δn| innen↔außen; |Δμ| Mittel 2.64e1, p50 3.58e-2, p99 3.91e2, max 8.22e3; |Δμ|>0,01: 62.489 %, >0,1: 41.423 %, >1: 26.996 %
+[probe] nvidia-dx12 dfexp 64×64: 11 Submits, GPU 108.8 ms (max Submit 15.71 ms), 6.16 Mrd. It/s
+[bench] nvidia-dx12 m4e40 dfexp: 10.82 Mrd. It/s, GPU 1086 ms, 77 Submits; 360000 Pixel: anderes n 7166 (1.991 %), davon |Δn|>1/innen↔außen 5340, max |Δn| 3136; |Δμ| Mittel 1.32e0, p50 1.19e-7, p99 2.21e1, max 3.14e3; |Δμ|>0,01: 4.097 %, >0,1: 2.572 %, >1: 1.605 %
+[bench] nvidia-dx12 m4e40 f64: SHADER_F64 fehlt
+[bench] Chaos-Test für 117798 Pixel: 10.2 s
+[szene] m1e97 Zoom 1e97 800×450: 386 Bit, Referenz 20353 It. (Period) in 0.04 s, Pixelabstand 2^-329.0
+[wahrheit] m1e97 120000 Pixel, Methode plain, aus Cache
+[bench] nvidia-dx12 m1e97 f32: Pixelabstand 2^-329 unter dem Bereich von f32
+[probe] nvidia-dx12 f32r 64×64: 36 Submits, GPU 490.7 ms (max Submit 17.02 ms), 5.98 Mrd. It/s
+[bench] nvidia-dx12 m1e97 f32r: 31.18 Mrd. It/s, GPU 587 ms, 44 Submits; 120000 Pixel: anderes n 62658 (52.215 %), davon |Δn|>1/innen↔außen 49065, max |Δn| innen↔außen; |Δμ| Mittel 5.21e1, p50 4.66e-1, p99 7.55e2, max 3.41e4; |Δμ|>0,01: 89.498 %, >0,1: 64.890 %, >1: 43.860 %
+[probe] nvidia-dx12 fexp 64×64: 26 Submits, GPU 332.0 ms (max Submit 15.83 ms), 8.84 Mrd. It/s
+[bench] nvidia-dx12 m1e97 fexp: 18.87 Mrd. It/s, GPU 970 ms, 69 Submits; 120000 Pixel: anderes n 62658 (52.215 %), davon |Δn|>1/innen↔außen 49065, max |Δn| innen↔außen; |Δμ| Mittel 5.21e1, p50 4.66e-1, p99 7.55e2, max 3.41e4; |Δμ|>0,01: 89.498 %, >0,1: 64.890 %, >1: 43.860 %
+[probe] nvidia-dx12 dfexp 64×64: 38 Submits, GPU 531.4 ms (max Submit 15.80 ms), 5.52 Mrd. It/s
+[bench] nvidia-dx12 m1e97 dfexp: 9.42 Mrd. It/s, GPU 1943 ms, 132 Submits; 120000 Pixel: anderes n 3452 (2.877 %), davon |Δn|>1/innen↔außen 2619, max |Δn| 2571; |Δμ| Mittel 1.96e0, p50 2.98e-7, p99 5.41e1, max 2.57e3; |Δμ|>0,01: 6.099 %, >0,1: 3.759 %, >1: 2.363 %
+[bench] nvidia-dx12 m1e97 f64: SHADER_F64 fehlt
+[bench] Chaos-Test für 62660 Pixel: 25.4 s
+[szene] m2e333 Zoom 2e333 800×450: 1171 Bit, Referenz 162952 It. (Period) in 0.40 s, Pixelabstand 2^-1114.0
+[wahrheit] m2e333 360000 Pixel, Methode bla53, aus Cache
+[bench] nvidia-dx12 m2e333 f32: Pixelabstand 2^-1114 unter dem Bereich von f32
+[probe] nvidia-dx12 f32r 64×64: 40 Submits, GPU 563.6 ms (max Submit 15.72 ms), 0.00 Mrd. It/s
+[bench] nvidia-dx12 m2e333 f32r: 48.11 Mrd. It/s, GPU 10841 ms, 700 Submits; 360000 Pixel: anderes n 326449 (90.680 %), davon |Δn|>1/innen↔außen 289904, max |Δn| innen↔außen; |Δμ| Mittel 1.78e2, p50 3.68e1, p99 2.14e3, max 3.55e5; |Δμ|>0,01: 99.796 %, >0,1: 98.010 %, >1: 84.752 %
+[probe] nvidia-dx12 fexp 64×64: 40 Submits, GPU 564.4 ms (max Submit 15.74 ms), 0.00 Mrd. It/s
+[bench] nvidia-dx12 m2e333 fexp: 24.53 Mrd. It/s, GPU 21261 ms, 1365 Submits; 360000 Pixel: anderes n 326506 (90.696 %), davon |Δn|>1/innen↔außen 289883, max |Δn| innen↔außen; |Δμ| Mittel 1.77e2, p50 3.67e1, p99 2.13e3, max 3.82e5; |Δμ|>0,01: 99.805 %, >0,1: 98.005 %, >1: 84.752 %
+[probe] nvidia-dx12 dfexp 64×64: 40 Submits, GPU 575.2 ms (max Submit 15.79 ms), 0.00 Mrd. It/s
+[bench] nvidia-dx12 m2e333 dfexp: 11.25 Mrd. It/s, GPU 46368 ms, 2968 Submits; 360000 Pixel: anderes n 19419 (5.394 %), davon |Δn|>1/innen↔außen 14366, max |Δn| 3534; |Δμ| Mittel 3.50e0, p50 4.77e-6, p99 1.18e2, max 3.53e3; |Δμ|>0,01: 11.198 %, >0,1: 6.936 %, >1: 4.327 %
+[bench] nvidia-dx12 m2e333 f64: Pixelabstand 2^-1114 unter dem Bereich von f64
+[bench] Chaos-Test für 327787 Pixel: 35.8 s
+[szene] m4e755 Zoom 4e755 400×225: 2574 Bit, Referenz 651855 It. (Period) in 2.93 s, Pixelabstand 2^-2515.9
+[wahrheit] m4e755 90000 Pixel, Methode bla53, aus Cache
+[bench] nvidia-dx12 m4e755 f32: Pixelabstand 2^-2516 unter dem Bereich von f32
+[probe] nvidia-dx12 f32r 64×64: 40 Submits, GPU 552.5 ms (max Submit 15.74 ms), 0.00 Mrd. It/s
+[bench] nvidia-dx12 m4e755 f32r: 36.62 Mrd. It/s, GPU 16382 ms, 1053 Submits; 90000 Pixel: anderes n 88618 (98.464 %), davon |Δn|>1/innen↔außen 87340, max |Δn| innen↔außen; |Δμ| Mittel 6.09e2, p50 9.40e1, p99 3.62e3, max 1.09e6; |Δμ|>0,01: 99.984 %, >0,1: 99.857 %, >1: 98.570 %
+[probe] nvidia-dx12 fexp 64×64: 40 Submits, GPU 564.9 ms (max Submit 15.76 ms), 0.00 Mrd. It/s
+[bench] nvidia-dx12 m4e755 fexp: 20.70 Mrd. It/s, GPU 28981 ms, 1857 Submits; 90000 Pixel: anderes n 88590 (98.433 %), davon |Δn|>1/innen↔außen 87303, max |Δn| innen↔außen; |Δμ| Mittel 6.04e2, p50 9.44e1, p99 3.63e3, max 1.11e6; |Δμ|>0,01: 99.981 %, >0,1: 99.861 %, >1: 98.527 %
+[probe] nvidia-dx12 dfexp 64×64: 40 Submits, GPU 575.6 ms (max Submit 15.74 ms), 0.00 Mrd. It/s
+[bench] nvidia-dx12 m4e755 dfexp: 10.02 Mrd. It/s, GPU 59892 ms, 3842 Submits; 90000 Pixel: anderes n 7463 (8.292 %), davon |Δn|>1/innen↔außen 5534, max |Δn| 3674; |Δμ| Mittel 5.58e0, p50 3.60e-5, p99 1.69e2, max 3.67e3; |Δμ|>0,01: 16.842 %, >0,1: 10.581 %, >1: 6.639 %
+[bench] nvidia-dx12 m4e755 f64: Pixelabstand 2^-2516 unter dem Bereich von f64
+[bench] Chaos-Test für 88832 Pixel: 11.0 s
+[szene] m1e1135 Zoom 1e1135 400×225: 3834 Bit, Referenz 1303804 It. (Period) in 8.61 s, Pixelabstand 2^-3776.2
+[wahrheit] m1e1135 90000 Pixel, Methode bla53, aus Cache
+[bench] nvidia-dx12 m1e1135 f32: Pixelabstand 2^-3776 unter dem Bereich von f32
+[probe] nvidia-dx12 f32r 64×64: 40 Submits, GPU 551.7 ms (max Submit 15.74 ms), 0.00 Mrd. It/s
+[bench] nvidia-dx12 m1e1135 f32r: 33.60 Mrd. It/s, GPU 37010 ms, 2411 Submits; 90000 Pixel: anderes n 89290 (99.211 %), davon |Δn|>1/innen↔außen 88795, max |Δn| innen↔außen; |Δμ| Mittel 2.24e3, p50 1.77e2, p99 5.10e3, max 1.28e7; |Δμ|>0,01: 99.997 %, >0,1: 99.954 %, >1: 99.428 %
+[probe] nvidia-dx12 fexp 64×64: 40 Submits, GPU 553.6 ms (max Submit 15.74 ms), 0.00 Mrd. It/s
+[bench] nvidia-dx12 m1e1135 fexp: 19.53 Mrd. It/s, GPU 63649 ms, 4109 Submits; 90000 Pixel: anderes n 89323 (99.248 %), davon |Δn|>1/innen↔außen 88830, max |Δn| innen↔außen; |Δμ| Mittel 2.20e3, p50 1.76e2, p99 5.10e3, max 9.41e6; |Δμ|>0,01: 99.997 %, >0,1: 99.952 %, >1: 99.461 %
+[probe] nvidia-dx12 dfexp 64×64: 40 Submits, GPU 570.8 ms (max Submit 15.79 ms), 0.00 Mrd. It/s
+[bench] nvidia-dx12 m1e1135 dfexp: 9.66 Mrd. It/s, GPU 128685 ms, 8286 Submits; 90000 Pixel: anderes n 8683 (9.648 %), davon |Δn|>1/innen↔außen 6442, max |Δn| 3767; |Δμ| Mittel 6.86e0, p50 7.79e-5, p99 1.95e2, max 3.77e3; |Δμ|>0,01: 19.757 %, >0,1: 12.339 %, >1: 7.705 %
+[bench] nvidia-dx12 m1e1135 f64: Pixelabstand 2^-3776 unter dem Bereich von f64
+[bench] Chaos-Test für 89480 Pixel: 11.3 s
+[szene] m4e40 Zoom 1e33 400×225: 173 Bit, Referenz 5060 It. (Period) in 0.01 s, Pixelabstand 2^-115.4
+[wahrheit] m4e40 90000 Pixel, Methode plain, aus Cache
+[probe] nvidia-dx12 f32 64×64: 5 Submits, GPU 17.9 ms (max Submit 6.67 ms), 2.67 Mrd. It/s
+[bench] nvidia-dx12 m4e40 f32: 9.40 Mrd. It/s, GPU 109 ms, 13 Submits; 90000 Pixel: anderes n 20433 (22.703 %), davon |Δn|>1/innen↔außen 15441, max |Δn| 4622; |Δμ| Mittel 1.67e1, p50 5.22e-3, p99 2.99e2, max 4.62e3; |Δμ|>0,01: 44.331 %, >0,1: 28.772 %, >1: 18.392 %
+[probe] nvidia-dx12 f32r 64×64: 6 Submits, GPU 38.9 ms (max Submit 13.70 ms), 1.23 Mrd. It/s
+[bench] nvidia-dx12 m4e40 f32r: 29.89 Mrd. It/s, GPU 34 ms, 8 Submits; 90000 Pixel: anderes n 20539 (22.821 %), davon |Δn|>1/innen↔außen 15531, max |Δn| 4847; |Δμ| Mittel 1.72e1, p50 5.24e-3, p99 3.02e2, max 4.85e3; |Δμ|>0,01: 44.417 %, >0,1: 28.811 %, >1: 18.432 %
+[bench] Chaos-Test für 21894 Pixel: 0.7 s
+[szene] m4e40 Zoom 1e35 400×225: 180 Bit, Referenz 5060 It. (Period) in 0.01 s, Pixelabstand 2^-122.1
+[wahrheit] m4e40 90000 Pixel, Methode plain, aus Cache
+[probe] nvidia-dx12 f32 64×64: 5 Submits, GPU 2.4 ms (max Submit 1.52 ms), 24.77 Mrd. It/s
+[bench] nvidia-dx12 m4e40 f32: 83.87 Mrd. It/s, GPU 14 ms, 7 Submits; 90000 Pixel: anderes n 16230 (18.033 %), davon |Δn|>1/innen↔außen 12124, max |Δn| 4025; |Δμ| Mittel 1.28e1, p50 1.71e-3, p99 2.70e2, max 4.02e3; |Δμ|>0,01: 35.538 %, >0,1: 22.712 %, >1: 14.454 %
+[probe] nvidia-dx12 f32r 64×64: 5 Submits, GPU 6.0 ms (max Submit 3.44 ms), 9.87 Mrd. It/s
+[bench] nvidia-dx12 m4e40 f32r: 43.81 Mrd. It/s, GPU 28 ms, 8 Submits; 90000 Pixel: anderes n 14613 (16.237 %), davon |Δn|>1/innen↔außen 10867, max |Δn| 4063; |Δμ| Mittel 1.12e1, p50 1.15e-3, p99 2.54e2, max 4.06e3; |Δμ|>0,01: 32.459 %, >0,1: 20.461 %, >1: 12.979 %
+[bench] Chaos-Test für 17090 Pixel: 0.7 s
+[szene] m4e40 Zoom 5e35 400×225: 182 Bit, Referenz 5060 It. (Period) in 0.01 s, Pixelabstand 2^-124.4
+[wahrheit] m4e40 90000 Pixel, Methode plain, aus Cache
+[probe] nvidia-dx12 f32 64×64: 7 Submits, GPU 20.9 ms (max Submit 10.43 ms), 3.01 Mrd. It/s
+[bench] nvidia-dx12 m4e40 f32: 38.35 Mrd. It/s, GPU 34 ms, 10 Submits; 90000 Pixel: anderes n 31410 (34.900 %), davon |Δn|>1/innen↔außen 23937, max |Δn| innen↔außen; |Δμ| Mittel 2.80e1, p50 4.62e-2, p99 4.03e2, max 5.20e3; |Δμ|>0,01: 64.471 %, >0,1: 43.580 %, >1: 28.442 %
+[probe] nvidia-dx12 f32r 64×64: 5 Submits, GPU 5.3 ms (max Submit 3.46 ms), 11.82 Mrd. It/s
+[bench] nvidia-dx12 m4e40 f32r: 43.75 Mrd. It/s, GPU 30 ms, 8 Submits; 90000 Pixel: anderes n 19959 (22.177 %), davon |Δn|>1/innen↔außen 14992, max |Δn| 6342; |Δμ| Mittel 1.59e1, p50 4.79e-3, p99 3.01e2, max 6.34e3; |Δμ|>0,01: 43.743 %, >0,1: 28.143 %, >1: 17.894 %
+[bench] Chaos-Test für 32161 Pixel: 1.4 s
+[szene] m4e40 Zoom 1e36 400×225: 183 Bit, Referenz 5060 It. (Period) in 0.01 s, Pixelabstand 2^-125.4
+[wahrheit] m4e40 90000 Pixel, Methode plain, aus Cache
+[probe] nvidia-dx12 f32 64×64: 7 Submits, GPU 43.3 ms (max Submit 15.37 ms), 1.48 Mrd. It/s
+[bench] nvidia-dx12 m4e40 f32: 19.55 Mrd. It/s, GPU 69 ms, 12 Submits; 90000 Pixel: anderes n 39723 (44.137 %), davon |Δn|>1/innen↔außen 30825, max |Δn| innen↔außen; |Δμ| Mittel 4.05e1, p50 1.73e-1, p99 5.54e2, max 6.17e3; |Δμ|>0,01: 78.089 %, >0,1: 54.919 %, >1: 36.545 %
+[probe] nvidia-dx12 f32r 64×64: 5 Submits, GPU 11.7 ms (max Submit 6.54 ms), 5.42 Mrd. It/s
+[bench] nvidia-dx12 m4e40 f32r: 22.86 Mrd. It/s, GPU 59 ms, 10 Submits; 90000 Pixel: anderes n 20268 (22.520 %), davon |Δn|>1/innen↔außen 15297, max |Δn| 5223; |Δμ| Mittel 1.69e1, p50 5.12e-3, p99 3.08e2, max 5.22e3; |Δμ|>0,01: 44.207 %, >0,1: 28.400 %, >1: 18.209 %
+[bench] Chaos-Test für 40201 Pixel: 1.7 s
+[szene] m4e40 Zoom 1.4e36 400×225: 184 Bit, Referenz 5060 It. (Period) in 0.01 s, Pixelabstand 2^-125.9
+[wahrheit] m4e40 90000 Pixel, Methode plain, aus Cache
+[probe] nvidia-dx12 f32 64×64: 7 Submits, GPU 29.9 ms (max Submit 14.86 ms), 2.24 Mrd. It/s
+[bench] nvidia-dx12 m4e40 f32: 27.56 Mrd. It/s, GPU 50 ms, 11 Submits; 90000 Pixel: anderes n 41993 (46.659 %), davon |Δn|>1/innen↔außen 32606, max |Δn| innen↔außen; |Δμ| Mittel 4.26e1, p50 2.31e-1, p99 6.03e2, max 6.31e3; |Δμ|>0,01: 80.754 %, >0,1: 57.532 %, >1: 38.659 %
+[probe] nvidia-dx12 f32r 64×64: 5 Submits, GPU 8.5 ms (max Submit 4.97 ms), 7.49 Mrd. It/s
+[bench] nvidia-dx12 m4e40 f32r: 32.56 Mrd. It/s, GPU 42 ms, 9 Submits; 90000 Pixel: anderes n 19127 (21.252 %), davon |Δn|>1/innen↔außen 14384, max |Δn| 4185; |Δμ| Mittel 1.55e1, p50 3.53e-3, p99 2.93e2, max 4.18e3; |Δμ|>0,01: 41.441 %, >0,1: 26.776 %, >1: 17.178 %
+[bench] Chaos-Test für 42316 Pixel: 1.9 s
+[szene] m4e40 Zoom 3e36 400×225: 185 Bit, Referenz 5060 It. (Period) in 0.01 s, Pixelabstand 2^-127.0
+[wahrheit] m4e40 90000 Pixel, Methode plain, aus Cache
+[bench] nvidia-dx12 m4e40 f32: Pixelabstand 2^-127 unter dem Bereich von f32
+[probe] nvidia-dx12 f32r 64×64: 6 Submits, GPU 36.8 ms (max Submit 14.29 ms), 1.84 Mrd. It/s
+[bench] nvidia-dx12 m4e40 f32r: 8.16 Mrd. It/s, GPU 169 ms, 17 Submits; 90000 Pixel: anderes n 12946 (14.384 %), davon |Δn|>1/innen↔außen 9655, max |Δn| 5440; |Δμ| Mittel 9.48e0, p50 6.79e-4, p99 2.32e2, max 5.44e3; |Δμ|>0,01: 29.073 %, >0,1: 18.147 %, >1: 11.529 %
+[bench] Chaos-Test für 12946 Pixel: 0.6 s
+[szene] m4e40 Zoom 4e40 800×450: 198 Bit, Referenz 5060 It. (Period) in 0.01 s, Pixelabstand 2^-141.7
+[probe] nvidia-dx12 f32r 64×64: 8 Submits, GPU 51.7 ms (max Submit 14.97 ms), 12.96 Mrd. It/s
+[probe] nvidia-dx12 dfexp 64×64: 11 Submits, GPU 109.2 ms (max Submit 15.75 ms), 6.14 Mrd. It/s
+[szene] s1e12 Zoom 1e12 800×450: 103 Bit, Referenz 998 It. (Period) in 0.00 s, Pixelabstand 2^-46.7
+[probe] nvidia-dx12 f32 64×64: 4 Submits, GPU 0.6 ms (max Submit 0.38 ms), 14.78 Mrd. It/s
+[szene] s1e12 Zoom 1e12 800×450: 103 Bit, Referenz 998 It. (Period) in 0.00 s, Pixelabstand 2^-46.7
+[probe] nvidia-dx12 f32r 64×64: 4 Submits, GPU 1.4 ms (max Submit 0.88 ms), 6.56 Mrd. It/s
+[szene] s1e12 Zoom 1e12 800×450: 103 Bit, Referenz 998 It. (Period) in 0.00 s, Pixelabstand 2^-46.7
+[probe] nvidia-dx12 fexp 64×64: 4 Submits, GPU 1.7 ms (max Submit 1.08 ms), 5.35 Mrd. It/s
+[szene] m1e30 Zoom 1e30 800×450: 163 Bit, Referenz 3087 It. (Period) in 0.01 s, Pixelabstand 2^-106.5
+[probe] nvidia-dx12 f32 64×64: 6 Submits, GPU 11.2 ms (max Submit 5.87 ms), 11.95 Mrd. It/s
+[szene] m1e30 Zoom 1e30 800×450: 163 Bit, Referenz 3087 It. (Period) in 0.01 s, Pixelabstand 2^-106.5
+[probe] nvidia-dx12 f32r 64×64: 6 Submits, GPU 26.4 ms (max Submit 13.88 ms), 5.06 Mrd. It/s
+[szene] m1e30 Zoom 1e30 400×225: 163 Bit, Referenz 3087 It. (Period) in 0.01 s, Pixelabstand 2^-105.5
+[probe] nvidia-dx12 f32 64×64: 6 Submits, GPU 10.5 ms (max Submit 5.20 ms), 8.48 Mrd. It/s
+[szene] m4e40 Zoom 4e40 400×225: 198 Bit, Referenz 5060 It. (Period) in 0.01 s, Pixelabstand 2^-140.7
+[probe] nvidia-dx12 f32r 64×64: 8 Submits, GPU 52.8 ms (max Submit 15.09 ms), 6.71 Mrd. It/s
+[bench] geschrieben: output/bench_nvidia-dx12.md

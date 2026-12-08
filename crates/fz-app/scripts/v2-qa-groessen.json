@@ -1,0 +1,647 @@
+{
+"window": [
+1280,
+800
+],
+"actions": [
+{
+"do": "hint",
+"show": false
+},
+{
+"do": "location",
+"dto": {
+"formula": "mandelbrot",
+"center_re": "-0.7436438870371587",
+"center_im": "0.1318259042053120",
+"zoom_log2": 40.0,
+"max_iter": 6000
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "panel",
+"open": true
+},
+{
+"do": "window_size",
+"w": 1280,
+"h": 720
+},
+{
+"do": "wait_ms",
+"ms": 700
+},
+{
+"do": "tab",
+"name": "fraktale"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1280-fraktale.png"
+},
+{
+"do": "tab",
+"name": "farben"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1280-farben.png"
+},
+{
+"do": "tab",
+"name": "orte"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1280-orte.png"
+},
+{
+"do": "tab",
+"name": "ansicht"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1280-ansicht.png"
+},
+{
+"do": "discover"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1280-vorschlaege.png"
+},
+{
+"do": "key",
+"name": "Escape"
+},
+{
+"do": "menu",
+"name": "Video"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1280-video.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "dialog",
+"name": "settings"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1280-einstellungen.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "window_size",
+"w": 1600,
+"h": 900
+},
+{
+"do": "wait_ms",
+"ms": 700
+},
+{
+"do": "tab",
+"name": "fraktale"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1600-fraktale.png"
+},
+{
+"do": "tab",
+"name": "farben"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1600-farben.png"
+},
+{
+"do": "tab",
+"name": "orte"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1600-orte.png"
+},
+{
+"do": "tab",
+"name": "ansicht"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1600-ansicht.png"
+},
+{
+"do": "discover"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1600-vorschlaege.png"
+},
+{
+"do": "key",
+"name": "Escape"
+},
+{
+"do": "menu",
+"name": "Video"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1600-video.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "dialog",
+"name": "settings"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1600-einstellungen.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "window_size",
+"w": 1920,
+"h": 1080
+},
+{
+"do": "wait_ms",
+"ms": 700
+},
+{
+"do": "tab",
+"name": "fraktale"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1920-fraktale.png"
+},
+{
+"do": "tab",
+"name": "farben"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1920-farben.png"
+},
+{
+"do": "tab",
+"name": "orte"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1920-orte.png"
+},
+{
+"do": "tab",
+"name": "ansicht"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1920-ansicht.png"
+},
+{
+"do": "discover"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1920-vorschlaege.png"
+},
+{
+"do": "key",
+"name": "Escape"
+},
+{
+"do": "menu",
+"name": "Video"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1920-video.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "dialog",
+"name": "settings"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-1920-einstellungen.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "window_size",
+"w": 760,
+"h": 480
+},
+{
+"do": "wait_ms",
+"ms": 700
+},
+{
+"do": "tab",
+"name": "fraktale"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-760-fraktale.png"
+},
+{
+"do": "tab",
+"name": "farben"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-760-farben.png"
+},
+{
+"do": "tab",
+"name": "orte"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-760-orte.png"
+},
+{
+"do": "tab",
+"name": "ansicht"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-760-ansicht.png"
+},
+{
+"do": "discover"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-760-vorschlaege.png"
+},
+{
+"do": "key",
+"name": "Escape"
+},
+{
+"do": "menu",
+"name": "Video"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-760-video.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "dialog",
+"name": "settings"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u-760-einstellungen.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "window_size",
+"w": 1280,
+"h": 800
+},
+{
+"do": "settings",
+"ui_scale": 1.5
+},
+{
+"do": "wait_ms",
+"ms": 800
+},
+{
+"do": "tab",
+"name": "fraktale"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u150-fraktale.png"
+},
+{
+"do": "tab",
+"name": "farben"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u150-farben.png"
+},
+{
+"do": "tab",
+"name": "orte"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u150-orte.png"
+},
+{
+"do": "tab",
+"name": "ansicht"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u150-ansicht.png"
+},
+{
+"do": "dialog",
+"name": "help"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u150-help.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "dialog",
+"name": "settings"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u150-settings.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "dialog",
+"name": "about"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u150-about.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "menu",
+"name": "Video"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u150-video.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "menu",
+"name": "SaveImage"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "u150-bild.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "minibrot",
+"choose": "none"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "wait_ms",
+"ms": 800
+},
+{
+"do": "screenshot",
+"file": "u150-zielwahl.png"
+},
+{
+"do": "key",
+"name": "Escape"
+},
+{
+"do": "screen_click",
+"x": 40,
+"y": 26
+},
+{
+"do": "wait_ms",
+"ms": 400
+},
+{
+"do": "screenshot",
+"file": "u150-menue.png"
+},
+{
+"do": "key",
+"name": "Escape"
+},
+{
+"do": "settings",
+"ui_scale": 1.0
+},
+{
+"do": "quit"
+}
+]
+}

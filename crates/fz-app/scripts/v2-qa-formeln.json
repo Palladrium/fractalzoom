@@ -1,0 +1,2536 @@
+{
+"window": [
+1280,
+800
+],
+"actions": [
+{
+"do": "hint",
+"show": false
+},
+{
+"do": "panel",
+"open": false
+},
+{
+"do": "resolution",
+"value": "720p"
+},
+{
+"do": "log",
+"text": "=== 01 mandelbrot"
+},
+{
+"do": "formula",
+"id": "mandelbrot"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-01-mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-01-mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Orions Gürtel"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-01-mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 02 multibrot3"
+},
+{
+"do": "formula",
+"id": "multibrot3"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-02-multibrot3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-02-multibrot3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Tribrot"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-02-multibrot3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 03 multibrot4"
+},
+{
+"do": "formula",
+"id": "multibrot4"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-03-multibrot4.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-03-multibrot4.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Verschlungen"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-03-multibrot4.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 04 multibrot5"
+},
+{
+"do": "formula",
+"id": "multibrot5"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-04-multibrot5.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-04-multibrot5.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Mars"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-04-multibrot5.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 05 tricorn"
+},
+{
+"do": "formula",
+"id": "tricorn"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-05-tricorn.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-05-tricorn.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Fadenzweig im Tricorn"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-05-tricorn.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 06 tricorn3"
+},
+{
+"do": "formula",
+"id": "tricorn3"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-06-tricorn3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-06-tricorn3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Mini-Tricorn im Fadenkranz (Tricorn 3)"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-06-tricorn3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 07 burning_ship"
+},
+{
+"do": "formula",
+"id": "burning_ship"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-07-burning_ship.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-07-burning_ship.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Funkensattel"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-07-burning_ship.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 08 burning_ship3"
+},
+{
+"do": "formula",
+"id": "burning_ship3"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-08-burning_ship3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-08-burning_ship3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Kreuzäste in der Tiefe (Burning Ship 3)"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-08-burning_ship3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 09 celtic"
+},
+{
+"do": "formula",
+"id": "celtic"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-09-celtic.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-09-celtic.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Aus der Dunkelheit"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-09-celtic.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 10 buffalo"
+},
+{
+"do": "formula",
+"id": "buffalo"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-10-buffalo.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-10-buffalo.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Büffel im Sonnenuntergang"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-10-buffalo.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 11 perpendicular_mandelbrot"
+},
+{
+"do": "formula",
+"id": "perpendicular_mandelbrot"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-11-perpendicular_mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-11-perpendicular_mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Eingebettete Julia-Menge"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-11-perpendicular_mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 12 perpendicular_burning_ship"
+},
+{
+"do": "formula",
+"id": "perpendicular_burning_ship"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-12-perpendicular_burning_ship.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-12-perpendicular_burning_ship.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Gestapelte Drähte"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-12-perpendicular_burning_ship.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 13 heart"
+},
+{
+"do": "formula",
+"id": "heart"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-13-heart.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-13-heart.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "log",
+"text": "=== 14 celtic_mandelbar"
+},
+{
+"do": "formula",
+"id": "celtic_mandelbar"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-14-celtic_mandelbar.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-14-celtic_mandelbar.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Masten am Fluchtpunkt"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-14-celtic_mandelbar.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 15 perpendicular_celtic"
+},
+{
+"do": "formula",
+"id": "perpendicular_celtic"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-15-perpendicular_celtic.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-15-perpendicular_celtic.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Flockenwolken (Perpendicular Celtic)"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-15-perpendicular_celtic.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 16 newton3"
+},
+{
+"do": "formula",
+"id": "newton3"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-16-newton3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-16-newton3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Newton-Stern, tief"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-16-newton3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 17 newton4"
+},
+{
+"do": "formula",
+"id": "newton4"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-17-newton4.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-17-newton4.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Blütenstern (Newton z⁴)"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-17-newton4.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 18 newton5"
+},
+{
+"do": "formula",
+"id": "newton5"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-18-newton5.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-18-newton5.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Speichenrad (Newton z⁵)"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-18-newton5.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 19 newton_cycle"
+},
+{
+"do": "formula",
+"id": "newton_cycle"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-19-newton_cycle.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-19-newton_cycle.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Schwarze Inseln"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-19-newton_cycle.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 20 newton8"
+},
+{
+"do": "formula",
+"id": "newton8"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-20-newton8.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-20-newton8.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Fächerkrone (Newton z⁸ + 15z⁴ − 16)"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-20-newton8.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 21 newton_sin"
+},
+{
+"do": "formula",
+"id": "newton_sin"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-21-newton_sin.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-21-newton_sin.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Tiefer Strudel (Newton sin)"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-21-newton_sin.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 22 halley3"
+},
+{
+"do": "formula",
+"id": "halley3"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-22-halley3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-22-halley3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Blaue Blase (Halley)"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-22-halley3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 23 nova"
+},
+{
+"do": "formula",
+"id": "nova"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-23-nova.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-23-nova.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Nova-Julia"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-23-nova.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 24 magnet1"
+},
+{
+"do": "formula",
+"id": "magnet1"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-24-magnet1.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-24-magnet1.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Magnet-Kaleidoskop"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-24-magnet1.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 25 magnet2"
+},
+{
+"do": "formula",
+"id": "magnet2"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-25-magnet2.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-25-magnet2.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Schaumküste (Magnet II)"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-25-magnet2.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 26 phoenix"
+},
+{
+"do": "formula",
+"id": "phoenix"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-26-phoenix.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-26-phoenix.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Phoenix-Spiegel"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-26-phoenix.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 27 lambda"
+},
+{
+"do": "formula",
+"id": "lambda"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-27-lambda.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-27-lambda.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Lambda-Spirale"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-27-lambda.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 28 sine"
+},
+{
+"do": "formula",
+"id": "sine"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-28-sine.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-28-sine.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Sinus-Girlanden"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-28-sine.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 29 exp"
+},
+{
+"do": "formula",
+"id": "exp"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-29-exp.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-29-exp.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Exponential-Haare"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-29-exp.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 30 cosh"
+},
+{
+"do": "formula",
+"id": "cosh"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-30-cosh.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-30-cosh.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Tiefe Federfächer (cosh)"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-30-cosh.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 31 tetration"
+},
+{
+"do": "formula",
+"id": "tetration"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-31-tetration.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-31-tetration.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Potenzturm-Spirale"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-31-tetration.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 32 manowar"
+},
+{
+"do": "formula",
+"id": "manowar"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-32-manowar.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-32-manowar.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Fadeninsel (Manowar)"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-32-manowar.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 33 spider"
+},
+{
+"do": "formula",
+"id": "spider"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-33-spider.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-33-spider.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Tiefer Spiraltunnel (Spider)"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-33-spider.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 34 glynn"
+},
+{
+"do": "formula",
+"id": "glynn"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-34-glynn.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-34-glynn.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Leuchtendes Blatt (Glynn)"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-34-glynn.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 35 collatz"
+},
+{
+"do": "formula",
+"id": "collatz"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-35-collatz.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-35-collatz.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "log",
+"text": "=== 36 barnsley1"
+},
+{
+"do": "formula",
+"id": "barnsley1"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-36-barnsley1.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-36-barnsley1.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "log",
+"text": "=== 37 barnsley2"
+},
+{
+"do": "formula",
+"id": "barnsley2"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-37-barnsley2.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-37-barnsley2.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Netzbrücke (Barnsley II)"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-37-barnsley2.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 38 barnsley3"
+},
+{
+"do": "formula",
+"id": "barnsley3"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-38-barnsley3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-38-barnsley3.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "log",
+"text": "=== 39 sierpinski"
+},
+{
+"do": "formula",
+"id": "sierpinski"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-39-sierpinski.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-39-sierpinski.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Dreiecksterrassen (Sierpiński)"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-39-sierpinski.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 40 lyapunov"
+},
+{
+"do": "formula",
+"id": "lyapunov"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-40-lyapunov.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-40-lyapunov.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Superstabile Linie bei 10²⁷"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-40-lyapunov.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 41 inverse_mandelbrot"
+},
+{
+"do": "formula",
+"id": "inverse_mandelbrot"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-41-inverse_mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-41-inverse_mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Umgestülpter Misiurewicz-Punkt"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-41-inverse_mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 42 fibonacci_mandelbrot"
+},
+{
+"do": "formula",
+"id": "fibonacci_mandelbrot"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-42-fibonacci_mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-42-fibonacci_mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Fibonacci-Mandelbrot 10³⁰⁰"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-42-fibonacci_mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 43 fibonacci_celtic"
+},
+{
+"do": "formula",
+"id": "fibonacci_celtic"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-43-fibonacci_celtic.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-43-fibonacci_celtic.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Pfeil-Julia 10¹⁰⁰"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-43-fibonacci_celtic.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 44 pole_mandelbrot"
+},
+{
+"do": "formula",
+"id": "pole_mandelbrot"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-44-pole_mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-44-pole_mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Pol-Spirale 10¹⁰⁰"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-44-pole_mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 45 magnet_power"
+},
+{
+"do": "formula",
+"id": "magnet_power"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-45-magnet_power.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-45-magnet_power.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Magnet-Potenz 10³⁰⁰"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-45-magnet_power.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 46 newton_hybrid"
+},
+{
+"do": "formula",
+"id": "newton_hybrid"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-46-newton_hybrid.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-46-newton_hybrid.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Hybrid-Dendriten 10³⁰"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-46-newton_hybrid.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "log",
+"text": "=== 47 twist_mandelbrot"
+},
+{
+"do": "formula",
+"id": "twist_mandelbrot"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "export",
+"file": "f-47-twist_mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fj-47-twist_mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 90000
+},
+{
+"do": "landmark",
+"name": "Twist-Wirbel"
+},
+{
+"do": "wait_done",
+"timeout_ms": 150000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "fd-47-twist_mandelbrot.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "quit"
+}
+]
+}

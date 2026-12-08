@@ -1,0 +1,1 @@
+{"window": [1280, 800], "actions": [{"do": "wait_done", "timeout_ms": 30000}, {"do": "screenshot", "file": "start.png"}, {"do": "formula", "id": "burning_ship"}, {"do": "wait_done", "timeout_ms": 30000}, {"do": "quit"}]}

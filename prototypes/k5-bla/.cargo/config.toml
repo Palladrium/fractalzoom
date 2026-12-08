@@ -1,0 +1,3 @@
+[build]
+# Höchstens 8 parallele Build-Jobs (iGPU-Treiber des 5700G stürzt unter Volllast ab)
+jobs = 8

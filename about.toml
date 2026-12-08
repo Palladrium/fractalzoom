@@ -1,0 +1,10 @@
+# about.toml – erzeugt THIRD-PARTY-NOTICES aus dem Abhängigkeitsbaum
+accepted = [   # Reihenfolge = Vorrang bei "A OR B"; Apache-2.0 zuerst wegen Patentklausel
+    "Apache-2.0", "MIT", "BSD-3-Clause", "BSD-2-Clause", "ISC", "Zlib",
+    "BSL-1.0", "Unicode-3.0", "Unicode-DFS-2016", "MIT-0", "0BSD",
+    "Apache-2.0 WITH LLVM-exception", "OFL-1.1", "Ubuntu-font-1.0",
+]
+targets = ["x86_64-pc-windows-msvc"]
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+private = { ignore = true }       # eigenes Crate nicht auflisten

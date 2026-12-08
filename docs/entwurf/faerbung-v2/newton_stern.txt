@@ -1,0 +1,5 @@
+Formel: newton3
+Re: -0.5
+Im: 0
+Zoom: 2^2.000 (≈ 1e0.6)
+Iterationen: 200

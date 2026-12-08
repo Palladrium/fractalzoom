@@ -1,0 +1,3 @@
+# Höchstens 8 parallele Build-Jobs (Vorgabe des Nutzers: CPU-Jobs max. 8 Threads).
+[build]
+jobs = 8

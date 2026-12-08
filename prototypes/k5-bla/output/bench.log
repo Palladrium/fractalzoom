@@ -1,0 +1,61 @@
+s1e12 ...
+  s1e12: BLA-Tabelle 990 Einträge in 0.000 s
+  s1e12: mit BLA 0.65 s
+  s1e12: ohne BLA 360000 Pixel in 0.53 s
+  s1e12: Chaos-Test 0 Pixel: fein 0, grob 0, stabil 0
+m1e30 ...
+  m1e30: BLA-Tabelle 3081 Einträge in 0.001 s
+  m1e30: mit BLA 0.87 s
+  m1e30: ohne BLA 360000 Pixel in 3.85 s
+  m1e30: Chaos-Test 4506 Pixel: fein 4504, grob 2, stabil 0
+m4e40 ...
+  m4e40: BLA-Tabelle 5052 Einträge in 0.000 s
+  m4e40: mit BLA 1.01 s
+  m4e40: ohne BLA 360000 Pixel in 8.44 s
+  m4e40: Chaos-Test 4266 Pixel: fein 4263, grob 3, stabil 0
+  m4e40: ε=2^-24 0.47 s
+  m4e40: ε=2^-32 0.71 s
+  m4e40: ε=2^-40 1.00 s
+  m4e40: ε=2^-48 1.32 s
+  m4e40: ε=2^-53 1.55 s
+  m4e40: floatexp 6.92 s
+  m4e40: ohne Periodenstopp 0.98 s
+m1e97 ...
+  m1e97: BLA-Tabelle 20346 Einträge in 0.001 s
+  m1e97: mit BLA 0.93 s
+  m1e97: ohne BLA 120000 Pixel in 13.00 s
+  m1e97: Chaos-Test 1313 Pixel: fein 1312, grob 1, stabil 0
+  m1e97: ε=2^-24 0.46 s
+  m1e97: ε=2^-32 0.69 s
+  m1e97: ε=2^-40 0.95 s
+  m1e97: ε=2^-48 1.24 s
+  m1e97: ε=2^-53 1.42 s
+  m1e97: floatexp 6.25 s
+  m1e97: ohne Periodenstopp 0.99 s
+m2e333 ...
+  m2e333: BLA-Tabelle 162941 Einträge in 0.013 s
+  m2e333: mit BLA 6.81 s
+  m2e333: ohne BLA 3711 Pixel in 25.65 s
+  m2e333: Chaos-Test 64 Pixel: fein 64, grob 0, stabil 0
+  m2e333: gemischt 2.49 s
+  m2e333: ε=2^-24 3.01 s
+  m2e333: ε=2^-32 4.77 s
+  m2e333: ε=2^-40 6.40 s
+  m2e333: ε=2^-48 8.36 s
+  m2e333: ε=2^-53 9.87 s
+m4e755 ...
+  m4e755: BLA-Tabelle 651843 Einträge in 0.022 s
+  m4e755: mit BLA 7.21 s
+  m4e755: ohne BLA 898 Pixel in 28.52 s
+  m4e755: Chaos-Test 28 Pixel: fein 28, grob 0, stabil 0
+  m4e755: gemischt 3.34 s
+m1e1135 ...
+  m1e1135: BLA-Tabelle 1303789 Einträge in 0.051 s
+  m1e1135: mit BLA 7.86 s
+  m1e1135: ohne BLA 357 Pixel in 22.86 s
+  m1e1135: Chaos-Test 16 Pixel: fein 16, grob 0, stabil 0
+  m1e1135: gemischt 3.44 s
+  m1e1135: min_level 1 6.75 s
+  m1e1135: min_level 3 6.67 s
+  m1e1135: min_level 5 9.13 s
+  m1e1135: min_level 8 16.09 s

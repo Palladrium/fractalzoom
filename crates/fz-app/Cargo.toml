@@ -1,0 +1,34 @@
+[package]
+name = "fz-app"
+description = "Fractalzoom: Oberfläche (egui/eframe)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "fractalzoom"
+path = "src/main.rs"
+
+[dependencies]
+fz-core.workspace = true
+fz-color.workspace = true
+fz-gpu.workspace = true
+fz-engine.workspace = true
+fz-video.workspace = true
+eframe.workspace = true
+egui.workspace = true
+egui-wgpu.workspace = true
+wgpu.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+png.workspace = true
+log.workspace = true
+crossbeam-channel.workspace = true
+pollster.workspace = true
+dashu-int.workspace = true
+egui-phosphor.workspace = true
+rfd.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true

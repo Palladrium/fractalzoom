@@ -1,0 +1,27 @@
+{
+ "window": [1280, 800],
+ "actions": [
+  {"do": "log", "text": "V2/P1: 240p/480p, Richtung heraus, Farbanimation (MP4 und PNG)"},
+  {"do": "hint", "show": false},
+  {"do": "panel", "open": false},
+  {"do": "landmark", "name": "Doppelspirale"},
+  {"do": "wait_done"},
+  {"do": "video", "file": "v-240p-hinein.mp4", "resolution": "240p", "fps": 30, "duration_s": 4, "format": "mp4"},
+  {"do": "video", "file": "v-480p-heraus.mp4", "resolution": "480p", "fps": 30, "duration_s": 4, "format": "mp4", "direction": "out"},
+  {"do": "video", "file": "v-480p-anim", "resolution": "480p", "fps": 30, "duration_s": 3, "format": "png", "color_animation": 0.25},
+  {"do": "video", "file": "v-720p-anim-heraus.mp4", "resolution": "720p", "fps": 30, "duration_s": 4, "format": "mp4", "direction": "out", "color_animation": 0.1},
+  {"do": "video", "file": "v-720p-ruhig.mp4", "resolution": "720p", "fps": 30, "duration_s": 4, "format": "mp4"},
+  {"do": "export", "file": "b-240p.png", "resolution": "240p", "supersample": 1, "wait": true},
+  {"do": "export", "file": "b-480p.png", "resolution": "480p", "supersample": 2, "wait": true},
+  {"do": "resolution", "value": "240p"},
+  {"do": "wait_done"},
+  {"do": "screenshot", "file": "vo01-erkunden-240p.png"},
+  {"do": "resolution", "value": "480p"},
+  {"do": "wait_done"},
+  {"do": "screenshot", "file": "vo02-erkunden-480p.png"},
+  {"do": "dialog", "name": "video"},
+  {"do": "wait_ms", "ms": 400},
+  {"do": "screenshot", "file": "vo03-video-dialog-optionen.png"},
+  {"do": "quit"}
+ ]
+}

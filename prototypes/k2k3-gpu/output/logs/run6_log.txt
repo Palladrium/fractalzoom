@@ -1,0 +1,32 @@
+[gpu] Backends(VULKAN): Adapter ["AMD Radeon(TM) Graphics", "NVIDIA GeForce RTX 3060"]
+[gpu] öffne Gerät auf 'NVIDIA GeForce RTX 3060' (Vulkan, Treiber NVIDIA 560.94)
+[gpu] Selbsttest: fma fused 65536/65536 -> dfexp nutzt fma; two_sum geschützt 65536/65536
+[szene] s1e12 Zoom 1e12 800×450: 103 Bit, Referenz 998 It. (Period) in 0.00 s, Pixelabstand 2^-46.7
+[wahrheit] s1e12 360000 Pixel, Methode plain, aus Cache
+[probe] nvidia-vulkan fexp+bla 64×64: 3 Submits, GPU 2.5 ms (max Submit 1.43 ms), 3.62 Mrd. It/s
+[bench] nvidia-vulkan s1e12 fexp+bla: 26.50 Mrd. It/s, GPU 28 ms, 8 Submits; 360000 Pixel: anderes n 34861 (9.684 %), davon |Δn|>1/innen↔außen 25867, max |Δn| innen↔außen; |Δμ| Mittel 6.33e0, p50 1.26e-4, p99 1.87e2, max 2.69e3; |Δμ|>0,01: 20.037 %, >0,1: 12.317 %, >1: 7.721 %
+[bench] Chaos-Test für 34861 Pixel: 0.2 s
+[szene] m1e30 Zoom 1e30 800×450: 163 Bit, Referenz 3087 It. (Period) in 0.01 s, Pixelabstand 2^-106.5
+[wahrheit] m1e30 360000 Pixel, Methode plain, aus Cache
+[probe] nvidia-vulkan fexp+bla 64×64: 4 Submits, GPU 4.1 ms (max Submit 1.78 ms), 32.86 Mrd. It/s
+[bench] nvidia-vulkan m1e30 fexp+bla: 138.05 Mrd. It/s, GPU 39 ms, 10 Submits; 360000 Pixel: anderes n 47933 (13.315 %), davon |Δn|>1/innen↔außen 35847, max |Δn| 9082; |Δμ| Mittel 9.27e0, p50 4.01e-4, p99 2.28e2, max 9.08e3; |Δμ|>0,01: 26.880 %, >0,1: 16.898 %, >1: 10.685 %
+[bench] Chaos-Test für 47933 Pixel: 1.9 s
+[bla] geschrieben: output/bla_nvidia-vulkan.md
+[szene] s1e12 Zoom 1e12 800×450: 103 Bit, Referenz 998 It. (Period) in 0.00 s, Pixelabstand 2^-46.7
+[szene] m1e30 Zoom 1e30 800×450: 163 Bit, Referenz 3087 It. (Period) in 0.01 s, Pixelabstand 2^-106.5
+[gpu] Backends(VULKAN): Adapter ["AMD Radeon(TM) Graphics", "NVIDIA GeForce RTX 3060"]
+[gpu] öffne Gerät auf 'NVIDIA GeForce RTX 3060' (Vulkan, Treiber NVIDIA 560.94)
+[gpu] Selbsttest: fma fused 65536/65536 -> dfexp nutzt fma; two_sum geschützt 65536/65536
+[probe] nvidia-vulkan fexp+bla 64×64: 3 Submits, GPU 2.5 ms (max Submit 1.43 ms), 3.63 Mrd. It/s
+[bla-zeit] s1e12 fertig
+[probe] nvidia-vulkan fexp+bla 64×64: 4 Submits, GPU 4.0 ms (max Submit 1.75 ms), 33.07 Mrd. It/s
+[bla-zeit] m1e30 fertig
+[bla] geschrieben: output/bla_zeit_nvidia-vulkan.md
+[gpu] Backends(DX12): Adapter ["AMD Radeon(TM) Graphics", "NVIDIA GeForce RTX 3060", "Microsoft Basic Render Driver"]
+[gpu] öffne Gerät auf 'NVIDIA GeForce RTX 3060' (Dx12, Treiber 32.0.15.6094 )
+[gpu] Selbsttest: fma fused 1/65536 -> dfexp nutzt Dekker-Produkt; two_sum geschützt 65536/65536
+[probe] nvidia-dx12 fexp+bla 64×64: 3 Submits, GPU 2.6 ms (max Submit 1.47 ms), 3.48 Mrd. It/s
+[bla-zeit] s1e12 fertig
+[probe] nvidia-dx12 fexp+bla 64×64: 4 Submits, GPU 4.1 ms (max Submit 1.76 ms), 32.53 Mrd. It/s
+[bla-zeit] m1e30 fertig
+[bla] geschrieben: output/bla_zeit_nvidia-dx12.md

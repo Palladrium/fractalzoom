@@ -1,0 +1,170 @@
+{
+ "window": [
+  1280,
+  720
+ ],
+ "actions": [
+  {
+   "do": "log",
+   "text": "QA: 1280×720 dunkel/hell, 150 % mit Hilfe/Export/Video/Einstellungen, 2560×1440 bei 125 %, Ersthinweis."
+  },
+  {
+   "do": "hint",
+   "show": false
+  },
+  {
+   "do": "landmark",
+   "name": "Seepferdchental"
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 500
+  },
+  {
+   "do": "screenshot",
+   "file": "u01-1280x720-dunkel.png"
+  },
+  {
+   "do": "theme",
+   "value": "light"
+  },
+  {
+   "do": "tab",
+   "name": "farben"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 400
+  },
+  {
+   "do": "screenshot",
+   "file": "u02-1280x720-hell-farben.png"
+  },
+  {
+   "do": "settings",
+   "ui_scale": 1.5
+  },
+  {
+   "do": "tab",
+   "name": "orte"
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 600
+  },
+  {
+   "do": "screenshot",
+   "file": "u03-1280x720-150-orte.png"
+  },
+  {
+   "do": "key",
+   "name": "F1"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 400
+  },
+  {
+   "do": "screenshot",
+   "file": "u04-1280x720-150-hilfe.png"
+  },
+  {
+   "do": "key",
+   "name": "F1"
+  },
+  {
+   "do": "dialog",
+   "name": "export"
+  },
+  {
+   "do": "screenshot",
+   "file": "u05-1280x720-150-export.png"
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "dialog",
+   "name": "video"
+  },
+  {
+   "do": "screenshot",
+   "file": "u05b-1280x720-150-video.png"
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "dialog",
+   "name": "settings"
+  },
+  {
+   "do": "screenshot",
+   "file": "u05c-1280x720-150-einstellungen.png"
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "theme",
+   "value": "dark"
+  },
+  {
+   "do": "settings",
+   "ui_scale": 1.25
+  },
+  {
+   "do": "window_size",
+   "w": 2560,
+   "h": 1440
+  },
+  {
+   "do": "tab",
+   "name": "ansicht"
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 500
+  },
+  {
+   "do": "screenshot",
+   "file": "u06-2560x1440-125-ansicht.png"
+  },
+  {
+   "do": "settings",
+   "ui_scale": 1
+  },
+  {
+   "do": "window_size",
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "do": "hint",
+   "show": true
+  },
+  {
+   "do": "wait_ms",
+   "ms": 500
+  },
+  {
+   "do": "screenshot",
+   "file": "u07-1280x720-hinweis.png"
+  },
+  {
+   "do": "quit"
+  }
+ ]
+}

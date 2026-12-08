@@ -1,0 +1,80 @@
+{
+ "window": [
+  1280,
+  800
+ ],
+ "actions": [
+  {
+   "do": "log",
+   "text": "QA: Auto-Iterationen bei 1e97 mit gespeicherter Iterationszahl und ohne."
+  },
+  {
+   "do": "hint",
+   "show": false
+  },
+  {
+   "do": "panel",
+   "open": false
+  },
+  {
+   "do": "auto_iterations",
+   "on": true
+  },
+  {
+   "do": "location",
+   "dto": {
+    "formula": "mandelbrot",
+    "center_re": "-0.743643887037150779177337127648807378400682722189270727083180571481311637633691158306005104565326922943558",
+    "center_im": "0.131825904205329750198853866111489757036538835279774556788926785293774963965434781170297142590181758088784",
+    "zoom_log2": 322.2,
+    "max_iter": 1000000
+   }
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 60000
+  },
+  {
+   "do": "export",
+   "file": "auto-gespeichert-1e6.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "formula",
+   "id": "mandelbrot"
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "location",
+   "dto": {
+    "formula": "mandelbrot",
+    "center_re": "-0.743643887037150779177337127648807378400682722189270727083180571481311637633691158306005104565326922943558",
+    "center_im": "0.131825904205329750198853866111489757036538835279774556788926785293774963965434781170297142590181758088784",
+    "zoom_log2": 322.2,
+    "max_iter": 1000
+   }
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 60000
+  },
+  {
+   "do": "export",
+   "file": "auto-ohne-angabe.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "quit"
+  }
+ ]
+}

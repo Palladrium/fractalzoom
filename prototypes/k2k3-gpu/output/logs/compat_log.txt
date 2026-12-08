@@ -1,0 +1,88 @@
+[gpu] Backends(VULKAN): Adapter ["AMD Radeon(TM) Graphics", "NVIDIA GeForce RTX 3060"]
+[gpu] öffne Gerät auf 'AMD Radeon(TM) Graphics' (Vulkan, Treiber AMD proprietary driver 26.5.2 (AMD proprietary shader compiler))
+[gpu] Selbsttest: fma fused 65536/65536 -> dfexp nutzt fma; two_sum geschützt 65536/65536
+[szene] s1e12 Zoom 1e12 160×90: 103 Bit, Referenz 998 It. (Period) in 0.00 s, Pixelabstand 2^-44.4
+[wahrheit] s1e12 14400 Pixel, Methode plain, 0.0 s
+[probe] amd-vulkan f32 64×64: 3 Submits, GPU 1.5 ms (max Submit 1.07 ms), 5.81 Mrd. It/s
+[bench] amd-vulkan s1e12 f32: 11.56 Mrd. It/s, GPU 3 ms, 4 Submits; 14400 Pixel: anderes n 1434 (9.958 %), davon |Δn|>1/innen↔außen 1091, max |Δn| 1396; |Δμ| Mittel 6.40e0, p50 1.73e-4, p99 1.83e2, max 1.40e3; |Δμ|>0,01: 21.028 %, >0,1: 12.618 %, >1: 8.069 %
+[probe] amd-vulkan f32r 64×64: 3 Submits, GPU 3.3 ms (max Submit 2.08 ms), 2.56 Mrd. It/s
+[bench] amd-vulkan s1e12 f32r: 5.67 Mrd. It/s, GPU 5 ms, 4 Submits; 14400 Pixel: anderes n 1434 (9.958 %), davon |Δn|>1/innen↔außen 1091, max |Δn| 1396; |Δμ| Mittel 6.40e0, p50 1.73e-4, p99 1.83e2, max 1.40e3; |Δμ|>0,01: 21.028 %, >0,1: 12.618 %, >1: 8.069 %
+[probe] amd-vulkan fexp 64×64: 3 Submits, GPU 3.6 ms (max Submit 2.03 ms), 2.38 Mrd. It/s
+[bench] amd-vulkan s1e12 fexp: 4.32 Mrd. It/s, GPU 7 ms, 4 Submits; 14400 Pixel: anderes n 1434 (9.958 %), davon |Δn|>1/innen↔außen 1091, max |Δn| 1396; |Δμ| Mittel 6.40e0, p50 1.73e-4, p99 1.83e2, max 1.40e3; |Δμ|>0,01: 21.028 %, >0,1: 12.618 %, >1: 8.069 %
+[probe] amd-vulkan dfexp 64×64: 3 Submits, GPU 6.5 ms (max Submit 4.25 ms), 1.31 Mrd. It/s
+[bench] amd-vulkan s1e12 dfexp: 1.79 Mrd. It/s, GPU 16 ms, 5 Submits; 14400 Pixel: anderes n 49 (0.340 %), davon |Δn|>1/innen↔außen 36, max |Δn| 299; |Δμ| Mittel 1.35e-1, p50 5.96e-8, p99 8.55e-4, max 3.00e2; |Δμ|>0,01: 0.618 %, >0,1: 0.389 %, >1: 0.271 %
+[probe] amd-vulkan f64 64×64: 3 Submits, GPU 5.2 ms (max Submit 3.01 ms), 1.63 Mrd. It/s
+[bench] amd-vulkan s1e12 f64: 2.54 Mrd. It/s, GPU 12 ms, 5 Submits; 14400 Pixel: anderes n 20 (0.139 %), davon |Δn|>1/innen↔außen 14, max |Δn| 403; |Δμ| Mittel 9.07e-2, p50 8.94e-8, p99 3.57e-5, max 4.03e2; |Δμ|>0,01: 0.312 %, >0,1: 0.181 %, >1: 0.111 %
+[probe] amd-vulkan fexp+bla 64×64: 3 Submits, GPU 4.8 ms (max Submit 2.15 ms), 1.76 Mrd. It/s
+[bench] amd-vulkan s1e12 fexp+bla: 3.63 Mrd. It/s, GPU 8 ms, 4 Submits; 14400 Pixel: anderes n 1405 (9.757 %), davon |Δn|>1/innen↔außen 1034, max |Δn| 743; |Δμ| Mittel 6.06e0, p50 1.37e-4, p99 1.76e2, max 7.43e2; |Δμ|>0,01: 19.854 %, >0,1: 12.306 %, >1: 7.674 %
+[bench] Chaos-Test für 1589 Pixel: 0.0 s
+[szene] m4e40 Zoom 4e40 160×90: 198 Bit, Referenz 5060 It. (Period) in 0.01 s, Pixelabstand 2^-139.4
+[wahrheit] m4e40 14400 Pixel, Methode plain, aus Cache
+[bench] amd-vulkan m4e40 f32: Pixelabstand 2^-139 unter dem Bereich von f32
+[probe] amd-vulkan f32r 64×64: 12 Submits, GPU 130.7 ms (max Submit 17.14 ms), 1.32 Mrd. It/s
+[bench] amd-vulkan m4e40 f32r: 2.87 Mrd. It/s, GPU 164 ms, 16 Submits; 14400 Pixel: anderes n 4893 (33.979 %), davon |Δn|>1/innen↔außen 3722, max |Δn| innen↔außen; |Δμ| Mittel 2.63e1, p50 4.04e-2, p99 3.82e2, max 4.75e3; |Δμ|>0,01: 63.537 %, >0,1: 42.354 %, >1: 28.023 %
+[probe] amd-vulkan fexp 64×64: 11 Submits, GPU 114.9 ms (max Submit 15.56 ms), 1.50 Mrd. It/s
+[bench] amd-vulkan m4e40 fexp: 2.69 Mrd. It/s, GPU 175 ms, 17 Submits; 14400 Pixel: anderes n 4893 (33.979 %), davon |Δn|>1/innen↔außen 3722, max |Δn| innen↔außen; |Δμ| Mittel 2.63e1, p50 4.04e-2, p99 3.82e2, max 4.75e3; |Δμ|>0,01: 63.537 %, >0,1: 42.354 %, >1: 28.023 %
+[probe] amd-vulkan dfexp 64×64: 19 Submits, GPU 224.1 ms (max Submit 15.23 ms), 0.77 Mrd. It/s
+[bench] amd-vulkan m4e40 dfexp: 1.30 Mrd. It/s, GPU 362 ms, 28 Submits; 14400 Pixel: anderes n 158 (1.097 %), davon |Δn|>1/innen↔außen 120, max |Δn| 564; |Δμ| Mittel 7.39e-1, p50 5.96e-8, p99 5.40e-1, max 5.64e2; |Δμ|>0,01: 2.043 %, >0,1: 1.390 %, >1: 0.892 %
+[probe] amd-vulkan f64 64×64: 15 Submits, GPU 168.8 ms (max Submit 15.64 ms), 1.02 Mrd. It/s
+[bench] amd-vulkan m4e40 f64: 1.78 Mrd. It/s, GPU 264 ms, 22 Submits; 14400 Pixel: anderes n 85 (0.590 %), davon |Δn|>1/innen↔außen 61, max |Δn| 420; |Δμ| Mittel 4.32e-1, p50 8.94e-8, p99 2.90e-2, max 4.20e2; |Δμ|>0,01: 1.201 %, >0,1: 0.751 %, >1: 0.477 %
+[probe] amd-vulkan fexp+bla 64×64: 4 Submits, GPU 12.7 ms (max Submit 4.83 ms), 13.52 Mrd. It/s
+[bench] amd-vulkan m4e40 fexp+bla: 24.21 Mrd. It/s, GPU 19 ms, 6 Submits; 14400 Pixel: anderes n 2369 (16.451 %), davon |Δn|>1/innen↔außen 1777, max |Δn| 4266; |Δμ| Mittel 1.18e1, p50 9.64e-4, p99 2.61e2, max 4.27e3; |Δμ|>0,01: 32.509 %, >0,1: 20.882 %, >1: 13.341 %
+[bench] Chaos-Test für 4919 Pixel: 0.4 s
+[szene] m2e333 Zoom 2e333 96×54: 1171 Bit, Referenz 162952 It. (Period) in 0.40 s, Pixelabstand 2^-1111.0
+[wahrheit] m2e333 5184 Pixel, Methode bla53, 0.1 s
+[bench] amd-vulkan m2e333 f32: Pixelabstand 2^-1111 unter dem Bereich von f32
+[probe] amd-vulkan f32r 64×64: 40 Submits, GPU 567.4 ms (max Submit 15.70 ms), 0.00 Mrd. It/s
+[bench] amd-vulkan m2e333 f32r: 2.18 Mrd. It/s, GPU 3439 ms, 228 Submits; 5184 Pixel: anderes n 4698 (90.625 %), davon |Δn|>1/innen↔außen 4160, max |Δn| 11134; |Δμ| Mittel 1.60e2, p50 3.60e1, p99 2.04e3, max 1.11e4; |Δμ|>0,01: 99.767 %, >0,1: 97.399 %, >1: 84.566 %
+[probe] amd-vulkan fexp 64×64: 40 Submits, GPU 562.3 ms (max Submit 15.68 ms), 0.00 Mrd. It/s
+[bench] amd-vulkan m2e333 fexp: 2.12 Mrd. It/s, GPU 3537 ms, 234 Submits; 5184 Pixel: anderes n 4698 (90.625 %), davon |Δn|>1/innen↔außen 4160, max |Δn| 11134; |Δμ| Mittel 1.60e2, p50 3.60e1, p99 2.04e3, max 1.11e4; |Δμ|>0,01: 99.767 %, >0,1: 97.399 %, >1: 84.566 %
+[probe] amd-vulkan dfexp 64×64: 40 Submits, GPU 568.7 ms (max Submit 15.65 ms), 0.00 Mrd. It/s
+[bench] amd-vulkan m2e333 dfexp: 1.08 Mrd. It/s, GPU 6946 ms, 458 Submits; 5184 Pixel: anderes n 153 (2.951 %), davon |Δn|>1/innen↔außen 119, max |Δn| 477; |Δμ| Mittel 1.78e0, p50 3.87e-7, p99 5.90e1, max 4.77e2; |Δμ|>0,01: 6.562 %, >0,1: 4.077 %, >1: 2.427 %
+[bench] amd-vulkan m2e333 f64: Pixelabstand 2^-1111 unter dem Bereich von f64
+[probe] amd-vulkan fexp+bla 64×64: 4 Submits, GPU 13.7 ms (max Submit 5.84 ms), 376.67 Mrd. It/s
+[bench] amd-vulkan m2e333 fexp+bla: 488.79 Mrd. It/s, GPU 15 ms, 5 Submits; 5184 Pixel: anderes n 1528 (29.475 %), davon |Δn|>1/innen↔außen 1176, max |Δn| 2572; |Δμ| Mittel 2.51e1, p50 2.09e-2, p99 3.66e2, max 2.57e3; |Δμ|>0,01: 56.533 %, >0,1: 36.983 %, >1: 24.442 %
+[bench] Chaos-Test für 4703 Pixel: 0.5 s
+[gpu] Backends(DX12): Adapter ["AMD Radeon(TM) Graphics", "NVIDIA GeForce RTX 3060", "Microsoft Basic Render Driver"]
+[gpu] öffne Gerät auf 'AMD Radeon(TM) Graphics' (Dx12, Treiber 31.0.21925.1001 )
+[gpu] Selbsttest: fma fused 1/65536 -> dfexp nutzt Dekker-Produkt; two_sum geschützt 65536/65536
+[szene] s1e12 Zoom 1e12 160×90: 103 Bit, Referenz 998 It. (Period) in 0.00 s, Pixelabstand 2^-44.4
+[wahrheit] s1e12 14400 Pixel, Methode plain, aus Cache
+[probe] amd-dx12 f32 64×64: 3 Submits, GPU 1.6 ms (max Submit 1.19 ms), 5.22 Mrd. It/s
+[bench] amd-dx12 s1e12 f32: 10.30 Mrd. It/s, GPU 3 ms, 4 Submits; 14400 Pixel: anderes n 1434 (9.958 %), davon |Δn|>1/innen↔außen 1091, max |Δn| 1396; |Δμ| Mittel 6.40e0, p50 1.73e-4, p99 1.83e2, max 1.40e3; |Δμ|>0,01: 21.028 %, >0,1: 12.618 %, >1: 8.069 %
+[probe] amd-dx12 f32r 64×64: 3 Submits, GPU 3.6 ms (max Submit 2.31 ms), 2.36 Mrd. It/s
+[bench] amd-dx12 s1e12 f32r: 4.08 Mrd. It/s, GPU 7 ms, 4 Submits; 14400 Pixel: anderes n 1434 (9.958 %), davon |Δn|>1/innen↔außen 1091, max |Δn| 1396; |Δμ| Mittel 6.40e0, p50 1.73e-4, p99 1.83e2, max 1.40e3; |Δμ|>0,01: 21.028 %, >0,1: 12.618 %, >1: 8.069 %
+[probe] amd-dx12 fexp 64×64: 3 Submits, GPU 3.7 ms (max Submit 2.30 ms), 2.31 Mrd. It/s
+[bench] amd-dx12 s1e12 fexp: 3.53 Mrd. It/s, GPU 8 ms, 4 Submits; 14400 Pixel: anderes n 1434 (9.958 %), davon |Δn|>1/innen↔außen 1091, max |Δn| 1396; |Δμ| Mittel 6.40e0, p50 1.73e-4, p99 1.83e2, max 1.40e3; |Δμ|>0,01: 21.028 %, >0,1: 12.618 %, >1: 8.069 %
+[probe] amd-dx12 dfexp 64×64: 3 Submits, GPU 6.5 ms (max Submit 4.13 ms), 1.31 Mrd. It/s
+[bench] amd-dx12 s1e12 dfexp: 1.69 Mrd. It/s, GPU 17 ms, 5 Submits; 14400 Pixel: anderes n 49 (0.340 %), davon |Δn|>1/innen↔außen 36, max |Δn| 299; |Δμ| Mittel 1.35e-1, p50 5.96e-8, p99 8.55e-4, max 3.00e2; |Δμ|>0,01: 0.618 %, >0,1: 0.389 %, >1: 0.271 %
+[bench] amd-dx12 s1e12 f64: SHADER_F64 fehlt
+[probe] amd-dx12 fexp+bla 64×64: 3 Submits, GPU 5.1 ms (max Submit 2.28 ms), 1.67 Mrd. It/s
+[bench] amd-dx12 s1e12 fexp+bla: 3.13 Mrd. It/s, GPU 9 ms, 4 Submits; 14400 Pixel: anderes n 1405 (9.757 %), davon |Δn|>1/innen↔außen 1034, max |Δn| 743; |Δμ| Mittel 6.06e0, p50 1.37e-4, p99 1.76e2, max 7.43e2; |Δμ|>0,01: 19.854 %, >0,1: 12.306 %, >1: 7.674 %
+[bench] Chaos-Test für 1589 Pixel: 0.0 s
+[szene] m4e40 Zoom 4e40 160×90: 198 Bit, Referenz 5060 It. (Period) in 0.01 s, Pixelabstand 2^-139.4
+[wahrheit] m4e40 14400 Pixel, Methode plain, aus Cache
+[bench] amd-dx12 m4e40 f32: Pixelabstand 2^-139 unter dem Bereich von f32
+[probe] amd-dx12 f32r 64×64: 13 Submits, GPU 147.4 ms (max Submit 16.62 ms), 1.17 Mrd. It/s
+[bench] amd-dx12 m4e40 f32r: 2.36 Mrd. It/s, GPU 199 ms, 18 Submits; 14400 Pixel: anderes n 4893 (33.979 %), davon |Δn|>1/innen↔außen 3722, max |Δn| innen↔außen; |Δμ| Mittel 2.63e1, p50 4.04e-2, p99 3.82e2, max 4.75e3; |Δμ|>0,01: 63.537 %, >0,1: 42.354 %, >1: 28.023 %
+[probe] amd-dx12 fexp 64×64: 13 Submits, GPU 131.5 ms (max Submit 15.55 ms), 1.31 Mrd. It/s
+[bench] amd-dx12 m4e40 fexp: 2.37 Mrd. It/s, GPU 198 ms, 18 Submits; 14400 Pixel: anderes n 4893 (33.979 %), davon |Δn|>1/innen↔außen 3722, max |Δn| innen↔außen; |Δμ| Mittel 2.63e1, p50 4.04e-2, p99 3.82e2, max 4.75e3; |Δμ|>0,01: 63.537 %, >0,1: 42.354 %, >1: 28.023 %
+[probe] amd-dx12 dfexp 64×64: 20 Submits, GPU 248.6 ms (max Submit 15.60 ms), 0.69 Mrd. It/s
+[bench] amd-dx12 m4e40 dfexp: 1.18 Mrd. It/s, GPU 400 ms, 31 Submits; 14400 Pixel: anderes n 158 (1.097 %), davon |Δn|>1/innen↔außen 120, max |Δn| 564; |Δμ| Mittel 7.39e-1, p50 5.96e-8, p99 5.40e-1, max 5.64e2; |Δμ|>0,01: 2.043 %, >0,1: 1.390 %, >1: 0.892 %
+[bench] amd-dx12 m4e40 f64: SHADER_F64 fehlt
+[probe] amd-dx12 fexp+bla 64×64: 4 Submits, GPU 13.7 ms (max Submit 5.30 ms), 12.57 Mrd. It/s
+[bench] amd-dx12 m4e40 fexp+bla: 21.43 Mrd. It/s, GPU 22 ms, 6 Submits; 14400 Pixel: anderes n 2369 (16.451 %), davon |Δn|>1/innen↔außen 1777, max |Δn| 4266; |Δμ| Mittel 1.18e1, p50 9.64e-4, p99 2.61e2, max 4.27e3; |Δμ|>0,01: 32.509 %, >0,1: 20.882 %, >1: 13.341 %
+[bench] Chaos-Test für 4919 Pixel: 0.4 s
+[szene] m2e333 Zoom 2e333 96×54: 1171 Bit, Referenz 162952 It. (Period) in 0.39 s, Pixelabstand 2^-1111.0
+[wahrheit] m2e333 5184 Pixel, Methode bla53, aus Cache
+[bench] amd-dx12 m2e333 f32: Pixelabstand 2^-1111 unter dem Bereich von f32
+[probe] amd-dx12 f32r 64×64: 40 Submits, GPU 566.2 ms (max Submit 15.68 ms), 0.00 Mrd. It/s
+[bench] amd-dx12 m2e333 f32r: 1.92 Mrd. It/s, GPU 3906 ms, 258 Submits; 5184 Pixel: anderes n 4698 (90.625 %), davon |Δn|>1/innen↔außen 4160, max |Δn| 11134; |Δμ| Mittel 1.60e2, p50 3.60e1, p99 2.04e3, max 1.11e4; |Δμ|>0,01: 99.767 %, >0,1: 97.399 %, >1: 84.566 %
+[probe] amd-dx12 fexp 64×64: 40 Submits, GPU 565.1 ms (max Submit 15.61 ms), 0.00 Mrd. It/s
+[bench] amd-dx12 m2e333 fexp: 1.87 Mrd. It/s, GPU 4006 ms, 266 Submits; 5184 Pixel: anderes n 4698 (90.625 %), davon |Δn|>1/innen↔außen 4160, max |Δn| 11134; |Δμ| Mittel 1.60e2, p50 3.60e1, p99 2.04e3, max 1.11e4; |Δμ|>0,01: 99.767 %, >0,1: 97.399 %, >1: 84.566 %
+[probe] amd-dx12 dfexp 64×64: 40 Submits, GPU 567.8 ms (max Submit 15.58 ms), 0.00 Mrd. It/s
+[bench] amd-dx12 m2e333 dfexp: 0.97 Mrd. It/s, GPU 7720 ms, 508 Submits; 5184 Pixel: anderes n 153 (2.951 %), davon |Δn|>1/innen↔außen 119, max |Δn| 477; |Δμ| Mittel 1.78e0, p50 3.87e-7, p99 5.90e1, max 4.77e2; |Δμ|>0,01: 6.562 %, >0,1: 4.077 %, >1: 2.427 %
+[bench] amd-dx12 m2e333 f64: Pixelabstand 2^-1111 unter dem Bereich von f64
+[probe] amd-dx12 fexp+bla 64×64: 4 Submits, GPU 13.4 ms (max Submit 4.29 ms), 385.17 Mrd. It/s
+[bench] amd-dx12 m2e333 fexp+bla: 487.87 Mrd. It/s, GPU 15 ms, 5 Submits; 5184 Pixel: anderes n 1528 (29.475 %), davon |Δn|>1/innen↔außen 1176, max |Δn| 2572; |Δμ| Mittel 2.51e1, p50 2.09e-2, p99 3.66e2, max 2.57e3; |Δμ|>0,01: 56.533 %, >0,1: 36.983 %, >1: 24.442 %
+[bench] Chaos-Test für 4703 Pixel: 0.5 s

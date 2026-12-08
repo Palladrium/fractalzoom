@@ -1,0 +1,24 @@
+[package]
+name = "fz-video"
+description = "Zoomvideos für Fractalzoom: Schlüsselbilder, Zusammensetzen, ruhige Farben, Encoder (PNG, Media Foundation, ffmpeg.exe)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+fz-core.workspace = true
+fz-color.workspace = true
+fz-engine.workspace = true
+fz-gpu.workspace = true
+rayon.workspace = true
+crossbeam-channel.workspace = true
+parking_lot.workspace = true
+png.workspace = true
+log.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows.workspace = true
+
+[dev-dependencies]
+wgpu.workspace = true

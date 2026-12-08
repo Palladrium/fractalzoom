@@ -1,0 +1,367 @@
+{
+"window": [
+1280,
+800
+],
+"actions": [
+{
+"do": "hint",
+"show": false
+},
+{
+"do": "panel",
+"open": false
+},
+{
+"do": "location",
+"dto": {
+"formula": "mandelbrot",
+"center_re": "-0.7436438870371587",
+"center_im": "0.1318259042053120",
+"zoom_log2": 40.0,
+"max_iter": 6000
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "export",
+"file": "x-240p.png",
+"resolution": "240p",
+"wait": true,
+"timeout_ms": 120000
+},
+{
+"do": "export",
+"file": "x-480p.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 120000
+},
+{
+"do": "export",
+"file": "x-720p.png",
+"resolution": "720p",
+"wait": true,
+"timeout_ms": 120000
+},
+{
+"do": "export",
+"file": "x-1080p.png",
+"resolution": "1080p",
+"wait": true,
+"timeout_ms": 120000
+},
+{
+"do": "export",
+"file": "x-1440p.png",
+"resolution": "1440p",
+"wait": true,
+"timeout_ms": 120000
+},
+{
+"do": "export",
+"file": "x-4K.png",
+"resolution": "4K",
+"wait": true,
+"timeout_ms": 120000
+},
+{
+"do": "export",
+"file": "x-720p-ss2-16bit.png",
+"resolution": "720p",
+"supersample": 2,
+"sixteen_bit": true,
+"wait": true
+},
+{
+"do": "export",
+"file": "x-1080p-ss4.png",
+"resolution": "1080p",
+"supersample": 4,
+"wait": true,
+"timeout_ms": 180000
+},
+{
+"do": "export",
+"file": "x-4K-ss2-16bit.png",
+"resolution": "4K",
+"supersample": 2,
+"sixteen_bit": true,
+"wait": true,
+"timeout_ms": 240000
+},
+{
+"do": "frame_stats"
+},
+{
+"do": "video",
+"file": "v1-720p-hinein.mp4",
+"resolution": "720p",
+"duration_s": 4,
+"start_zoom_log10": 6,
+"format": "mp4",
+"wait": true
+},
+{
+"do": "frame_stats"
+},
+{
+"do": "video",
+"file": "v2-720p-heraus.mp4",
+"resolution": "720p",
+"duration_s": 4,
+"start_zoom_log10": 6,
+"format": "mp4",
+"direction": "out",
+"wait": true
+},
+{
+"do": "video",
+"file": "v3-480p-farbanimation",
+"resolution": "480p",
+"duration_s": 3,
+"start_zoom_log10": 8,
+"format": "png",
+"color_animation": 0.1,
+"wait": true
+},
+{
+"do": "video",
+"file": "v4-1080p-ringe.mp4",
+"resolution": "1080p",
+"duration_s": 2,
+"start_zoom_log10": 9,
+"format": "mp4",
+"wait": true
+},
+{
+"do": "menu",
+"name": "Stil:streifen-seide"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "screenshot",
+"file": "v5-ansicht-seide.png"
+},
+{
+"do": "export",
+"file": "v5-ansicht-seide-720p.png",
+"resolution": "720p",
+"wait": true
+},
+{
+"do": "video",
+"file": "v5-480p-seide",
+"resolution": "480p",
+"duration_s": 2,
+"start_zoom_log10": 9,
+"format": "png",
+"wait": true
+},
+{
+"do": "video",
+"file": "v5-720p-seide.mp4",
+"resolution": "720p",
+"duration_s": 3,
+"start_zoom_log10": 8,
+"format": "mp4",
+"wait": true
+},
+{
+"do": "video",
+"file": "v5b-1080p-seide-ringe",
+"resolution": "1080p",
+"duration_s": 1,
+"start_zoom_log10": 10,
+"format": "png",
+"wait": true
+},
+{
+"do": "menu",
+"name": "Stil:neon-filament"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "video",
+"file": "v6-480p-neon",
+"resolution": "480p",
+"duration_s": 2,
+"start_zoom_log10": 9,
+"format": "png",
+"wait": true
+},
+{
+"do": "menu",
+"name": "Stil:kupfer-relief"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "frame_stats"
+},
+{
+"do": "video",
+"file": "v7-hintergrund.mp4",
+"resolution": "720p",
+"duration_s": 6,
+"start_zoom_log10": 4,
+"format": "mp4",
+"wait": false
+},
+{
+"do": "wait_ms",
+"ms": 1500
+},
+{
+"do": "screenshot",
+"file": "v7-aufgaben-kasten.png"
+},
+{
+"do": "task_status"
+},
+{
+"do": "mouse_wheel",
+"x": 0.4,
+"y": 0.4,
+"lines": 3
+},
+{
+"do": "wait_ms",
+"ms": 300
+},
+{
+"do": "mouse_wheel",
+"x": 0.6,
+"y": 0.5,
+"lines": 3
+},
+{
+"do": "pan",
+"dx": 120,
+"dy": -40
+},
+{
+"do": "formula",
+"id": "burning_ship"
+},
+{
+"do": "wait_ms",
+"ms": 800
+},
+{
+"do": "screenshot",
+"file": "v7-zoomen-waehrend-video.png"
+},
+{
+"do": "frame_stats"
+},
+{
+"do": "minimize",
+"value": true
+},
+{
+"do": "wait_ms",
+"ms": 4000
+},
+{
+"do": "task_status"
+},
+{
+"do": "minimize",
+"value": false
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "wait_video",
+"timeout_ms": 240000
+},
+{
+"do": "task_status"
+},
+{
+"do": "screenshot",
+"file": "v7-fertig.png"
+},
+{
+"do": "frame_stats"
+},
+{
+"do": "location",
+"dto": {
+"formula": "mandelbrot",
+"center_re": "-0.7436438870371587",
+"center_im": "0.1318259042053120",
+"zoom_log2": 40.0,
+"max_iter": 6000
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "video",
+"file": "v8-abbruch.mp4",
+"resolution": "1080p",
+"duration_s": 8,
+"format": "mp4",
+"wait": false
+},
+{
+"do": "wait_ms",
+"ms": 2500
+},
+{
+"do": "cancel_video"
+},
+{
+"do": "wait_ms",
+"ms": 800
+},
+{
+"do": "task_status"
+},
+{
+"do": "screenshot",
+"file": "v8-abgebrochen.png"
+},
+{
+"do": "export",
+"file": "x-abbruch.png",
+"resolution": "4K",
+"supersample": 4,
+"wait": false
+},
+{
+"do": "wait_ms",
+"ms": 800
+},
+{
+"do": "cancel_export"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "task_status"
+},
+{
+"do": "quit"
+}
+]
+}

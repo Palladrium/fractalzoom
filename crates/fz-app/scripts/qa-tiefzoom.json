@@ -1,0 +1,95 @@
+{
+ "window": [
+  1600,
+  900
+ ],
+ "actions": [
+  {
+   "do": "log",
+   "text": "QA: Tiefzoom Genau gegen Schnell bei 1e97 (1080p-Exporte genau.png, schnell.png)."
+  },
+  {
+   "do": "hint",
+   "show": false
+  },
+  {
+   "do": "panel",
+   "open": false
+  },
+  {
+   "do": "resolution",
+   "value": "1080p"
+  },
+  {
+   "do": "location",
+   "dto": {
+    "formula": "mandelbrot",
+    "center_re": "-0.743643887037150779177337127648807378400682722189270727083180571481311637633691158306005104565326922943558",
+    "center_im": "0.131825904205329750198853866111489757036538835279774556788926785293774963965434781170297142590181758088784",
+    "zoom_log2": 322.2,
+    "max_iter": 1000000
+   }
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 60000
+  },
+  {
+   "do": "zoom_at",
+   "x": 0.5,
+   "y": 0.5,
+   "factor": 1.0001
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 60000
+  },
+  {
+   "do": "export",
+   "file": "genau.png",
+   "resolution": "1080p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "settings",
+   "fast_deep_zoom": true
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 60000
+  },
+  {
+   "do": "zoom_at",
+   "x": 0.5,
+   "y": 0.5,
+   "factor": 1.0001
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 60000
+  },
+  {
+   "do": "export",
+   "file": "schnell.png",
+   "resolution": "1080p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "settings"
+  },
+  {
+   "do": "screenshot",
+   "file": "einstellungen-tiefzoom.png"
+  },
+  {
+   "do": "quit"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+[package]
+name = "fz-engine"
+description = "Rechen-Orchestrierung von Fractalzoom: Aufträge, Fortschritt, Abbruch, CPU/GPU-Wahl, Export"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+fz-core.workspace = true
+fz-num.workspace = true
+fz-color.workspace = true
+fz-gpu.workspace = true
+wgpu.workspace = true
+rayon.workspace = true
+crossbeam-channel.workspace = true
+parking_lot.workspace = true
+log.workspace = true
+
+[dev-dependencies]
+pollster.workspace = true
+
+# Niedrigere Priorität der Rechen-Threads (Oberfläche bleibt flüssig, wenn alle Kerne rechnen)
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true

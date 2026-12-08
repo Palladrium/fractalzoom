@@ -1,0 +1,5 @@
+Formel: mandelbrot
+Re: -0.77568377
+Im: 0.13646737
+Zoom: 2^11.000 (≈ 1e3.3)
+Iterationen: 6000

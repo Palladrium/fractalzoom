@@ -1,0 +1,32 @@
+{
+  "window": [1280, 800],
+  "actions": [
+    {"do": "log", "text": "Maus über die echte Eingabeschicht: Mausrad, Ziehen, Rahmen-Zoom, Doppelklick, Rechtsklick, Alt+Klick"},
+    {"do": "hint", "show": false},
+    {"do": "landmark", "name": "Großes Minibrot"},
+    {"do": "wait_done", "timeout_ms": 60000},
+    {"do": "screenshot", "file": "50-start.png"},
+    {"do": "mouse_wheel", "x": 0.62, "y": 0.5, "lines": 3},
+    {"do": "wait_done", "timeout_ms": 60000},
+    {"do": "screenshot", "file": "51-mausrad.png"},
+    {"do": "mouse_drag", "x0": 0.5, "y0": 0.5, "x1": 0.3, "y1": 0.6},
+    {"do": "screenshot", "file": "52-ziehen-sofort.png"},
+    {"do": "wait_done", "timeout_ms": 60000},
+    {"do": "screenshot", "file": "53-ziehen-fertig.png"},
+    {"do": "mouse_drag", "x0": 0.45, "y0": 0.35, "x1": 0.6, "y1": 0.6, "shift": true},
+    {"do": "wait_done", "timeout_ms": 60000},
+    {"do": "screenshot", "file": "54-rahmen-zoom.png"},
+    {"do": "mouse_double_click", "x": 0.7, "y": 0.4},
+    {"do": "wait_done", "timeout_ms": 60000},
+    {"do": "screenshot", "file": "55-doppelklick.png"},
+    {"do": "mouse_click", "x": 0.5, "y": 0.5, "button": "right"},
+    {"do": "wait_done", "timeout_ms": 60000},
+    {"do": "screenshot", "file": "56-rechtsklick.png"},
+    {"do": "mouse_click", "x": 0.4, "y": 0.5, "alt": true},
+    {"do": "wait_done", "timeout_ms": 60000},
+    {"do": "screenshot", "file": "57-alt-klick-julia.png"},
+    {"do": "back"},
+    {"do": "wait_done", "timeout_ms": 60000},
+    {"do": "quit"}
+  ]
+}

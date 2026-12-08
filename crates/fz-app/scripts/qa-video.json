@@ -1,0 +1,123 @@
+{
+ "window": [
+  1600,
+  900
+ ],
+ "actions": [
+  {
+   "do": "log",
+   "text": "QA: Video-Dialog, MP4 4 s, PNG-Folge 2 s, MP4 bis 1e20, Abbruch."
+  },
+  {
+   "do": "hint",
+   "show": false
+  },
+  {
+   "do": "panel",
+   "open": false
+  },
+  {
+   "do": "landmark",
+   "name": "Doppelspirale"
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "dialog",
+   "name": "video"
+  },
+  {
+   "do": "screenshot",
+   "file": "c01-video-dialog.png"
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "video",
+   "file": "v-doppelspirale-720p-4s.mp4",
+   "resolution": "720p",
+   "fps": 30,
+   "duration_s": 4,
+   "format": "mp4"
+  },
+  {
+   "do": "screenshot",
+   "file": "c02-video-fertig.png"
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "video",
+   "file": "v-png",
+   "resolution": "720p",
+   "fps": 30,
+   "duration_s": 2,
+   "format": "png"
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "location",
+   "dto": {
+    "formula": "mandelbrot",
+    "center_re": "-1.7685736563152709932817429153295447129341200534055498823375111352827765533646353820119779335363321986478087958745766432300860331022514",
+    "center_im": "0.00084334114537792940403207131093334209014385840178151786128453245309438318999248798359690384495208728001779806009590431079640070210898",
+    "zoom_log2": 66.4,
+    "max_iter": 20000
+   }
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "video",
+   "file": "v-1e20-720p-5s.mp4",
+   "resolution": "720p",
+   "fps": 30,
+   "duration_s": 5,
+   "format": "mp4"
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "video",
+   "file": "v-abbruch.mp4",
+   "resolution": "720p",
+   "fps": 30,
+   "duration_s": 5,
+   "format": "mp4",
+   "wait": false
+  },
+  {
+   "do": "wait_ms",
+   "ms": 1500
+  },
+  {
+   "do": "screenshot",
+   "file": "c03-video-laeuft.png"
+  },
+  {
+   "do": "cancel_video"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 1500
+  },
+  {
+   "do": "screenshot",
+   "file": "c04-video-abgebrochen.png"
+  },
+  {
+   "do": "quit"
+  }
+ ]
+}

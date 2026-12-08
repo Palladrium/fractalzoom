@@ -1,0 +1,300 @@
+{
+"window": [
+1280,
+800
+],
+"actions": [
+{
+"do": "hint",
+"show": false
+},
+{
+"do": "panel",
+"open": false
+},
+{
+"do": "auto_iterations",
+"on": false
+},
+{
+"do": "location",
+"dto": {
+"formula": "nova",
+"center_re": "-0.258985641",
+"center_im": "-0.008348150",
+"zoom_log2": 9.0,
+"max_iter": 5000,
+"params": [
+1,
+0,
+0,
+0
+]
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 120000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "vorher-nova-p2.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "location",
+"dto": {
+"formula": "nova",
+"center_re": "-0.258985641",
+"center_im": "-0.008348150",
+"zoom_log2": 30.0,
+"max_iter": 20000,
+"params": [
+1,
+0,
+0,
+0
+]
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 120000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "vorher-nova-p2-1e9.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "location",
+"dto": {
+"formula": "nova",
+"center_re": "-0.365345048154601639720572348452456692991943067507363",
+"center_im": "0.050694267913858332758202967371425736947988000721797",
+"zoom_log2": 100.0,
+"max_iter": 200000,
+"params": [
+1,
+0,
+0,
+0
+]
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 120000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "vorher-nova-1e30.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "auto_iterations",
+"on": true
+},
+{
+"do": "landmark",
+"name": "Zirkonstadt"
+},
+{
+"do": "wait_done",
+"timeout_ms": 120000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "vorher-lyap-Zirkonstad.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "landmark",
+"name": "Schwalbe"
+},
+{
+"do": "wait_done",
+"timeout_ms": 120000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "vorher-lyap-Schwalbe.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "landmark",
+"name": "Qualle"
+},
+{
+"do": "wait_done",
+"timeout_ms": 120000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "vorher-lyap-Qualle.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "landmark",
+"name": "Landschaft AABAB"
+},
+{
+"do": "wait_done",
+"timeout_ms": 120000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "vorher-lyap-Landschaft.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "landmark",
+"name": "Lange Folge"
+},
+{
+"do": "wait_done",
+"timeout_ms": 120000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "vorher-lyap-Lange Folg.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "landmark",
+"name": "Superstabile Linie bei 10²⁷"
+},
+{
+"do": "wait_done",
+"timeout_ms": 120000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "vorher-lyap-Superstabi.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "location",
+"dto": {
+"formula": "lyapunov",
+"center_re": "3.83",
+"center_im": "3.86",
+"zoom_log2": 66.438,
+"max_iter": 2000,
+"lyapunov_seq": "AB"
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 120000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "vorher-lyap-chaos-1e20.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "location",
+"dto": {
+"formula": "lyapunov",
+"center_re": "3.83",
+"center_im": "3.86",
+"zoom_log2": 199.314,
+"max_iter": 2000,
+"lyapunov_seq": "AB"
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 120000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "vorher-lyap-chaos-1e60.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "location",
+"dto": {
+"formula": "lyapunov",
+"center_re": "3.83",
+"center_im": "3.86",
+"zoom_log2": 332.19,
+"max_iter": 2000,
+"lyapunov_seq": "AB"
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 120000
+},
+{
+"do": "log_location"
+},
+{
+"do": "export",
+"file": "vorher-lyap-chaos-1e100.png",
+"resolution": "480p",
+"wait": true,
+"timeout_ms": 150000
+},
+{
+"do": "quit"
+}
+]
+}

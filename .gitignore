@@ -1,0 +1,38 @@
+# Fremdmaterial (groß, fremde Lizenzen) – nie ins Repository
+reference/vorgaenger/
+
+# Nicht öffentliche Dokumente (Clean Room: Analyse nach fremdem Quellcode, Rohnotizen)
+docs/analyse/
+docs/research_notes/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Build-Artefakte
+target/
+build/
+out/
+
+# Renderausgaben (Beispielbilder in examples/*/output/ bleiben versioniert)
+renders/
+*.exr
+
+# Protokolle und Notizdateien
+*.log
+!prototypes/k5-bla/output/bench.log
+*.tmp
+*.bak
+*.new
+*.orig
+
+# Editor / OS / Werkzeuge
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+desktop.ini
+
+# Portable Ausgabe und Release-Dateien (tools/dist.ps1)
+dist/

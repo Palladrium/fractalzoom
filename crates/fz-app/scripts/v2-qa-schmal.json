@@ -1,0 +1,8 @@
+{"window": [760, 480], "actions": [
+ {"do": "hint", "show": false}, {"do": "panel", "open": true},
+ {"do": "location", "dto": {"formula": "mandelbrot", "center_re": "-0.7436438870371587", "center_im": "0.1318259042053120", "zoom_log2": 40.0, "max_iter": 6000}},
+ {"do": "wait_done"}, {"do": "discover"}, {"do": "wait_done", "timeout_ms": 60000}, {"do": "wait_ms", "ms": 500}, {"do": "screenshot", "file": "s1-vorschlaege-760.png"},
+ {"do": "key", "name": "Escape"}, {"do": "minibrot", "choose": "none"}, {"do": "wait_done", "timeout_ms": 60000}, {"do": "wait_ms", "ms": 500}, {"do": "screenshot", "file": "s2-zielwahl-760.png"},
+ {"do": "key", "name": "Home"}, {"do": "wait_done"}, {"do": "wait_ms", "ms": 300}, {"do": "screenshot", "file": "s3-nach-pos1.png"},
+ {"do": "window_size", "w": 1000, "h": 640}, {"do": "wait_ms", "ms": 500}, {"do": "screenshot", "file": "s4-1000.png"},
+ {"do": "quit"}]}

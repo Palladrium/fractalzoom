@@ -1,0 +1,19 @@
+[package]
+name = "fz-core"
+description = "Mathematik von Fractalzoom: Orte, Formeln, Referenzorbit, BLA, CPU-Renderer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+fz-num.workspace = true
+bytemuck.workspace = true
+dashu-int.workspace = true
+dashu-base.workspace = true
+serde.workspace = true
+rayon.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+png.workspace = true

@@ -1,0 +1,15 @@
+[package]
+description = "K1-Prototyp: eigener Festkomma-Bignum für Mandelbrot-Referenzorbits (Messung gegen dashu und GMP)"
+license = "MIT OR Apache-2.0"
+publish = false
+name = "k1-bignum"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+dashu-float = "0.6.2"
+dashu-int = "0.6.2"
+
+[profile.release]
+codegen-units = 1
+lto = "fat"

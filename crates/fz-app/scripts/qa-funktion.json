@@ -1,0 +1,840 @@
+{
+ "window": [
+  1600,
+  900
+ ],
+ "actions": [
+  {
+   "do": "log",
+   "text": "QA: erster Start, Navigation, Verlauf, Orte/Dateien, Lesezeichen, Farben, Entdecken, Minibrot, Hilfe. Vorher in <out> anlegen: kaputt.fzl (abgeschnittenes JSON), kaputt.png (Zufallsbytes), fremd.png (PNG ohne Metadaten)."
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "wait_ms",
+   "ms": 300
+  },
+  {
+   "do": "screenshot",
+   "file": "a01-erster-start.png"
+  },
+  {
+   "do": "hint",
+   "show": false
+  },
+  {
+   "do": "mouse_wheel",
+   "x": 0.3,
+   "y": 0.4,
+   "lines": 3
+  },
+  {
+   "do": "mouse_drag",
+   "x0": 0.5,
+   "y0": 0.5,
+   "x1": 0.6,
+   "y1": 0.55
+  },
+  {
+   "do": "mouse_double_click",
+   "x": 0.42,
+   "y": 0.38
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "screenshot",
+   "file": "a02-nach-maus.png"
+  },
+  {
+   "do": "save_location",
+   "file": "h1.fzl"
+  },
+  {
+   "do": "key",
+   "name": "Plus"
+  },
+  {
+   "do": "key",
+   "name": "ArrowLeft"
+  },
+  {
+   "do": "key",
+   "name": "Q"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "screenshot",
+   "file": "a03-gedreht.png"
+  },
+  {
+   "do": "save_location",
+   "file": "h2.fzl"
+  },
+  {
+   "do": "key",
+   "name": "Backspace"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 200
+  },
+  {
+   "do": "save_location",
+   "file": "h-back1.fzl"
+  },
+  {
+   "do": "back"
+  },
+  {
+   "do": "save_location",
+   "file": "h-back2.fzl"
+  },
+  {
+   "do": "forward"
+  },
+  {
+   "do": "save_location",
+   "file": "h-fwd1.fzl"
+  },
+  {
+   "do": "key",
+   "name": "Y",
+   "ctrl": true
+  },
+  {
+   "do": "save_location",
+   "file": "h-fwd2.fzl"
+  },
+  {
+   "do": "landmark",
+   "name": "Doppelspirale"
+  },
+  {
+   "do": "preset",
+   "name": "Feuer"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "screenshot",
+   "file": "a04-doppelspirale-feuer.png"
+  },
+  {
+   "do": "save_location",
+   "file": "ort-doppelspirale.fzl"
+  },
+  {
+   "do": "export",
+   "file": "ort-doppelspirale.png",
+   "resolution": "720p",
+   "supersample": 1
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "formula",
+   "id": "burning_ship"
+  },
+  {
+   "do": "preset",
+   "name": "Eis"
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "open_file",
+   "path": "ort-doppelspirale.fzl"
+  },
+  {
+   "do": "save_location",
+   "file": "ort-nach-fzl.fzl"
+  },
+  {
+   "do": "formula",
+   "id": "newton3"
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "open_file",
+   "path": "ort-doppelspirale.png"
+  },
+  {
+   "do": "save_location",
+   "file": "ort-nach-png.fzl"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "screenshot",
+   "file": "a05-aus-png.png"
+  },
+  {
+   "do": "copy_paste_location"
+  },
+  {
+   "do": "save_location",
+   "file": "ort-nach-paste.fzl"
+  },
+  {
+   "do": "open_file",
+   "path": "kaputt.fzl"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 300
+  },
+  {
+   "do": "screenshot",
+   "file": "a06-kaputte-fzl.png"
+  },
+  {
+   "do": "open_file",
+   "path": "kaputt.png"
+  },
+  {
+   "do": "open_file",
+   "path": "fremd.png"
+  },
+  {
+   "do": "open_file",
+   "path": "gibt-es-nicht.fzl"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 300
+  },
+  {
+   "do": "screenshot",
+   "file": "a07-kaputte-png.png"
+  },
+  {
+   "do": "bookmark_add",
+   "name": "Doppelspirale in Feuer"
+  },
+  {
+   "do": "landmark",
+   "name": "Galaxie"
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "bookmark_add",
+   "name": "Galaxie"
+  },
+  {
+   "do": "formula",
+   "id": "buffalo"
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "bookmark_add",
+   "name": "Büffel"
+  },
+  {
+   "do": "bookmark_rename",
+   "index": 0,
+   "name": "Büffel (umbenannt) – sehr langer Name mit Umlauten äöü ß"
+  },
+  {
+   "do": "bookmark_delete",
+   "index": 1
+  },
+  {
+   "do": "bookmark_open",
+   "index": 1
+  },
+  {
+   "do": "tab",
+   "name": "orte"
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 1500
+  },
+  {
+   "do": "screenshot",
+   "file": "a08-lesezeichen.png"
+  },
+  {
+   "do": "landmark",
+   "name": "Seepferdchental"
+  },
+  {
+   "do": "tab",
+   "name": "farben"
+  },
+  {
+   "do": "preset",
+   "name": "Nachtgold"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 150
+  },
+  {
+   "do": "preset",
+   "name": "Neon"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 150
+  },
+  {
+   "do": "preset",
+   "name": "Polarlicht"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 150
+  },
+  {
+   "do": "preset",
+   "name": "Kirschblüte"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 150
+  },
+  {
+   "do": "preset",
+   "name": "Graustufen"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 150
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "screenshot",
+   "file": "a09-farben-graustufen.png"
+  },
+  {
+   "do": "coloring",
+   "value": {
+    "gradient": {
+     "name": "Test",
+     "stops": [
+      {
+       "pos": 0,
+       "color": [
+        10,
+        10,
+        40
+       ]
+      },
+      {
+       "pos": 0.3,
+       "color": [
+        250,
+        200,
+        40
+       ]
+      },
+      {
+       "pos": 0.6,
+       "color": [
+        200,
+        30,
+        90
+       ]
+      }
+     ]
+    },
+    "transfer": "Linear",
+    "density": 2,
+    "offset": 0.25,
+    "interior": [
+     30,
+     0,
+     60
+    ],
+    "edge_width": 1.5,
+    "newton_shading": 1
+   }
+  },
+  {
+   "do": "wait_ms",
+   "ms": 250
+  },
+  {
+   "do": "screenshot",
+   "file": "a10-linear.png"
+  },
+  {
+   "do": "coloring",
+   "value": {
+    "gradient": {
+     "name": "Test",
+     "stops": [
+      {
+       "pos": 0,
+       "color": [
+        10,
+        10,
+        40
+       ]
+      },
+      {
+       "pos": 0.3,
+       "color": [
+        250,
+        200,
+        40
+       ]
+      },
+      {
+       "pos": 0.6,
+       "color": [
+        200,
+        30,
+        90
+       ]
+      }
+     ]
+    },
+    "transfer": "Sqrt",
+    "density": 2,
+    "offset": 0.25,
+    "interior": [
+     30,
+     0,
+     60
+    ],
+    "edge_width": 1.5,
+    "newton_shading": 1
+   }
+  },
+  {
+   "do": "wait_ms",
+   "ms": 250
+  },
+  {
+   "do": "screenshot",
+   "file": "a11-wurzel.png"
+  },
+  {
+   "do": "coloring",
+   "value": {
+    "gradient": {
+     "name": "Test",
+     "stops": [
+      {
+       "pos": 0,
+       "color": [
+        10,
+        10,
+        40
+       ]
+      },
+      {
+       "pos": 0.3,
+       "color": [
+        250,
+        200,
+        40
+       ]
+      },
+      {
+       "pos": 0.6,
+       "color": [
+        200,
+        30,
+        90
+       ]
+      }
+     ]
+    },
+    "transfer": "Log",
+    "density": 2,
+    "offset": 0.25,
+    "interior": [
+     30,
+     0,
+     60
+    ],
+    "edge_width": 1.5,
+    "newton_shading": 1
+   }
+  },
+  {
+   "do": "wait_ms",
+   "ms": 250
+  },
+  {
+   "do": "screenshot",
+   "file": "a12-log.png"
+  },
+  {
+   "do": "coloring",
+   "value": {
+    "gradient": {
+     "name": "Test",
+     "stops": [
+      {
+       "pos": 0,
+       "color": [
+        10,
+        10,
+        40
+       ]
+      },
+      {
+       "pos": 0.3,
+       "color": [
+        250,
+        200,
+        40
+       ]
+      },
+      {
+       "pos": 0.6,
+       "color": [
+        200,
+        30,
+        90
+       ]
+      }
+     ]
+    },
+    "transfer": "Histogram",
+    "density": 2,
+    "offset": 0.25,
+    "interior": [
+     30,
+     0,
+     60
+    ],
+    "edge_width": 1.5,
+    "newton_shading": 1
+   }
+  },
+  {
+   "do": "wait_ms",
+   "ms": 250
+  },
+  {
+   "do": "screenshot",
+   "file": "a13-histogramm.png"
+  },
+  {
+   "do": "color_cycle",
+   "on": true
+  },
+  {
+   "do": "frame_stats"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 1500
+  },
+  {
+   "do": "frame_stats"
+  },
+  {
+   "do": "screenshot",
+   "file": "a14-farbzyklus.png"
+  },
+  {
+   "do": "color_cycle",
+   "on": false
+  },
+  {
+   "do": "formula",
+   "id": "newton5"
+  },
+  {
+   "do": "coloring",
+   "value": {
+    "gradient": {
+     "name": "Test",
+     "stops": [
+      {
+       "pos": 0,
+       "color": [
+        10,
+        10,
+        40
+       ]
+      },
+      {
+       "pos": 0.3,
+       "color": [
+        250,
+        200,
+        40
+       ]
+      },
+      {
+       "pos": 0.6,
+       "color": [
+        200,
+        30,
+        90
+       ]
+      }
+     ]
+    },
+    "transfer": "Log",
+    "density": 1,
+    "offset": 0,
+    "interior": [
+     0,
+     0,
+     0
+    ],
+    "edge_width": 0,
+    "newton_shading": 0
+   }
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "screenshot",
+   "file": "a15-newton-ohne-schattierung.png"
+  },
+  {
+   "do": "coloring",
+   "value": {
+    "gradient": {
+     "name": "Test",
+     "stops": [
+      {
+       "pos": 0,
+       "color": [
+        10,
+        10,
+        40
+       ]
+      },
+      {
+       "pos": 0.3,
+       "color": [
+        250,
+        200,
+        40
+       ]
+      },
+      {
+       "pos": 0.6,
+       "color": [
+        200,
+        30,
+        90
+       ]
+      }
+     ]
+    },
+    "transfer": "Log",
+    "density": 1,
+    "offset": 0,
+    "interior": [
+     0,
+     0,
+     0
+    ],
+    "edge_width": 0,
+    "newton_shading": 3
+   }
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "screenshot",
+   "file": "a16-newton-schattierung-3.png"
+  },
+  {
+   "do": "preset",
+   "name": "Nachtgold"
+  },
+  {
+   "do": "formula",
+   "id": "mandelbrot"
+  },
+  {
+   "do": "landmark",
+   "name": "Seepferdchental"
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "key",
+   "name": "E"
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 1500
+  },
+  {
+   "do": "screenshot",
+   "file": "a17-entdecken.png"
+  },
+  {
+   "do": "key",
+   "name": "Escape"
+  },
+  {
+   "do": "key",
+   "name": "M"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "screenshot",
+   "file": "a18-minibrot-1.png"
+  },
+  {
+   "do": "save_location",
+   "file": "minibrot-1.fzl"
+  },
+  {
+   "do": "key",
+   "name": "M"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "screenshot",
+   "file": "a19-minibrot-2.png"
+  },
+  {
+   "do": "save_location",
+   "file": "minibrot-2.fzl"
+  },
+  {
+   "do": "tab",
+   "name": "ansicht"
+  },
+  {
+   "do": "resolution",
+   "value": "1080p"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "resolution",
+   "value": "1440p"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "resolution",
+   "value": "4K"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "resolution",
+   "value": "720p"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "screenshot",
+   "file": "a20-ansicht.png"
+  },
+  {
+   "do": "key",
+   "name": "F1"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 300
+  },
+  {
+   "do": "screenshot",
+   "file": "a21-hilfe.png"
+  },
+  {
+   "do": "key",
+   "name": "F1"
+  },
+  {
+   "do": "dialog",
+   "name": "settings"
+  },
+  {
+   "do": "screenshot",
+   "file": "a22-einstellungen.png"
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "dialog",
+   "name": "fractal_menu"
+  },
+  {
+   "do": "screenshot",
+   "file": "a23-fraktalmenue.png"
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "tab",
+   "name": "fraktale"
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "wait_ms",
+   "ms": 800
+  },
+  {
+   "do": "screenshot",
+   "file": "a24-galerie.png"
+  },
+  {
+   "do": "quit"
+  }
+ ]
+}

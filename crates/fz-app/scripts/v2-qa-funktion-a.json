@@ -1,0 +1,725 @@
+{
+"window": [
+1280,
+800
+],
+"actions": [
+{
+"do": "log",
+"text": "A: Erststart (leerer Datenordner)"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "a00-erststart.png"
+},
+{
+"do": "hint",
+"show": false
+},
+{
+"do": "screen_click",
+"x": 40,
+"y": 26
+},
+{
+"do": "wait_ms",
+"ms": 300
+},
+{
+"do": "screenshot",
+"file": "a01-menue.png"
+},
+{
+"do": "screen_hover",
+"x": 80,
+"y": 70
+},
+{
+"do": "wait_ms",
+"ms": 350
+},
+{
+"do": "screenshot",
+"file": "a02-menue-0.png"
+},
+{
+"do": "screen_hover",
+"x": 80,
+"y": 100
+},
+{
+"do": "wait_ms",
+"ms": 350
+},
+{
+"do": "screenshot",
+"file": "a02-menue-1.png"
+},
+{
+"do": "screen_hover",
+"x": 80,
+"y": 130
+},
+{
+"do": "wait_ms",
+"ms": 350
+},
+{
+"do": "screenshot",
+"file": "a02-menue-2.png"
+},
+{
+"do": "screen_hover",
+"x": 80,
+"y": 160
+},
+{
+"do": "wait_ms",
+"ms": 350
+},
+{
+"do": "screenshot",
+"file": "a02-menue-3.png"
+},
+{
+"do": "screen_hover",
+"x": 80,
+"y": 190
+},
+{
+"do": "wait_ms",
+"ms": 350
+},
+{
+"do": "screenshot",
+"file": "a02-menue-4.png"
+},
+{
+"do": "screen_hover",
+"x": 80,
+"y": 220
+},
+{
+"do": "wait_ms",
+"ms": 350
+},
+{
+"do": "screenshot",
+"file": "a02-menue-5.png"
+},
+{
+"do": "screen_hover",
+"x": 80,
+"y": 250
+},
+{
+"do": "wait_ms",
+"ms": 350
+},
+{
+"do": "screenshot",
+"file": "a02-menue-6.png"
+},
+{
+"do": "screen_hover",
+"x": 80,
+"y": 280
+},
+{
+"do": "wait_ms",
+"ms": 350
+},
+{
+"do": "screenshot",
+"file": "a02-menue-7.png"
+},
+{
+"do": "key",
+"name": "Escape"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "dialog",
+"name": "help"
+},
+{
+"do": "wait_ms",
+"ms": 400
+},
+{
+"do": "screenshot",
+"file": "a03-dialog-help.png"
+},
+{
+"do": "screen_wheel",
+"x": 640,
+"y": 400,
+"lines": -12
+},
+{
+"do": "wait_ms",
+"ms": 250
+},
+{
+"do": "screenshot",
+"file": "a03-dialog-help-0.png"
+},
+{
+"do": "screen_wheel",
+"x": 640,
+"y": 400,
+"lines": -12
+},
+{
+"do": "wait_ms",
+"ms": 250
+},
+{
+"do": "screenshot",
+"file": "a03-dialog-help-1.png"
+},
+{
+"do": "screen_wheel",
+"x": 640,
+"y": 400,
+"lines": -12
+},
+{
+"do": "wait_ms",
+"ms": 250
+},
+{
+"do": "screenshot",
+"file": "a03-dialog-help-2.png"
+},
+{
+"do": "screen_wheel",
+"x": 640,
+"y": 400,
+"lines": -12
+},
+{
+"do": "wait_ms",
+"ms": 250
+},
+{
+"do": "screenshot",
+"file": "a03-dialog-help-3.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "dialog",
+"name": "about"
+},
+{
+"do": "wait_ms",
+"ms": 400
+},
+{
+"do": "screenshot",
+"file": "a03-dialog-about.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "dialog",
+"name": "settings"
+},
+{
+"do": "wait_ms",
+"ms": 400
+},
+{
+"do": "screenshot",
+"file": "a03-dialog-settings.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "dialog",
+"name": "fractal_menu"
+},
+{
+"do": "wait_ms",
+"ms": 400
+},
+{
+"do": "screenshot",
+"file": "a03-dialog-fractal_menu.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "menu",
+"name": "SaveImage"
+},
+{
+"do": "wait_ms",
+"ms": 400
+},
+{
+"do": "screenshot",
+"file": "a04-dialog-bild.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "menu",
+"name": "Video"
+},
+{
+"do": "wait_ms",
+"ms": 400
+},
+{
+"do": "screenshot",
+"file": "a04-dialog-video.png"
+},
+{
+"do": "dialog",
+"name": "none"
+},
+{
+"do": "panel",
+"open": true
+},
+{
+"do": "tab",
+"name": "fraktale"
+},
+{
+"do": "wait_ms",
+"ms": 600
+},
+{
+"do": "screenshot",
+"file": "a05-reiter-fraktale.png"
+},
+{
+"do": "tab",
+"name": "farben"
+},
+{
+"do": "wait_ms",
+"ms": 600
+},
+{
+"do": "screenshot",
+"file": "a05-reiter-farben.png"
+},
+{
+"do": "tab",
+"name": "orte"
+},
+{
+"do": "wait_ms",
+"ms": 600
+},
+{
+"do": "screenshot",
+"file": "a05-reiter-orte.png"
+},
+{
+"do": "tab",
+"name": "ansicht"
+},
+{
+"do": "wait_ms",
+"ms": 600
+},
+{
+"do": "screenshot",
+"file": "a05-reiter-ansicht.png"
+},
+{
+"do": "tab",
+"name": "farben"
+},
+{
+"do": "color_groups",
+"open": true
+},
+{
+"do": "wait_ms",
+"ms": 300
+},
+{
+"do": "screenshot",
+"file": "a06-farben-offen-0.png"
+},
+{
+"do": "screen_wheel",
+"x": 1150,
+"y": 450,
+"lines": -10
+},
+{
+"do": "wait_ms",
+"ms": 250
+},
+{
+"do": "screenshot",
+"file": "a06-farben-offen-1.png"
+},
+{
+"do": "screen_wheel",
+"x": 1150,
+"y": 450,
+"lines": -10
+},
+{
+"do": "wait_ms",
+"ms": 250
+},
+{
+"do": "screenshot",
+"file": "a06-farben-offen-2.png"
+},
+{
+"do": "screen_wheel",
+"x": 1150,
+"y": 450,
+"lines": -10
+},
+{
+"do": "wait_ms",
+"ms": 250
+},
+{
+"do": "screenshot",
+"file": "a06-farben-offen-3.png"
+},
+{
+"do": "screen_wheel",
+"x": 1150,
+"y": 450,
+"lines": -10
+},
+{
+"do": "wait_ms",
+"ms": 250
+},
+{
+"do": "screenshot",
+"file": "a06-farben-offen-4.png"
+},
+{
+"do": "screen_wheel",
+"x": 1150,
+"y": 450,
+"lines": -10
+},
+{
+"do": "wait_ms",
+"ms": 250
+},
+{
+"do": "screenshot",
+"file": "a06-farben-offen-5.png"
+},
+{
+"do": "color_groups",
+"open": false
+},
+{
+"do": "location",
+"dto": {
+"formula": "mandelbrot",
+"center_re": "-0.7436438870371587",
+"center_im": "0.1318259042053120",
+"zoom_log2": 40.0,
+"max_iter": 6000
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "menu",
+"name": "Stil:kupfer-relief"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "wait_ms",
+"ms": 300
+},
+{
+"do": "screenshot",
+"file": "a07-stil-kupfer-relief.png"
+},
+{
+"do": "menu",
+"name": "Stil:saphir"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "wait_ms",
+"ms": 300
+},
+{
+"do": "screenshot",
+"file": "a07-stil-saphir.png"
+},
+{
+"do": "menu",
+"name": "Stil:streifen-seide"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "wait_ms",
+"ms": 300
+},
+{
+"do": "screenshot",
+"file": "a07-stil-streifen-seide.png"
+},
+{
+"do": "menu",
+"name": "Stil:neon-filament"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "wait_ms",
+"ms": 300
+},
+{
+"do": "screenshot",
+"file": "a07-stil-neon-filament.png"
+},
+{
+"do": "menu",
+"name": "Stil:konturbaender"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "wait_ms",
+"ms": 300
+},
+{
+"do": "screenshot",
+"file": "a07-stil-konturbaender.png"
+},
+{
+"do": "menu",
+"name": "Stil:hoehenlinien"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "wait_ms",
+"ms": 300
+},
+{
+"do": "screenshot",
+"file": "a07-stil-hoehenlinien.png"
+},
+{
+"do": "menu",
+"name": "Stil:schwarze-ringe"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "wait_ms",
+"ms": 300
+},
+{
+"do": "screenshot",
+"file": "a07-stil-schwarze-ringe.png"
+},
+{
+"do": "menu",
+"name": "Stil:streifen-seide"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "bookmark_add",
+"name": "QA Seidenstreifen"
+},
+{
+"do": "save_location",
+"file": "qa-seide.fzl"
+},
+{
+"do": "export",
+"file": "qa-seide.png",
+"resolution": "480p",
+"wait": true
+},
+{
+"do": "export",
+"file": "qa-seide16.png",
+"resolution": "480p",
+"sixteen_bit": true,
+"supersample": 2,
+"wait": true
+},
+{
+"do": "menu",
+"name": "Stil:kupfer-relief"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "formula",
+"id": "burning_ship"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "open_file",
+"path": "qa-seide.fzl"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "screenshot",
+"file": "a08-geoeffnet-fzl.png"
+},
+{
+"do": "log_location"
+},
+{
+"do": "formula",
+"id": "burning_ship"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "open_file",
+"path": "qa-seide.png"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "screenshot",
+"file": "a08-geoeffnet-png.png"
+},
+{
+"do": "log_location"
+},
+{
+"do": "formula",
+"id": "burning_ship"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "bookmark_open",
+"index": 0
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "screenshot",
+"file": "a08-geoeffnet-fundort.png"
+},
+{
+"do": "log_location"
+},
+{
+"do": "copy_paste_location"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "log_location"
+},
+{
+"do": "theme",
+"value": "light"
+},
+{
+"do": "tab",
+"name": "orte"
+},
+{
+"do": "wait_ms",
+"ms": 800
+},
+{
+"do": "screenshot",
+"file": "a09-hell-orte.png"
+},
+{
+"do": "tab",
+"name": "farben"
+},
+{
+"do": "wait_ms",
+"ms": 300
+},
+{
+"do": "screenshot",
+"file": "a09-hell-farben.png"
+},
+{
+"do": "theme",
+"value": "dark"
+},
+{
+"do": "quit"
+}
+]
+}

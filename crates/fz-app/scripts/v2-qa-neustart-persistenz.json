@@ -1,0 +1,57 @@
+{
+"window": [
+1280,
+800
+],
+"actions": [
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "b00-neustart.png"
+},
+{
+"do": "log_location"
+},
+{
+"do": "panel",
+"open": true
+},
+{
+"do": "tab",
+"name": "orte"
+},
+{
+"do": "wait_ms",
+"ms": 1500
+},
+{
+"do": "screenshot",
+"file": "b01-orte-fundorte.png"
+},
+{
+"do": "bookmark_open",
+"index": 0
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "screenshot",
+"file": "b02-fundort.png"
+},
+{
+"do": "log_location"
+},
+{
+"do": "quit"
+}
+]
+}

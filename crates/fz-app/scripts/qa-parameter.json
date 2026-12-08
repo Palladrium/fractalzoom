@@ -1,0 +1,302 @@
+{
+ "window": [
+  1280,
+  800
+ ],
+ "actions": [
+  {
+   "do": "log",
+   "text": "QA: Phoenix p, Nova-Relaxation, Glynn-Exponent, Lyapunov-Folgen, Drehung (Exporte p-*.png)."
+  },
+  {
+   "do": "hint",
+   "show": false
+  },
+  {
+   "do": "panel",
+   "open": false
+  },
+  {
+   "do": "auto_iterations",
+   "on": false
+  },
+  {
+   "do": "location",
+   "dto": {
+    "formula": "phoenix",
+    "center_re": "0",
+    "center_im": "0",
+    "zoom_log2": 0.3,
+    "max_iter": 1000,
+    "julia": [
+     0.5667,
+     0
+    ],
+    "params": [
+     -0.5,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "p-phoenix-std.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "location",
+   "dto": {
+    "formula": "phoenix",
+    "center_re": "0",
+    "center_im": "0",
+    "zoom_log2": 0.3,
+    "max_iter": 1000,
+    "julia": [
+     0.5667,
+     0
+    ],
+    "params": [
+     -0.35,
+     0.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "p-phoenix-p.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "location",
+   "dto": {
+    "formula": "nova",
+    "center_re": "-0.45",
+    "center_im": "0",
+    "zoom_log2": 2.3,
+    "max_iter": 200,
+    "params": [
+     1.6,
+     0.3,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "p-nova-r.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "location",
+   "dto": {
+    "formula": "glynn",
+    "center_re": "0",
+    "center_im": "0",
+    "zoom_log2": 0.8,
+    "max_iter": 1000,
+    "julia": [
+     -0.2,
+     0
+    ],
+    "params": [
+     2,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "p-glynn-2.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "location",
+   "dto": {
+    "formula": "glynn",
+    "center_re": "0",
+    "center_im": "0",
+    "zoom_log2": 0.8,
+    "max_iter": 1000,
+    "julia": [
+     -0.2,
+     0
+    ],
+    "params": [
+     1.05,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "p-glynn-105.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "location",
+   "dto": {
+    "formula": "lyapunov",
+    "center_re": "3",
+    "center_im": "3",
+    "zoom_log2": 1.84,
+    "max_iter": 1000,
+    "lyapunov_seq": "AABAB"
+   }
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "p-lyap-aabab.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "location",
+   "dto": {
+    "formula": "lyapunov",
+    "center_re": "3.4",
+    "center_im": "3.4",
+    "zoom_log2": 2.5,
+    "max_iter": 1000,
+    "lyapunov_seq": "BBBBBBAAAAAA"
+   }
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "p-lyap-bbbbbbaaaaaa.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "location",
+   "dto": {
+    "formula": "lyapunov",
+    "center_re": "3",
+    "center_im": "3",
+    "zoom_log2": 1.84,
+    "max_iter": 1000,
+    "lyapunov_seq": "A"
+   }
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "p-lyap-a.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "location",
+   "dto": {
+    "formula": "mandelbrot",
+    "center_re": "-0.7470",
+    "center_im": "0.1080",
+    "zoom_log2": 7,
+    "max_iter": 2000,
+    "rotation_deg": 30
+   }
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "p-mandel-rot30.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "quit"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+[package]
+name = "k5-bla"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+dashu-float = "0.6.2"
+dashu-int = "0.6.2"
+png = "0.18.1"
+rayon = "1.12.0"
+
+[profile.release]
+debug = false
+codegen-units = 1
+lto = "thin"

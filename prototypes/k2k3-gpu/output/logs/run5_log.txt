@@ -1,0 +1,33 @@
+[szene] m4e40 Zoom 4e40 800×450: 198 Bit, Referenz 5060 It. (Period) in 0.01 s, Pixelabstand 2^-141.7
+[szene] m1e97 Zoom 1e97 800×450: 386 Bit, Referenz 20353 It. (Period) in 0.04 s, Pixelabstand 2^-329.0
+[szene] m2e333 Zoom 2e333 800×450: 1171 Bit, Referenz 162952 It. (Period) in 0.40 s, Pixelabstand 2^-1114.0
+[szene] m4e755 Zoom 4e755 800×450: 2574 Bit, Referenz 651855 It. (Period) in 2.84 s, Pixelabstand 2^-2516.9
+[szene] m1e1135 Zoom 1e1135 800×450: 3834 Bit, Referenz 1303804 It. (Period) in 8.36 s, Pixelabstand 2^-3777.2
+[gpu] Backends(VULKAN): Adapter ["AMD Radeon(TM) Graphics", "NVIDIA GeForce RTX 3060"]
+[gpu] öffne Gerät auf 'NVIDIA GeForce RTX 3060' (Vulkan, Treiber NVIDIA 560.94)
+[gpu] Selbsttest: fma fused 65536/65536 -> dfexp nutzt fma; two_sum geschützt 65536/65536
+[probe] nvidia-vulkan fexp+bla 64×64: 4 Submits, GPU 3.8 ms (max Submit 1.72 ms), 176.97 Mrd. It/s
+[bla-zeit] m4e40 fertig
+[probe] nvidia-vulkan fexp+bla 64×64: 4 Submits, GPU 4.0 ms (max Submit 1.71 ms), 739.98 Mrd. It/s
+[bla-zeit] m1e97 fertig
+[probe] nvidia-vulkan fexp+bla 64×64: 4 Submits, GPU 5.0 ms (max Submit 1.77 ms), 3032.37 Mrd. It/s
+[bla-zeit] m2e333 fertig
+[probe] nvidia-vulkan fexp+bla 64×64: 4 Submits, GPU 6.4 ms (max Submit 2.33 ms), 10348.63 Mrd. It/s
+[bla-zeit] m4e755 fertig
+[probe] nvidia-vulkan fexp+bla 64×64: 4 Submits, GPU 7.6 ms (max Submit 2.75 ms), 18072.08 Mrd. It/s
+[bla-zeit] m1e1135 fertig
+[bla] geschrieben: output/bla_zeit_nvidia-vulkan.md
+[gpu] Backends(DX12): Adapter ["AMD Radeon(TM) Graphics", "NVIDIA GeForce RTX 3060", "Microsoft Basic Render Driver"]
+[gpu] öffne Gerät auf 'NVIDIA GeForce RTX 3060' (Dx12, Treiber 32.0.15.6094 )
+[gpu] Selbsttest: fma fused 1/65536 -> dfexp nutzt Dekker-Produkt; two_sum geschützt 65536/65536
+[probe] nvidia-dx12 fexp+bla 64×64: 4 Submits, GPU 3.9 ms (max Submit 1.77 ms), 171.98 Mrd. It/s
+[bla-zeit] m4e40 fertig
+[probe] nvidia-dx12 fexp+bla 64×64: 4 Submits, GPU 4.1 ms (max Submit 1.77 ms), 707.94 Mrd. It/s
+[bla-zeit] m1e97 fertig
+[probe] nvidia-dx12 fexp+bla 64×64: 4 Submits, GPU 5.2 ms (max Submit 1.84 ms), 2926.85 Mrd. It/s
+[bla-zeit] m2e333 fertig
+[probe] nvidia-dx12 fexp+bla 64×64: 4 Submits, GPU 6.5 ms (max Submit 2.26 ms), 10260.49 Mrd. It/s
+[bla-zeit] m4e755 fertig
+[probe] nvidia-dx12 fexp+bla 64×64: 5 Submits, GPU 7.9 ms (max Submit 3.36 ms), 17228.59 Mrd. It/s
+[bla-zeit] m1e1135 fertig
+[bla] geschrieben: output/bla_zeit_nvidia-dx12.md

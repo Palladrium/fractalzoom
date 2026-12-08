@@ -1,0 +1,20 @@
+[package]
+name = "formel-labor"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+description = "P9 Formel-Labor: neue Fraktalformeln erzeugen, rendern, bewerten (Prototyp, nicht Teil des Workspace)"
+
+# Eigenständig, kein Workspace-Mitglied (eigenes target/).
+[workspace]
+
+[dependencies]
+png = "0.18.1"
+rayon = "1.12.0"
+
+[profile.release]
+debug = false
+codegen-units = 1
+lto = "thin"
+opt-level = 3

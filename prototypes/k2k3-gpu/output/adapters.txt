@@ -1,0 +1,17 @@
+## Backend Backends(VULKAN): 2 Adapter
+- AMD Radeon(TM) Graphics | Typ IntegratedGpu | Vendor 0x1002 Device 0x1638 | Treiber 'AMD proprietary driver' '26.5.2 (AMD proprietary shader compiler)'
+  Features: SHADER_F64, SHADER_INT64, TIMESTAMP_QUERY, SUBGROUP, SHADER_F16
+  max_storage_buffer_binding_size 2047 MiB, max_buffer_size 2048 MiB, max_compute_workgroups_per_dimension 65535
+- NVIDIA GeForce RTX 3060 | Typ DiscreteGpu | Vendor 0x10de Device 0x2504 | Treiber 'NVIDIA' '560.94'
+  Features: SHADER_F64, SHADER_INT64, TIMESTAMP_QUERY, SUBGROUP, SHADER_F16
+  max_storage_buffer_binding_size 2047 MiB, max_buffer_size 4094 MiB, max_compute_workgroups_per_dimension 65535
+## Backend Backends(DX12): 3 Adapter
+- AMD Radeon(TM) Graphics | Typ IntegratedGpu | Vendor 0x1002 Device 0x1638 | Treiber '31.0.21925.1001' ''
+  Features: TIMESTAMP_QUERY
+  max_storage_buffer_binding_size 2047 MiB, max_buffer_size 2047 MiB, max_compute_workgroups_per_dimension 65535
+- NVIDIA GeForce RTX 3060 | Typ DiscreteGpu | Vendor 0x10de Device 0x2504 | Treiber '32.0.15.6094' ''
+  Features: TIMESTAMP_QUERY
+  max_storage_buffer_binding_size 2047 MiB, max_buffer_size 2047 MiB, max_compute_workgroups_per_dimension 65535
+- Microsoft Basic Render Driver | Typ Cpu | Vendor 0x1414 Device 0x008c | Treiber '10.0.19041.5794' ''
+  Features: TIMESTAMP_QUERY
+  max_storage_buffer_binding_size 2047 MiB, max_buffer_size 2047 MiB, max_compute_workgroups_per_dimension 65535

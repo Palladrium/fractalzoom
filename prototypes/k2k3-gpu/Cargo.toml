@@ -1,0 +1,21 @@
+[package]
+name = "k2k3-gpu"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Prototyp K2+K3: GPU-Zahlentypen für Deep-Zoom-Perturbation und TDR-sichere, fortsetzbare Dispatches"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+wgpu = "30.0.2"
+pollster = "1.0.3"
+bytemuck = { version = "1.25", features = ["derive"] }
+dashu-float = "0.6.2"
+dashu-int = "0.6.2"
+rayon = "1.12.0"
+png = "0.18.1"
+
+[profile.release]
+debug = 1
+codegen-units = 1
+lto = "thin"

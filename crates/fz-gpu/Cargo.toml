@@ -1,0 +1,30 @@
+[package]
+name = "fz-gpu"
+description = "GPU-Rechenkern von Fractalzoom (wgpu/WGSL): Zahlentyp-Leiter, BLA, fortsetzbare Dispatches, Färbe-Shader"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+fz-core.workspace = true
+fz-color.workspace = true
+wgpu.workspace = true
+bytemuck.workspace = true
+pollster.workspace = true
+parking_lot.workspace = true
+log.workspace = true
+
+[dev-dependencies]
+# Nur für die Tests: Hochpräzisions-Referenz (Referenzorbit, direkte Iteration als Wahrheit).
+dashu-float.workspace = true
+dashu-int.workspace = true
+dashu-base.workspace = true
+# Abweichungskarten der K5-Regression (t_k5) als PNG
+png.workspace = true
+# Orte der Julia-/K3-Tests (t_julia) als JSON
+serde_json.workspace = true
+
+[[test]]
+name = "gpu"
+path = "tests/gpu/main.rs"

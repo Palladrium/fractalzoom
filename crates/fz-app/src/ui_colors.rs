@@ -1,0 +1,891 @@
+//! Reiter „Farben“ der Seitenleiste (Färbung V2, `docs/entwurf/faerbung-v2.md` §9).
+//!
+//! Oben stehen die einfachen Einstellungen: Stil, Farbverlauf, Vorlagen, Verteilung. Darunter
+//! folgen einklappbare Gruppen für Fortgeschrittene: Bänder und Sprünge, Iterationsregeln, Relief
+//! und Glanz, Leuchtfäden, Kanten und Innenfarbe, Bild, Qualität.
+//!
+//! Jeder Regler zeigt seinen Wert als Zahlenfeld (anklicken und eintippen). Ein Rechtsklick auf
+//! den Regler setzt den Standardwert. Alle Änderungen wirken sofort, ohne Neuberechnung.
+
+use std::ops::RangeInclusive;
+
+use eframe::egui::{self, Color32, CornerRadius, Rect, RichText, Sense, Stroke, Ui, Vec2};
+use fz_color::{ColorStop, Coloring, IterRule, MAX_RULES, MAX_STEPS, Post, RuleKind, Transfer, presets};
+use fz_core::FormulaKind;
+use fz_core::types::flags;
+
+use crate::app::{App, CanvasMode, IterTarget};
+use crate::theme::{self, icon};
+
+/// Darstellung eines Reglerwerts.
+#[derive(Clone, Copy)]
+enum Unit {
+    /// Zahl mit Nachkommastellen und Einheit, wahlweise logarithmischer Regler.
+    Num { decimals: usize, suffix: &'static str, log: bool },
+    /// Gespeichert als 0..1 (oder mehr), angezeigt in Prozent.
+    Pct { decimals: usize, log: bool },
+}
+
+const fn num(decimals: usize, suffix: &'static str) -> Unit {
+    Unit::Num { decimals, suffix, log: false }
+}
+
+const fn num_log(decimals: usize, suffix: &'static str) -> Unit {
+    Unit::Num { decimals, suffix, log: true }
+}
+
+const PCT: Unit = Unit::Pct { decimals: 0, log: false };
+
+/// Zahl mit deutschem Komma.
+fn de_num(x: f64, decimals: usize) -> String {
+    format!("{x:.decimals$}").replace('.', ",")
+}
+
+fn unit_text(v: f32, unit: Unit) -> String {
+    match unit {
+        Unit::Num { decimals, suffix, .. } => format!("{}{suffix}", de_num(v as f64, decimals)),
+        Unit::Pct { decimals, .. } => format!("{} %", de_num(v as f64 * 100.0, decimals)),
+    }
+}
+
+/// Regler mit Zahlenfeld. Rechtsklick setzt `default`. Rückgabe: geändert.
+fn slider(ui: &mut Ui, v: &mut f32, range: RangeInclusive<f32>, default: f32, unit: Unit) -> bool {
+    let (scale, decimals, suffix, log) = match unit {
+        Unit::Num { decimals, suffix, log } => (1.0, decimals, suffix, log),
+        Unit::Pct { decimals, log } => (100.0, decimals, " %", log),
+    };
+    let mut x = *v * scale;
+    let r = ui.add(
+        egui::Slider::new(&mut x, (*range.start() * scale)..=(*range.end() * scale))
+            .logarithmic(log)
+            .max_decimals(decimals)
+            .suffix(suffix)
+            .clamping(egui::SliderClamping::Always),
+    );
+    if r.secondary_clicked() {
+        *v = default;
+        return true;
+    }
+    if r.changed() {
+        *v = x / scale;
+        return true;
+    }
+    false
+}
+
+/// Zeile im Raster: Beschriftung mit Erklärung, Regler mit Zahlenfeld.
+fn row(ui: &mut Ui, label: &str, tip: &str, v: &mut f32, range: RangeInclusive<f32>, default: f32, unit: Unit) -> bool {
+    ui.label(label)
+        .on_hover_text(format!("{tip}\n\nRechtsklick auf den Regler: Standardwert ({}).", unit_text(default, unit)));
+    let c = slider(ui, v, range, default, unit);
+    ui.end_row();
+    c
+}
+
+/// Feld für Iterationszahlen (großer Bereich, Kommazahlen erlaubt).
+fn iter_field(ui: &mut Ui, v: &mut f64, range: RangeInclusive<f64>, tip: &str) -> bool {
+    let speed = (v.abs() * 0.002).max(0.05);
+    ui.add(egui::DragValue::new(v).range(range).speed(speed).max_decimals(3)).on_hover_text(tip).changed()
+}
+
+/// Glatte Iterationszahl lesbar: „12.345,67“.
+pub fn iter_text(nu: f64) -> String {
+    let whole = nu.floor().max(0.0);
+    let frac = ((nu - whole) * 100.0).round() as u64;
+    let (whole, frac) = if frac >= 100 { (whole + 1.0, 0) } else { (whole, frac) };
+    format!("{},{frac:02}", theme::thousands(whole as u64))
+}
+
+/// Merkzettel für „alle Gruppen öffnen/schließen“ (egui-Speicher, ein Frame).
+fn force_id() -> egui::Id {
+    egui::Id::unique("farben-gruppen-alle")
+}
+
+/// Einklappbare Gruppe; `status` erscheint hinter dem Titel (z. B. „an“).
+fn group(ui: &mut Ui, id: &str, glyph: &str, title: &str, status: Option<String>, add: impl FnOnce(&mut Ui)) {
+    let p = theme::pal(ui);
+    let font = egui::TextStyle::Body.resolve(ui.style());
+    let mut job = egui::text::LayoutJob::default();
+    job.append(&format!("{glyph}  {title}"), 0.0, egui::TextFormat::simple(font.clone(), p.text));
+    if let Some(s) = status {
+        job.append(&format!("  ·  {s}"), 0.0, egui::TextFormat::simple(font, p.accent));
+    }
+    // „Alle öffnen/schließen“ (Knopf oder Skript) gilt für einen Frame
+    let force = ui.data(|d| d.get_temp::<Option<bool>>(force_id())).flatten();
+    egui::CollapsingHeader::new(job).id_salt(id).default_open(false).open(force).show(ui, |ui| {
+        ui.add_space(2.0);
+        add(ui);
+        ui.add_space(4.0);
+    });
+}
+
+fn grid(ui: &mut Ui, id: &str, add: impl FnOnce(&mut Ui)) {
+    // gleich breite Beschriftungsspalte in allen Gruppen, damit die Regler untereinander stehen
+    egui::Grid::new(id).num_columns(2).spacing([10.0, 8.0]).min_col_width(112.0).show(ui, add);
+}
+
+/// Änderung an der Liste der Iterationsregeln (nach dem Zeichnen ausgeführt).
+enum RuleOp {
+    Up(usize),
+    Down(usize),
+    Delete(usize),
+}
+
+impl App {
+    pub(crate) fn tab_colors(&mut self, ui: &mut Ui) {
+        let mut c = self.coloring.clone();
+        // Regler so breit, dass Beschriftung und Zahlenfeld daneben passen
+        ui.spacing_mut().slider_width = (ui.available_width() - 240.0).clamp(70.0, 240.0);
+
+        self.colors_style(ui, &mut c);
+        self.colors_gradient(ui, &mut c);
+        self.colors_presets(ui, &mut c);
+        self.colors_distribution(ui, &mut c);
+
+        theme::section(ui, "Effekte und Feinheiten");
+        let mut force = self.color_groups_force.take();
+        ui.horizontal(|ui| {
+            if ui.small_button(format!("{} alle öffnen", icon::CARET_DOWN)).on_hover_text("Alle Gruppen aufklappen").clicked() {
+                force = Some(true);
+            }
+            if ui.small_button(format!("{} alle schließen", icon::CARET_UP)).on_hover_text("Alle Gruppen zuklappen").clicked() {
+                force = Some(false);
+            }
+        });
+        ui.data_mut(|d| d.insert_temp(force_id(), force));
+        self.colors_bands(ui, &mut c);
+        self.colors_rules(ui, &mut c);
+        colors_relief(ui, &mut c);
+        colors_glow(ui, &mut c);
+        colors_stripe(ui, &mut c);
+        self.colors_edges(ui, &mut c);
+        colors_post(ui, &mut c);
+        colors_quality(ui, &mut c);
+
+        ui.add_space(8.0);
+        if theme::button(ui, format!("{}  Farben zurücksetzen", icon::ARROW_COUNTER_CLOCKWISE))
+            .on_hover_text("Alle Farbeinstellungen auf den Anfangszustand")
+            .clicked()
+        {
+            c = crate::app::app_default_coloring();
+            self.grad_edit.selected = None;
+        }
+        if c != self.coloring {
+            crate::settings::sanitize_coloring(&mut c);
+            self.coloring = c;
+            self.coloring_changed();
+        }
+    }
+
+    /// Stil: fertige Färbungen aus `presets::looks()`.
+    fn colors_style(&mut self, ui: &mut Ui, c: &mut Coloring) {
+        theme::section(ui, "Stil");
+        let looks = presets::looks();
+        let current = looks.iter().find(|l| l.coloring == *c).map(|l| l.name).unwrap_or("Eigene Einstellungen");
+        egui::ComboBox::from_id_salt("farb-stil").selected_text(current).width(ui.available_width() - 4.0).show_ui(
+            ui,
+            |ui| {
+                for l in &looks {
+                    if ui.selectable_label(l.coloring == *c, l.name).on_hover_text(l.description).clicked() {
+                        *c = l.coloring.clone();
+                        self.grad_edit.selected = None;
+                    }
+                }
+            },
+        )
+        .response
+        .on_hover_text("Fertige Färbungen mit Relief, Glanz, Leuchten oder Bändern. Danach ist alles einzeln einstellbar.");
+    }
+
+    fn colors_gradient(&mut self, ui: &mut Ui, c: &mut Coloring) {
+        theme::section(ui, "Farbverlauf");
+        if crate::gradient_edit::gradient_editor(ui, &mut c.gradient, &mut self.grad_edit) {
+            c.gradient.name = "Eigener Verlauf".into();
+        }
+        // ausgewählter Punkt
+        if let Some(i) = self.grad_edit.selected
+            && i < c.gradient.stops.len()
+        {
+            theme::card_frame(ui).show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(format!("Farbpunkt {}", i + 1));
+                    let mut col = c.gradient.stops[i].color;
+                    if egui::color_picker::color_edit_button_srgb(ui, &mut col).changed() {
+                        c.gradient.stops[i].color = col;
+                        c.gradient.name = "Eigener Verlauf".into();
+                    }
+                    let mut pos = c.gradient.stops[i].pos;
+                    if ui
+                        .add(
+                            egui::DragValue::new(&mut pos)
+                                .range(0.0..=0.9999)
+                                .speed(0.002)
+                                .max_decimals(4)
+                                .prefix("Position "),
+                        )
+                        .on_hover_text("Lage im Verlauf (0 bis 1); auch eintippen")
+                        .changed()
+                    {
+                        c.gradient.stops[i].pos = pos;
+                        c.gradient.name = "Eigener Verlauf".into();
+                    }
+                    if ui
+                        .add(egui::Button::new(format!("{} Sprung", icon::LIGHTNING)).frame_when_inactive(false))
+                        .on_hover_text(
+                            "Sprung hier: fügt an derselben Stelle einen zweiten Farbpunkt ein. Die Farbe wechselt dann \
+                             hart statt weich (danach die Farbe des neuen Punkts wählen).",
+                        )
+                        .clicked()
+                    {
+                        let pos = c.gradient.stops[i].pos;
+                        // Farbe des nächsten Punkts (zyklisch): harter Wechsel zu ihr
+                        let sorted = c.gradient.normalized_stops();
+                        let next = sorted
+                            .iter()
+                            .find(|s| s.pos > pos + 1e-6)
+                            .or(sorted.first())
+                            .map(|s| s.color)
+                            .unwrap_or([255, 255, 255]);
+                        c.gradient.stops.push(ColorStop { pos, color: next });
+                        c.gradient.name = "Eigener Verlauf".into();
+                        self.grad_edit.selected = Some(c.gradient.stops.len() - 1);
+                    }
+                    let can_delete = c.gradient.stops.len() > 2;
+                    if ui
+                        .add_enabled(can_delete, egui::Button::new(icon::TRASH).frame_when_inactive(false))
+                        .on_hover_text("Farbpunkt löschen (Entf)")
+                        .clicked()
+                    {
+                        c.gradient.stops.remove(i);
+                        self.grad_edit.selected = None;
+                    }
+                });
+            });
+        } else {
+            theme::hint(ui, "Klicke in den Verlauf für einen neuen Farbpunkt, ziehe Punkte zum Verschieben.");
+        }
+        ui.horizontal_wrapped(|ui| {
+            if theme::button(ui, format!("{}  Zufall", icon::SHUFFLE))
+                .on_hover_text("Neuer zufälliger, harmonischer Verlauf (R)")
+                .clicked()
+            {
+                let seed = self.frame_no.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ self.started.elapsed().as_nanos() as u64;
+                c.gradient = presets::random(seed);
+            }
+            if theme::button(ui, format!("{}  Umkehren", icon::ARROWS_LEFT_RIGHT))
+                .on_hover_text("Reihenfolge der Farben umdrehen")
+                .clicked()
+            {
+                crate::gradient_edit::reverse(&mut c.gradient);
+            }
+            if theme::button(ui, format!("{}  Gleichmäßig", icon::DOTS_THREE))
+                .on_hover_text("Farbpunkte in gleichen Abständen verteilen")
+                .clicked()
+            {
+                crate::gradient_edit::distribute_evenly(&mut c.gradient);
+            }
+        });
+    }
+
+    fn colors_presets(&mut self, ui: &mut Ui, c: &mut Coloring) {
+        let p = theme::pal(ui);
+        theme::section(ui, "Vorlagen");
+        let mut list = presets::all();
+        list.extend(presets::v2_gradients());
+        let width = ui.available_width();
+        let cols = 3;
+        let gap = 8.0;
+        let w = ((width - gap * (cols as f32 - 1.0)) / cols as f32).floor();
+        for chunk in list.chunks(cols) {
+            ui.horizontal(|ui| {
+                ui.spacing_mut().item_spacing.x = gap;
+                for g in chunk {
+                    let (rect, resp) = ui.allocate_exact_size(Vec2::new(w, 36.0), Sense::click());
+                    let bar = Rect::from_min_size(rect.min, Vec2::new(w, 18.0));
+                    let tex = self.gradient_texture_cached(ui.ctx(), &format!("vorlage-{}", g.name), g);
+                    theme::paint_texture_rounded(ui.painter(), bar, tex, 5);
+                    let sel = c.gradient.name == g.name;
+                    let stroke = if sel {
+                        Stroke::new(2.0, p.accent)
+                    } else if resp.hovered() {
+                        Stroke::new(1.0, p.text_weak)
+                    } else {
+                        Stroke::new(1.0, p.border)
+                    };
+                    ui.painter().rect_stroke(bar, CornerRadius::same(5), stroke, egui::StrokeKind::Outside);
+                    ui.painter().text(
+                        egui::pos2(rect.left() + 2.0, bar.bottom() + 3.0),
+                        egui::Align2::LEFT_TOP,
+                        &g.name,
+                        egui::FontId::proportional(12.5),
+                        if sel { p.text } else { p.text_weak },
+                    );
+                    if resp.clicked() {
+                        c.gradient = g.clone();
+                        self.grad_edit.selected = None;
+                    }
+                    resp.on_hover_text(format!("Vorlage „{}“ übernehmen", g.name));
+                }
+            });
+        }
+    }
+
+    fn colors_distribution(&mut self, ui: &mut Ui, c: &mut Coloring) {
+        theme::section(ui, "Verteilung");
+        let exact = c.cycle.enabled;
+        grid(ui, "farben-verteilung", |ui| {
+            ui.add_enabled(!exact, egui::Label::new("Art"))
+                .on_hover_text("Wie die Rechenschritte auf den Verlauf abgebildet werden.");
+            ui.add_enabled_ui(!exact, |ui| {
+                egui::ComboBox::from_id_salt("transfer").selected_text(transfer_name(c.transfer)).width(180.0).show_ui(
+                    ui,
+                    |ui| {
+                        for t in Transfer::ALL {
+                            ui.selectable_value(&mut c.transfer, t, transfer_name(t)).on_hover_text(transfer_tip(t));
+                        }
+                    },
+                );
+            });
+            ui.end_row();
+            ui.add_enabled(!exact, egui::Label::new("Farbdichte")).on_hover_text(
+                "Wie oft der Verlauf durchlaufen wird. Mehr = mehr Farbringe.\n\nRechtsklick auf den Regler: Standardwert (1).",
+            );
+            ui.add_enabled_ui(!exact, |ui| slider(ui, &mut c.density, 0.05..=50.0, 1.0, num_log(2, "")));
+            ui.end_row();
+            row(ui, "Verschiebung", "Verschiebt die Farben entlang des Verlaufs.", &mut c.offset, 0.0..=1.0, 0.0, num(3, ""));
+            ui.label("Animation").on_hover_text("Die Farben wandern langsam durch den Verlauf.");
+            let mut on = self.color_cycle;
+            if theme::toggle_switch(ui, &mut on, "Farben laufen lassen").changed() {
+                self.color_cycle = on;
+            }
+            ui.end_row();
+            if self.color_cycle {
+                row(
+                    ui,
+                    "Tempo",
+                    "Wie schnell die Farben wandern.",
+                    &mut self.settings.color_cycle_speed,
+                    0.005..=0.5,
+                    0.05,
+                    num_log(3, ""),
+                );
+            }
+        });
+        ui.add_space(4.0);
+        theme::toggle_switch(ui, &mut c.cycle.enabled, "Exakt nach Iterationen").on_hover_text(
+            "Statt „Art“ und „Farbdichte“: Du legst genau fest, wie viele Iterationen ein Farbdurchlauf dauert. \
+             Gleiche Iteration = gleiche Farbe, in jeder Tiefe.",
+        );
+        if c.cycle.enabled {
+            grid(ui, "farben-exakt", |ui| {
+                ui.label("Iterationen je Durchlauf")
+                    .on_hover_text("So viele Iterationen dauert ein ganzer Durchlauf des Farbverlaufs (z. B. 64).");
+                iter_field(ui, &mut c.cycle.period, 0.05..=1e9, "Zahl eintippen oder ziehen; Kommazahlen erlaubt");
+                ui.end_row();
+                ui.label("Start-Iteration").on_hover_text("Bei dieser Iteration beginnt der Verlauf (Farbe ganz links).");
+                ui.horizontal(|ui| {
+                    iter_field(ui, &mut c.cycle.start, -1e9..=4e9, "Zahl eintippen oder ziehen");
+                    self.pick_button(ui, IterTarget::CycleStart);
+                });
+                ui.end_row();
+            });
+        }
+    }
+
+    /// Knopf „Iteration aus dem Bild übernehmen“: Der nächste Klick ins Bild setzt das Feld.
+    fn pick_button(&mut self, ui: &mut Ui, target: IterTarget) {
+        let active = self.canvas.mode == CanvasMode::PickIteration(target);
+        if ui
+            .add(egui::Button::new(icon::EYEDROPPER).selected(active).frame_when_inactive(false))
+            .on_hover_text("Iteration aus dem Bild übernehmen: danach ins Bild klicken (Esc bricht ab)")
+            .clicked()
+        {
+            if active {
+                self.canvas.mode = CanvasMode::Normal;
+            } else {
+                self.canvas.mode = CanvasMode::PickIteration(target);
+                self.toasts.info("Klicke jetzt ins Bild: Die Iteration an dieser Stelle wird übernommen (Esc bricht ab).");
+            }
+        }
+    }
+
+    /// Klick ins Bild im Modus „Iteration übernehmen“ (Aufruf aus der Bildfläche).
+    pub(crate) fn apply_picked_iteration(&mut self, target: IterTarget, px: f64, py: f64) {
+        let raw = self.engine().pick(px.max(0.0) as u32, py.max(0.0) as u32);
+        let Some(raw) = raw.filter(|r| {
+            r.flags & (flags::ESCAPED | flags::CONVERGED) != 0
+                && r.flags & (flags::INTERIOR | flags::PENDING | flags::LYAPUNOV) == 0
+        }) else {
+            self.toasts.info("Dort gibt es keine Iterationszahl (Innenpunkt oder noch nicht berechnet).");
+            return;
+        };
+        let nu = ((raw.n as f64 + raw.frac as f64) * 100.0).round() / 100.0;
+        let mut c = self.coloring.clone();
+        match target {
+            IterTarget::CycleStart => c.cycle.start = nu,
+            IterTarget::RuleFrom(i) => {
+                if let Some(r) = c.rules.get_mut(i) {
+                    r.from = nu;
+                }
+            }
+            IterTarget::RuleTo(i) => {
+                if let Some(r) = c.rules.get_mut(i) {
+                    r.to = nu;
+                }
+            }
+        }
+        crate::settings::sanitize_coloring(&mut c);
+        self.set_coloring(c);
+        self.toasts.info(format!("Iteration {} übernommen.", iter_text(nu)));
+    }
+
+    fn colors_bands(&mut self, ui: &mut Ui, c: &mut Coloring) {
+        let b = &c.bands;
+        let on = b.hardness > 0.0 || b.steps > 0 || b.lines > 0.0;
+        let p = theme::pal(ui);
+        let mut bands = c.bands.clone();
+        let gradient = c.gradient.clone();
+        let mut preview: Option<egui::TextureId> = None;
+        let need = self.bands_preview.as_ref().is_none_or(|(g, bb, _)| *g != gradient || *bb != bands);
+        if need {
+            let tmp = Coloring { gradient: gradient.clone(), bands: bands.clone(), ..Coloring::default() };
+            let tex = crate::gradient_edit::lut_texture(ui.ctx(), "baender-vorschau", &tmp.lut());
+            self.bands_preview = Some((gradient, bands.clone(), tex));
+        }
+        if let Some((_, _, t)) = &self.bands_preview {
+            preview = Some(t.id());
+        }
+        group(ui, "g-baender", icon::STACK, "Bänder und Sprünge", on.then(|| "an".to_string()), |ui| {
+            if let Some(tex) = preview {
+                let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 18.0), Sense::hover());
+                theme::paint_texture_rounded(ui.painter(), rect, tex, 4);
+                ui.painter().rect_stroke(rect, CornerRadius::same(4), Stroke::new(1.0, p.border), egui::StrokeKind::Outside);
+                ui.add_space(4.0);
+            }
+            grid(ui, "farben-baender", |ui| {
+                row(
+                    ui,
+                    "Kantenhärte",
+                    "0 % = weiche Übergänge zwischen den Farbpunkten, 100 % = harte Wechsel (jede Farbe ein Band).",
+                    &mut bands.hardness,
+                    0.0..=1.0,
+                    0.0,
+                    PCT,
+                );
+                ui.label("Stufen").on_hover_text(
+                    "Zerlegt den Verlauf in so viele einfarbige Bänder je Durchlauf (0 = aus). Mit „Logarithmisch“ \
+                     entstehen gestufte Ringe.\n\nRechtsklick auf den Regler: Standardwert (0).",
+                );
+                let r = ui.add(egui::Slider::new(&mut bands.steps, 0..=MAX_STEPS).clamping(egui::SliderClamping::Always));
+                if r.secondary_clicked() {
+                    bands.steps = 0;
+                }
+                ui.end_row();
+                row(
+                    ui,
+                    "Trennlinien",
+                    "Dunkle Linien zwischen den Stufen (ohne Stufen: an den Farbpunkten). 0 % = aus, 100 % = schwarz.",
+                    &mut bands.lines,
+                    0.0..=1.0,
+                    0.0,
+                    PCT,
+                );
+                row(
+                    ui,
+                    "Linienbreite",
+                    "Breite der Trennlinien als Anteil eines Farbdurchlaufs.",
+                    &mut bands.line_width,
+                    0.0005..=0.5,
+                    0.01,
+                    Unit::Pct { decimals: 2, log: true },
+                );
+            });
+            theme::hint(ui, "Sprung an einer Stelle: Farbpunkt im Verlauf anklicken, dann „Sprung“.");
+        });
+        c.bands = bands;
+    }
+
+    fn colors_rules(&mut self, ui: &mut Ui, c: &mut Coloring) {
+        let active = c.rules.iter().filter(|r| r.enabled).count();
+        let status = (!c.rules.is_empty()).then(|| format!("{active} aktiv"));
+        let mut op: Option<RuleOp> = None;
+        let mut pick: Option<IterTarget> = None;
+        let n = c.rules.len();
+        let p = theme::pal(ui);
+        let mode = self.canvas.mode;
+        group(ui, "g-regeln", icon::LIST_NUMBERS, "Iterationsregeln", status, |ui| {
+            theme::hint(
+                ui,
+                "Bestimmte Iterationen bekommen eine feste Farbe, z. B. schwarz. Die Iteration unter der Maus steht \
+                 unten in der Statuszeile; mit der Pipette übernimmst du sie per Klick ins Bild.",
+            );
+            for (i, r) in c.rules.iter_mut().enumerate() {
+                ui.add_space(4.0);
+                theme::card_frame(ui).show(ui, |ui| {
+                    ui.set_width(ui.available_width());
+                    // Kopfzeile: an/aus, Nummer, Reihenfolge, löschen
+                    ui.horizontal(|ui| {
+                        ui.checkbox(&mut r.enabled, RichText::new(format!("Regel {}", i + 1)).strong())
+                            .on_hover_text("Regel an/aus");
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                            if ui.add(egui::Button::new(icon::X).frame_when_inactive(false)).on_hover_text("Regel löschen").clicked() {
+                                op = Some(RuleOp::Delete(i));
+                            }
+                            if ui
+                                .add_enabled(i + 1 < n, egui::Button::new(icon::ARROW_DOWN).frame_when_inactive(false))
+                                .on_hover_text("Nach unten (wirkt später, liegt also obenauf)")
+                                .clicked()
+                            {
+                                op = Some(RuleOp::Down(i));
+                            }
+                            if ui
+                                .add_enabled(i > 0, egui::Button::new(icon::ARROW_UP).frame_when_inactive(false))
+                                .on_hover_text("Nach oben (wirkt früher; spätere Regeln liegen obenauf)")
+                                .clicked()
+                            {
+                                op = Some(RuleOp::Up(i));
+                            }
+                        });
+                    });
+                    let pick_btn = |ui: &mut Ui, t: IterTarget, pick: &mut Option<IterTarget>| {
+                        if ui
+                            .add(egui::Button::new(icon::EYEDROPPER).selected(mode == CanvasMode::PickIteration(t)).frame_when_inactive(false))
+                            .on_hover_text("Iteration aus dem Bild übernehmen: danach ins Bild klicken (Esc bricht ab)")
+                            .clicked()
+                        {
+                            *pick = Some(t);
+                        }
+                    };
+                    egui::Grid::new(("regel", i)).num_columns(2).spacing([8.0, 6.0]).min_col_width(86.0).show(ui, |ui| {
+                        ui.label("Art");
+                        egui::ComboBox::from_id_salt(("regel-art", i))
+                            .selected_text(r.kind.name_de())
+                            .width((ui.available_width() - 4.0).max(120.0))
+                            .show_ui(ui, |ui| {
+                                for k in RuleKind::ALL {
+                                    ui.selectable_value(&mut r.kind, k, k.name_de()).on_hover_text(rule_kind_tip(k));
+                                }
+                            });
+                        ui.end_row();
+                        match r.kind {
+                            RuleKind::Range => {
+                                ui.label("von");
+                                ui.horizontal(|ui| {
+                                    iter_field(ui, &mut r.from, -1e9..=4e9, "Erste Iteration des Bereichs");
+                                    pick_btn(ui, IterTarget::RuleFrom(i), &mut pick);
+                                });
+                                ui.end_row();
+                                ui.label("bis");
+                                ui.horizontal(|ui| {
+                                    iter_field(ui, &mut r.to, -1e9..=4e9, "Bis zu dieser Iteration (ausschließlich)");
+                                    pick_btn(ui, IterTarget::RuleTo(i), &mut pick);
+                                });
+                                ui.end_row();
+                            }
+                            RuleKind::Below | RuleKind::Above => {
+                                ui.label(if r.kind == RuleKind::Below { "unter" } else { "ab" });
+                                ui.horizontal(|ui| {
+                                    let tip = if r.kind == RuleKind::Below { "Alle Iterationen darunter" } else { "Diese Iteration und alle darüber" };
+                                    iter_field(ui, &mut r.from, -1e9..=4e9, tip);
+                                    pick_btn(ui, IterTarget::RuleFrom(i), &mut pick);
+                                });
+                                ui.end_row();
+                            }
+                            RuleKind::Periodic => {
+                                ui.label("alle");
+                                ui.horizontal(|ui| {
+                                    ui.add(egui::DragValue::new(&mut r.every).range(1..=1_000_000_000).speed(0.2))
+                                        .on_hover_text("Abstand der Bänder in Iterationen (ganze Zahl)");
+                                    ui.label("Iterationen");
+                                });
+                                ui.end_row();
+                                ui.label("Breite");
+                                ui.horizontal(|ui| {
+                                    let k = r.every as f64;
+                                    ui.add(egui::DragValue::new(&mut r.width).range(0.0..=k).speed(0.02).max_decimals(3))
+                                        .on_hover_text("Breite jedes Bandes in Iterationen (höchstens der Abstand)");
+                                    ui.label("Iterationen");
+                                });
+                                ui.end_row();
+                                ui.label("Beginn");
+                                ui.horizontal(|ui| {
+                                    iter_field(ui, &mut r.from, -1e9..=4e9, "Wo ein Band beginnt (Phase)");
+                                    pick_btn(ui, IterTarget::RuleFrom(i), &mut pick);
+                                });
+                                ui.end_row();
+                            }
+                        }
+                        ui.label("Farbe");
+                        ui.horizontal(|ui| {
+                            egui::color_picker::color_edit_button_srgb(ui, &mut r.color);
+                            for (col, name) in [([0, 0, 0], "Schwarz"), ([255, 255, 255], "Weiß")] {
+                                let (rr, resp) = ui.allocate_exact_size(Vec2::new(16.0, 16.0), Sense::click());
+                                ui.painter().rect_filled(rr, CornerRadius::same(3), Color32::from_rgb(col[0], col[1], col[2]));
+                                ui.painter().rect_stroke(rr, CornerRadius::same(3), Stroke::new(1.0, p.border), egui::StrokeKind::Outside);
+                                if resp.on_hover_text(name).clicked() {
+                                    r.color = col;
+                                }
+                            }
+                        });
+                        ui.end_row();
+                        ui.label("Deckkraft").on_hover_text("100 % = Farbe deckt ganz, weniger = mischt mit dem Verlauf");
+                        let mut pct = r.opacity * 100.0;
+                        if ui.add(egui::DragValue::new(&mut pct).range(0.0..=100.0).suffix(" %").speed(0.5).max_decimals(0)).changed() {
+                            r.opacity = pct / 100.0;
+                        }
+                        ui.end_row();
+                        ui.label("Weiche Kante").on_hover_text("Übergang in Iterationen (0 = hart; geglättet wird trotzdem)");
+                        ui.horizontal(|ui| {
+                            ui.add(egui::DragValue::new(&mut r.soft).range(0.0..=1e6).speed(0.05).max_decimals(2));
+                            ui.label("Iterationen");
+                        });
+                        ui.end_row();
+                    });
+                });
+            }
+            ui.add_space(4.0);
+            ui.add_enabled_ui(n < MAX_RULES, |ui| {
+                if theme::button(ui, format!("{}  Regel", icon::PLUS))
+                    .on_hover_text("Neue Regel: jede 10. Iteration schwarz (danach anpassen). Höchstens 16 Regeln.")
+                    .clicked()
+                {
+                    c.rules.push(IterRule { kind: RuleKind::Periodic, from: 0.0, every: 10, width: 2.0, ..IterRule::default() });
+                }
+            });
+        });
+        match op {
+            Some(RuleOp::Up(i)) if i > 0 => c.rules.swap(i, i - 1),
+            Some(RuleOp::Down(i)) if i + 1 < c.rules.len() => c.rules.swap(i, i + 1),
+            Some(RuleOp::Delete(i)) if i < c.rules.len() => {
+                c.rules.remove(i);
+                if matches!(self.canvas.mode, CanvasMode::PickIteration(IterTarget::RuleFrom(_) | IterTarget::RuleTo(_))) {
+                    self.canvas.mode = CanvasMode::Normal;
+                }
+            }
+            _ => {}
+        }
+        if let Some(t) = pick {
+            if self.canvas.mode == CanvasMode::PickIteration(t) {
+                self.canvas.mode = CanvasMode::Normal;
+            } else {
+                self.canvas.mode = CanvasMode::PickIteration(t);
+                self.toasts.info("Klicke jetzt ins Bild: Die Iteration an dieser Stelle wird übernommen (Esc bricht ab).");
+            }
+        }
+    }
+
+    fn colors_edges(&mut self, ui: &mut Ui, c: &mut Coloring) {
+        let p = theme::pal(ui);
+        let newton = self.loc.formula.info().kind == FormulaKind::Convergent;
+        let lyap = self.loc.formula.info().kind == FormulaKind::Lyapunov;
+        let status = (c.edge_width > 0.0).then(|| "an".to_string());
+        group(ui, "g-kanten", icon::CIRCLE_HALF, "Kanten und Innenfarbe", status, |ui| {
+            grid(ui, "farben-kanten", |ui| {
+                ui.label("Innenfarbe").on_hover_text("Farbe der Punkte, die nie entkommen (das Innere des Fraktals).");
+                ui.horizontal(|ui| {
+                    egui::color_picker::color_edit_button_srgb(ui, &mut c.interior);
+                    for (col, name) in [([0, 0, 0], "Schwarz"), ([255, 255, 255], "Weiß"), ([12, 14, 30], "Nachtblau")] {
+                        let (r, resp) = ui.allocate_exact_size(Vec2::new(18.0, 18.0), Sense::click());
+                        ui.painter().rect_filled(r, CornerRadius::same(4), Color32::from_rgb(col[0], col[1], col[2]));
+                        ui.painter().rect_stroke(r, CornerRadius::same(4), Stroke::new(1.0, p.border), egui::StrokeKind::Outside);
+                        if resp.on_hover_text(name).clicked() {
+                            c.interior = col;
+                        }
+                    }
+                });
+                ui.end_row();
+                row(
+                    ui,
+                    "Kanten betonen",
+                    "Dunkelt die Bereiche nahe am Rand des Fraktals ab (Breite in Bildpixeln). 0 = aus.",
+                    &mut c.edge_width,
+                    0.0..=8.0,
+                    0.0,
+                    num(1, " px"),
+                );
+                ui.add_enabled(newton, egui::Label::new("Schattierung")).on_hover_text(
+                    "Nur für Newton & Co.: dunkler, je länger ein Punkt bis zur Lösung braucht.\n\nRechtsklick auf den Regler: Standardwert (1).",
+                );
+                ui.add_enabled_ui(newton, |ui| slider(ui, &mut c.newton_shading, 0.0..=3.0, 1.0, num(2, "")));
+                ui.end_row();
+                if lyap {
+                    ui.label("Chaos färben").on_hover_text(
+                        "Nur für Lyapunov: Chaotische Gebiete bekommen einen gedämpften Farbverlauf statt nur der Innenfarbe.                          So zeigen auch tiefe Stellen im Chaos ihre Struktur. Aus = klassisch (Chaos in der Innenfarbe).",
+                    );
+                    ui.checkbox(&mut c.lyapunov_chaos, "");
+                    ui.end_row();
+                }
+            });
+        });
+    }
+}
+
+fn colors_relief(ui: &mut Ui, c: &mut Coloring) {
+    let r = &mut c.relief;
+    let on = r.strength > 0.0 || r.gloss > 0.0;
+    group(ui, "g-relief", icon::MOUNTAINS, "Relief und Glanz", on.then(|| "an".to_string()), |ui| {
+        if !on {
+            theme::hint(ui, "Stärke über 0 % schaltet das Relief ein: Das Fraktal wirkt wie getrieben, mit Licht und Schatten.");
+        }
+        let mut height = r.height.abs().max(0.1);
+        let mut invert = r.height < 0.0;
+        grid(ui, "farben-relief", |ui| {
+            row(ui, "Stärke", "Wie stark Licht und Schatten die Farben verändern. 0 % = aus.", &mut r.strength, 0.0..=1.0, 0.0, PCT);
+            row(ui, "Höhe", "Wie steil die Hänge sind: mehr = kräftigere Schatten.", &mut height, 0.1..=5.0, 1.0, num_log(2, ""));
+            row(
+                ui,
+                "Lichtrichtung",
+                "Woher das Licht kommt: 0° = von rechts, 90° = von oben, 135° = von links oben.",
+                &mut r.azimuth,
+                0.0..=360.0,
+                135.0,
+                num(0, "°"),
+            );
+            row(ui, "Lichthöhe", "Wie hoch das Licht steht: flach = lange Schatten, 90° = von vorn.", &mut r.elevation, 5.0..=90.0, 45.0, num(0, "°"));
+            row(ui, "Glanz", "Helle Glanzpunkte wie auf poliertem Metall. 0 % = matt.", &mut r.gloss, 0.0..=2.0, 0.0, PCT);
+            row(ui, "Glanzschärfe", "Größer = kleinere, härtere Glanzpunkte.", &mut r.shininess, 1.0..=512.0, 24.0, num_log(0, ""));
+            row(ui, "Metall", "Farbe des Glanzes: 0 % = weiß, 100 % = in der Farbe der Oberfläche (wie Kupfer).", &mut r.metal, 0.0..=1.0, 0.0, PCT);
+            row(
+                ui,
+                "Tiefenausgleich",
+                "100 % = gleichmäßiges Relief überall, ruhig im Video (empfohlen). Weniger = Ränder steiler, flache \
+                 Flächen flacher; im Video pumpt das Relief dann leicht bei jedem Schlüsselbild.",
+                &mut r.balance,
+                0.0..=1.0,
+                1.0,
+                PCT,
+            );
+        });
+        ui.checkbox(&mut invert, "Umkehren (Täler statt Grate)")
+            .on_hover_text("Dreht die Höhe um: Das Fraktal liegt in Tälern statt auf Graten.");
+        r.height = if invert { -height } else { height };
+    });
+}
+
+fn colors_glow(ui: &mut Ui, c: &mut Coloring) {
+    let g = &mut c.glow;
+    let on = g.strength > 0.0 || g.core > 0.0;
+    group(ui, "g-leuchten", icon::LIGHTBULB, "Leuchtfäden", on.then(|| "an".to_string()), |ui| {
+        theme::hint(ui, "Fern vom Fraktal wird es dunkel, nur die feinen Fäden leuchten. In großer Tiefe Reichweite um 1 px wählen.");
+        grid(ui, "farben-leuchten", |ui| {
+            row(ui, "Stärke", "100 % = fern vom Fraktal schwarz, nur die Fäden leuchten. 0 % = aus.", &mut g.strength, 0.0..=1.0, 0.0, PCT);
+            row(ui, "Reichweite", "Wie weit das Leuchten um die Fäden reicht (in Bildpixeln).", &mut g.width, 0.1..=50.0, 4.0, num_log(1, " px"));
+            row(ui, "Weißer Kern", "Macht die Mitte der Fäden weiß glühend.", &mut g.core, 0.0..=4.0, 0.0, PCT);
+        });
+    });
+}
+
+/// Stripe-Färbung (P5 §5, Stripe Average nach Härkönen 2007): Streifendichte und Glättung gehören zu
+/// den Rohdaten (Änderung rechnet neu), Gewicht, Mischung, Verlaufsdichte und Phase sind live.
+fn colors_stripe(ui: &mut Ui, c: &mut Coloring) {
+    let st = &mut c.stripe;
+    let on = st.enabled && st.weight > 0.0;
+    group(ui, "g-streifen", icon::SPARKLE, "Streifen", on.then(|| "an".to_string()), |ui| {
+        theme::hint(
+            ui,
+            "Muster aus der Richtung der Bahn (Stripe Average): feine Streifen um das Fraktal, auch in großer Tiefe. Nur für Mandelbrot, Potenzen, Burning Ship und verwandte Formeln.",
+        );
+        theme::toggle_switch(ui, &mut st.enabled, "Streifen").on_hover_text("Schaltet die Streifenfärbung ein (die Ansicht wird einmal neu gerechnet).");
+        if !st.enabled {
+            return;
+        }
+        grid(ui, "farben-streifen", |ui| {
+            row(ui, "Stärke", "Wie stark die Streifen in die Farbe eingehen. 0 % = aus.", &mut st.weight, 0.0..=1.0, 0.6, PCT);
+            row(ui, "Farbdichte", "Wie oft der Farbverlauf über die Streifen läuft.", &mut st.palette_density, 0.0..=8.0, 1.0, num(2, "×"));
+            row(ui, "Farbphase", "Verschiebt die Farben der Streifen.", &mut st.palette_offset, 0.0..=1.0, 0.0, num(2, ""));
+            let mut dens = st.streak_density as f32;
+            if row(ui, "Streifen je Umlauf", "Zahl der Streifen (ganzzahlig, 1–16). Änderung rechnet das Bild neu.", &mut dens, 1.0..=16.0, 5.0, num(0, "")) {
+                st.streak_density = dens.round().clamp(1.0, 16.0) as u32;
+            }
+            let mut sm = st.smoothing_log2 as f32;
+            if row(
+                ui,
+                "Mittelung",
+                "Über wie viele Iterationen gemittelt wird (2^k). 0 = klassisch über alle Iterationen (in der Tiefe blass). Änderung rechnet neu.",
+                &mut sm,
+                0.0..=10.0,
+                4.0,
+                num(0, ""),
+            ) {
+                st.smoothing_log2 = sm.round().clamp(0.0, 16.0) as u32;
+            }
+        });
+        theme::segmented(
+            ui,
+            &mut st.mode,
+            &[
+                (fz_color::StripeMix::Gradient, "Farbverlauf", "Die Streifen verschieben die Position im Farbverlauf"),
+                (fz_color::StripeMix::Brightness, "Helligkeit", "Die Streifen machen die Farbe heller und dunkler"),
+            ],
+        );
+        theme::hint(ui, "Stärke, Farben und Mischung wirken sofort; Streifenzahl und Mittelung rechnen die Ansicht neu.");
+    });
+}
+
+fn colors_post(ui: &mut Ui, c: &mut Coloring) {
+    let on = !c.post.is_neutral();
+    group(ui, "g-bild", icon::SUN, "Helligkeit und Kontrast", on.then(|| "verändert".to_string()), |ui| {
+        let q = &mut c.post;
+        grid(ui, "farben-bild", |ui| {
+            row(ui, "Belichtung", "Heller oder dunkler, in Blendenstufen (+1 = doppelt so hell).", &mut q.exposure, -4.0..=4.0, 0.0, num(2, " EV"));
+            row(ui, "Kontrast", "Mehr Kontrast: dunkle Töne dunkler, helle heller. Schwarz und Weiß bleiben.", &mut q.contrast, 0.2..=5.0, 1.0, Unit::Pct { decimals: 0, log: true });
+            row(ui, "Sättigung", "0 % = grau, 100 % = unverändert, mehr = kräftigere Farben.", &mut q.saturation, 0.0..=3.0, 1.0, PCT);
+            row(ui, "Gamma", "Mitteltöne: größer = heller, kleiner = dunkler.", &mut q.gamma, 0.2..=5.0, 1.0, num_log(2, ""));
+        });
+        if theme::button(ui, format!("{}  Bild zurücksetzen", icon::ARROW_COUNTER_CLOCKWISE)).clicked() {
+            c.post = Post::default();
+        }
+    });
+}
+
+fn colors_quality(ui: &mut Ui, c: &mut Coloring) {
+    let status = (!c.palette_filter).then(|| "Glättung aus".to_string());
+    group(ui, "g-qualitaet", icon::SPARKLE, "Qualität", status, |ui| {
+        theme::toggle_switch(ui, &mut c.palette_filter, "Farbglättung").on_hover_text(
+            "Mittelt Farbbänder, die feiner als ein Pixel sind: kein Farbrauschen in großer Tiefe. Empfohlen.",
+        );
+    });
+}
+
+fn rule_kind_tip(k: RuleKind) -> &'static str {
+    match k {
+        RuleKind::Range => "Alle Iterationen von … bis (ausschließlich) bekommen die Farbe.",
+        RuleKind::Below => "Alle Iterationen unter dem Wert bekommen die Farbe.",
+        RuleKind::Above => "Alle Iterationen ab dem Wert bekommen die Farbe.",
+        RuleKind::Periodic => "Alle K Iterationen ein Band der Breite W, z. B. jede 10. Iteration schwarz.",
+    }
+}
+
+pub fn transfer_name(t: Transfer) -> &'static str {
+    match t {
+        Transfer::Histogram => "Automatisch (ausgeglichen)",
+        Transfer::Log => "Logarithmisch",
+        Transfer::Sqrt => "Wurzel",
+        Transfer::Linear => "Linear",
+    }
+}
+
+pub fn transfer_tip(t: Transfer) -> &'static str {
+    match t {
+        Transfer::Histogram => "Verteilt die Farben gleichmäßig über das Bild – passt sich jeder Stelle an.",
+        Transfer::Log => "Ruhige Farbübergänge, auch bei sehr vielen Rechenschritten.",
+        Transfer::Sqrt => "Mittelweg zwischen linear und logarithmisch.",
+        Transfer::Linear => "Gleichmäßige Farbringe: viele Ringe nahe am Fraktal.",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn iter_text_is_german() {
+        assert_eq!(iter_text(12345.678), "12.345,68");
+        assert_eq!(iter_text(7.0), "7,00");
+        assert_eq!(iter_text(9.999), "10,00");
+        assert_eq!(unit_text(0.25, PCT), "25 %");
+        assert_eq!(unit_text(135.0, num(0, "°")), "135°");
+        assert_eq!(unit_text(0.01, Unit::Pct { decimals: 2, log: true }), "1,00 %");
+    }
+}

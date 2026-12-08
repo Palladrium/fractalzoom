@@ -1,0 +1,67 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/fz-num",
+    "crates/fz-core",
+    "crates/fz-color",
+    "crates/fz-gpu",
+    "crates/fz-engine",
+    "crates/fz-video",
+    "crates/fz-app",
+]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+rust-version = "1.99"
+
+# Alle Abhängigkeiten zentral, nur R4-konforme Lizenzen (siehe deny.toml, docs/messungen/k4-lizenzen.md).
+[workspace.dependencies]
+fz-num = { path = "crates/fz-num" }
+fz-core = { path = "crates/fz-core" }
+fz-color = { path = "crates/fz-color" }
+fz-gpu = { path = "crates/fz-gpu" }
+fz-engine = { path = "crates/fz-engine" }
+fz-video = { path = "crates/fz-video" }
+
+wgpu = { version = "30.0.2", default-features = false, features = ["std", "parking_lot", "vulkan", "dx12", "wgsl"] }
+eframe = { version = "0.38", default-features = false, features = ["wgpu", "default_fonts", "accesskit", "clipboard"] }
+egui = { version = "0.38", features = ["default_fonts"] }
+egui-wgpu = { version = "0.38", default-features = false, features = ["winit"] }
+bytemuck = { version = "1.25", features = ["derive"] }
+pollster = "1.0.3"
+dashu-int = "0.6.2"
+dashu-float = "0.6.2"
+dashu-base = "0.6.1"
+rayon = "1.11"
+crossbeam-channel = "0.5"
+parking_lot = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+png = "0.18"
+log = "0.4"
+# Oberfläche (fz-app): Icons (MIT OR Apache-2.0, Phosphor-Schrift MIT), Dateidialoge (MIT)
+egui-phosphor = "0.15"
+rfd = { version = "0.18", default-features = false }
+# Zoomvideo (fz-video): H.264 über Windows Media Foundation (Sink Writer); MIT OR Apache-2.0, kein eigener Encoder (K4)
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_System_Com", "Win32_Media_MediaFoundation"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_Com", "Win32_UI_Shell", "Win32_System_SystemInformation", "Win32_System_Console", "Win32_UI_WindowsAndMessaging", "Win32_System_Diagnostics_Debug", "Win32_System_Kernel", "Win32_System_LibraryLoader"] }
+
+[profile.release]
+debug = 1
+codegen-units = 16
+
+# Ausgabe-Build (tools/dist.ps1): ohne Debug-Informationen und Symbole, keine PDB, kein PDB-Pfad
+# in der exe. Statische C-Laufzeit und Pfad-Umschreibung setzt tools/dist.ps1 nur für diesen Build.
+[profile.dist]
+inherits = "release"
+debug = false
+strip = true
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

@@ -1,0 +1,33 @@
+{
+  "window": [1280, 800],
+  "actions": [
+    {"do": "log", "text": "Färbungen im Vergleich (Seepferdchental)"},
+    {"do": "hint", "show": false},
+    {"do": "panel", "open": false},
+    {"do": "location", "dto": {"formula": "mandelbrot", "center_re": "-0.7463", "center_im": "0.1102", "zoom_log2": 8.0, "max_iter": 1000}},
+    {"do": "wait_done", "timeout_ms": 60000},
+    {"do": "screenshot", "file": "farbe-hist-1.png"},
+    {"do": "coloring", "value": {"gradient": {"name": "Nachtgold", "stops": [{"pos": 0.0, "color": [0, 7, 100]}, {"pos": 0.16, "color": [32, 107, 203]}, {"pos": 0.42, "color": [237, 255, 255]}, {"pos": 0.6425, "color": [255, 170, 0]}, {"pos": 0.8575, "color": [0, 2, 0]}]}, "transfer": "Histogram", "density": 3.0, "offset": 0.0, "interior": [0, 0, 0], "edge_width": 0.0, "newton_shading": 1.0}},
+    {"do": "wait_ms", "ms": 400},
+    {"do": "screenshot", "file": "farbe-hist-3.png"},
+    {"do": "coloring", "value": {"gradient": {"name": "Nachtgold", "stops": [{"pos": 0.0, "color": [0, 7, 100]}, {"pos": 0.16, "color": [32, 107, 203]}, {"pos": 0.42, "color": [237, 255, 255]}, {"pos": 0.6425, "color": [255, 170, 0]}, {"pos": 0.8575, "color": [0, 2, 0]}]}, "transfer": "Log", "density": 1.0, "offset": 0.0, "interior": [0, 0, 0], "edge_width": 0.0, "newton_shading": 1.0}},
+    {"do": "wait_ms", "ms": 400},
+    {"do": "screenshot", "file": "farbe-log-1.png"},
+    {"do": "coloring", "value": {"gradient": {"name": "Nachtgold", "stops": [{"pos": 0.0, "color": [0, 7, 100]}, {"pos": 0.16, "color": [32, 107, 203]}, {"pos": 0.42, "color": [237, 255, 255]}, {"pos": 0.6425, "color": [255, 170, 0]}, {"pos": 0.8575, "color": [0, 2, 0]}]}, "transfer": "Log", "density": 3.0, "offset": 0.0, "interior": [0, 0, 0], "edge_width": 0.0, "newton_shading": 1.0}},
+    {"do": "wait_ms", "ms": 400},
+    {"do": "screenshot", "file": "farbe-log-3.png"},
+    {"do": "coloring", "value": {"gradient": {"name": "Nachtgold", "stops": [{"pos": 0.0, "color": [0, 7, 100]}, {"pos": 0.16, "color": [32, 107, 203]}, {"pos": 0.42, "color": [237, 255, 255]}, {"pos": 0.6425, "color": [255, 170, 0]}, {"pos": 0.8575, "color": [0, 2, 0]}]}, "transfer": "Sqrt", "density": 1.0, "offset": 0.0, "interior": [0, 0, 0], "edge_width": 0.0, "newton_shading": 1.0}},
+    {"do": "wait_ms", "ms": 400},
+    {"do": "screenshot", "file": "farbe-sqrt-1.png"},
+    {"do": "location", "dto": {"formula": "mandelbrot", "center_re": "-0.75", "center_im": "0", "zoom_log2": 0.0, "max_iter": 1000}},
+    {"do": "wait_done", "timeout_ms": 60000},
+    {"do": "screenshot", "file": "farbe-sqrt-1-gesamt.png"},
+    {"do": "coloring", "value": {"gradient": {"name": "Nachtgold", "stops": [{"pos": 0.0, "color": [0, 7, 100]}, {"pos": 0.16, "color": [32, 107, 203]}, {"pos": 0.42, "color": [237, 255, 255]}, {"pos": 0.6425, "color": [255, 170, 0]}, {"pos": 0.8575, "color": [0, 2, 0]}]}, "transfer": "Log", "density": 1.0, "offset": 0.0, "interior": [0, 0, 0], "edge_width": 0.0, "newton_shading": 1.0}},
+    {"do": "wait_ms", "ms": 400},
+    {"do": "screenshot", "file": "farbe-log-1-gesamt.png"},
+    {"do": "coloring", "value": {"gradient": {"name": "Nachtgold", "stops": [{"pos": 0.0, "color": [0, 7, 100]}, {"pos": 0.16, "color": [32, 107, 203]}, {"pos": 0.42, "color": [237, 255, 255]}, {"pos": 0.6425, "color": [255, 170, 0]}, {"pos": 0.8575, "color": [0, 2, 0]}]}, "transfer": "Histogram", "density": 3.0, "offset": 0.0, "interior": [0, 0, 0], "edge_width": 0.0, "newton_shading": 1.0}},
+    {"do": "wait_ms", "ms": 400},
+    {"do": "screenshot", "file": "farbe-hist-3-gesamt.png"},
+    {"do": "quit"}
+  ]
+}

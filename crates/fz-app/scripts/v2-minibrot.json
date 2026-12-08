@@ -1,0 +1,33 @@
+{
+ "window": [1280, 800],
+ "actions": [
+  {"do": "log", "text": "V2/P1: Minibrot-Suche ohne Zeitgrenze, Aufgaben-Kasten, Abbrechen"},
+  {"do": "hint", "show": false},
+  {"do": "panel", "open": false},
+  {"do": "location", "dto": {
+    "formula": "mandelbrot",
+    "center_re": "-0.743643887037150779177337127648807378400682722189270727083180571481311637633691158306005104565326922943558",
+    "center_im": "0.131825904205329750198853866111489757036538835279774556788926785293774963965434781170297142590181758088784",
+    "zoom_log2": 250.0,
+    "max_iter": 400000}},
+  {"do": "wait_done", "timeout_ms": 60000},
+  {"do": "minibrot"},
+  {"do": "wait_ms", "ms": 300},
+  {"do": "task_status"},
+  {"do": "screenshot", "file": "mb01-suche-laeuft.png"},
+  {"do": "wait_done", "timeout_ms": 120000},
+  {"do": "log_location"},
+  {"do": "screenshot", "file": "mb02-gefunden.png"},
+  {"do": "minibrot"},
+  {"do": "wait_ms", "ms": 150},
+  {"do": "task_status"},
+  {"do": "cancel_minibrot"},
+  {"do": "task_status"},
+  {"do": "formula", "id": "newton3"},
+  {"do": "wait_done"},
+  {"do": "screen_hover", "x": 586, "y": 26},
+  {"do": "wait_ms", "ms": 900},
+  {"do": "screenshot", "file": "mb03-newton-ausgegraut.png"},
+  {"do": "quit"}
+ ]
+}

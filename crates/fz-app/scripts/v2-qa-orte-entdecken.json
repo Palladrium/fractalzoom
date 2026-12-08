@@ -1,0 +1,690 @@
+{
+"window": [
+1280,
+800
+],
+"actions": [
+{
+"do": "hint",
+"show": false
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "panel",
+"open": true
+},
+{
+"do": "tab",
+"name": "orte"
+},
+{
+"do": "wait_ms",
+"ms": 1500
+},
+{
+"do": "screenshot",
+"file": "c00-orte-mandelbrot.png"
+},
+{
+"do": "places_all",
+"on": true
+},
+{
+"do": "wait_ms",
+"ms": 1500
+},
+{
+"do": "screenshot",
+"file": "c01-orte-alle.png"
+},
+{
+"do": "places_all",
+"on": false
+},
+{
+"do": "formula",
+"id": "heart"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "wait_ms",
+"ms": 800
+},
+{
+"do": "screenshot",
+"file": "c02-orte-leer-heart.png"
+},
+{
+"do": "formula",
+"id": "collatz"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "wait_ms",
+"ms": 800
+},
+{
+"do": "screenshot",
+"file": "c02-orte-leer-collatz.png"
+},
+{
+"do": "landmark",
+"name": "Douady-Kaninchen"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "screenshot",
+"file": "c03-julia-kaninchen.png"
+},
+{
+"do": "show_c"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "wait_ms",
+"ms": 300
+},
+{
+"do": "screenshot",
+"file": "c04-c-zeigen.png"
+},
+{
+"do": "log_location"
+},
+{
+"do": "formula",
+"id": "burning_ship"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "wait_ms",
+"ms": 1000
+},
+{
+"do": "screenshot",
+"file": "c05-orte-burning-ship.png"
+},
+{
+"do": "panel",
+"open": false
+},
+{
+"do": "location",
+"dto": {
+"formula": "mandelbrot",
+"center_re": "-0.7436438870371587",
+"center_im": "0.1318259042053120",
+"zoom_log2": 40.0,
+"max_iter": 6000
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "discover"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "d00-vorschlaege.png"
+},
+{
+"do": "key",
+"name": "Escape"
+},
+{
+"do": "what_is_here"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "wait_ms",
+"ms": 300
+},
+{
+"do": "screenshot",
+"file": "d01-was-ist-hier.png"
+},
+{
+"do": "discover_status"
+},
+{
+"do": "hover_feature",
+"index": 0
+},
+{
+"do": "wait_ms",
+"ms": 600
+},
+{
+"do": "screenshot",
+"file": "d02-markierung-tooltip.png"
+},
+{
+"do": "minibrot",
+"choose": "none"
+},
+{
+"do": "wait_done",
+"timeout_ms": 90000
+},
+{
+"do": "wait_ms",
+"ms": 800
+},
+{
+"do": "screenshot",
+"file": "d03-zielwahl.png"
+},
+{
+"do": "choose_target",
+"kind": "julia"
+},
+{
+"do": "wait_done",
+"timeout_ms": 90000
+},
+{
+"do": "screenshot",
+"file": "d04-julia-form.png"
+},
+{
+"do": "log_location"
+},
+{
+"do": "location",
+"dto": {
+"formula": "mandelbrot",
+"center_re": "-0.7436438870371587",
+"center_im": "0.1318259042053120",
+"zoom_log2": 40.0,
+"max_iter": 6000
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "double_at",
+"x": 0.5,
+"y": 0.5
+},
+{
+"do": "wait_ms",
+"ms": 1500
+},
+{
+"do": "screenshot",
+"file": "d05-verdoppeln-vorschau.png"
+},
+{
+"do": "double_go"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "screenshot",
+"file": "d06-verdoppelt.png"
+},
+{
+"do": "location",
+"dto": {
+"formula": "mandelbrot",
+"center_re": "-0.7436438870371587",
+"center_im": "0.1318259042053120",
+"zoom_log2": 40.0,
+"max_iter": 6000
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "spiral"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "d07-spirale.png"
+},
+{
+"do": "log_location"
+},
+{
+"do": "location",
+"dto": {
+"formula": "mandelbrot",
+"center_re": "-0.7436438870371587",
+"center_im": "0.1318259042053120",
+"zoom_log2": 40.0,
+"max_iter": 6000
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "interest_map",
+"on": true
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "wait_ms",
+"ms": 1500
+},
+{
+"do": "screenshot",
+"file": "d08-interessant-karte.png"
+},
+{
+"do": "interest_map",
+"on": false
+},
+{
+"do": "expert",
+"on": true
+},
+{
+"do": "what_is_here"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "hover_feature",
+"index": 0
+},
+{
+"do": "wait_ms",
+"ms": 600
+},
+{
+"do": "screenshot",
+"file": "d09-experte.png"
+},
+{
+"do": "expert",
+"on": false
+},
+{
+"do": "key",
+"name": "Escape"
+},
+{
+"do": "location",
+"dto": {
+"formula": "mandelbrot",
+"center_re": "-0.7436438870371587",
+"center_im": "0.1318259042053120",
+"zoom_log2": 40.0,
+"max_iter": 6000
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "morph",
+"on": true
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "wait_ms",
+"ms": 800
+},
+{
+"do": "screenshot",
+"file": "d10-symmetrie.png"
+},
+{
+"do": "morph_choose",
+"index": 0
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "screenshot",
+"file": "d11-symmetrie-gewaehlt.png"
+},
+{
+"do": "morph",
+"on": false
+},
+{
+"do": "location",
+"dto": {
+"formula": "mandelbrot",
+"center_re": "-0.7436438870371587",
+"center_im": "0.1318259042053120",
+"zoom_log2": 40.0,
+"max_iter": 6000
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "autopilot",
+"on": true
+},
+{
+"do": "wait_autopilot",
+"stations": 3,
+"timeout_ms": 90000
+},
+{
+"do": "screenshot",
+"file": "d12-autopilot.png"
+},
+{
+"do": "autopilot_like"
+},
+{
+"do": "wait_autopilot",
+"stations": 4,
+"timeout_ms": 60000
+},
+{
+"do": "autopilot",
+"on": false
+},
+{
+"do": "location",
+"dto": {
+"formula": "mandelbrot",
+"center_re": "-0.7436438870371587",
+"center_im": "0.1318259042053120",
+"zoom_log2": 40.0,
+"max_iter": 6000
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "vielfalt",
+"seconds": 15,
+"wait": true
+},
+{
+"do": "wait_ms",
+"ms": 800
+},
+{
+"do": "screenshot",
+"file": "d13-galerie.png"
+},
+{
+"do": "vielfalt_fly",
+"row": 0,
+"col": 0
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "screenshot",
+"file": "d14-galerie-flug.png"
+},
+{
+"do": "vielfalt_open",
+"open": false
+},
+{
+"do": "task_status"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "screenshot",
+"file": "d15-aufgaben.png"
+},
+{
+"do": "paste_text",
+"text": "Re: -1.7686162109375\r\nIm: 0.00180371093750000\r\nZoom: 2.5E3\r\nIterations: 4096\r\nPower: 2\r\nFractalType: 0\r\n"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "screenshot",
+"file": "e00-kfr.png"
+},
+{
+"do": "log_location"
+},
+{
+"do": "paste_text",
+"text": "Re: -1.75\nIm: -0.03\nZoom: 100\nFractalType: 1\nPower: 2\n"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "screenshot",
+"file": "e01-kfr-bs.png"
+},
+{
+"do": "log_location"
+},
+{
+"do": "paste_text",
+"text": "Re: 0\nIm: 0\nZoom: 1\nFractalType: 57\n"
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "wait_ms",
+"ms": 400
+},
+{
+"do": "screenshot",
+"file": "e02-kfr-unbekannt.png"
+},
+{
+"do": "log_location"
+},
+{
+"do": "paste_text",
+"text": "Hallo Welt, kein Ort"
+},
+{
+"do": "wait_ms",
+"ms": 400
+},
+{
+"do": "screenshot",
+"file": "e03-einfuegen-unsinn.png"
+},
+{
+"do": "location",
+"dto": {
+"formula": "twist_mandelbrot",
+"center_re": "-0.75",
+"center_im": "0.1",
+"zoom_log2": 60.0,
+"max_iter": 3000
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "screenshot",
+"file": "f00-grenze-twist.png"
+},
+{
+"do": "location",
+"dto": {
+"formula": "magnet_power",
+"center_re": "1.4",
+"center_im": "0.2",
+"zoom_log2": 60.0,
+"max_iter": 2000,
+"params": [
+2.5,
+0,
+0,
+0
+]
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "screenshot",
+"file": "f01-grenze-magnet-b25.png"
+},
+{
+"do": "location",
+"dto": {
+"formula": "magnet_power",
+"center_re": "1.4",
+"center_im": "0.2",
+"zoom_log2": 60.0,
+"max_iter": 2000,
+"params": [
+4,
+0,
+0,
+0
+]
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "screenshot",
+"file": "f02-keine-grenze-magnet-b4.png"
+},
+{
+"do": "location",
+"dto": {
+"formula": "burning_ship",
+"center_re": "-1.75",
+"center_im": "-0.03",
+"zoom_log2": 70.0,
+"max_iter": 3000,
+"params": [
+30,
+0,
+0,
+0
+]
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 90000
+},
+{
+"do": "screenshot",
+"file": "f03-keine-grenze-bs-gedreht.png"
+},
+{
+"do": "location",
+"dto": {
+"formula": "lyapunov",
+"center_re": "3.2",
+"center_im": "3.6",
+"zoom_log2": 70.0,
+"max_iter": 2000,
+"lyapunov_seq": "AB"
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 90000
+},
+{
+"do": "screenshot",
+"file": "f04-keine-grenze-lyapunov.png"
+},
+{
+"do": "location",
+"dto": {
+"formula": "nova",
+"center_re": "-0.5",
+"center_im": "0.0",
+"zoom_log2": 80.0,
+"max_iter": 3000
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 90000
+},
+{
+"do": "screenshot",
+"file": "f05-keine-grenze-nova.png"
+},
+{
+"do": "quit"
+}
+]
+}

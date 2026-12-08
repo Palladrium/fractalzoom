@@ -1,0 +1,136 @@
+[gpu] Backends(VULKAN): Adapter ["AMD Radeon(TM) Graphics", "NVIDIA GeForce RTX 3060"]
+[gpu] öffne Gerät auf 'NVIDIA GeForce RTX 3060' (Vulkan, Treiber NVIDIA 560.94)
+[gpu] Selbsttest: fma fused 65536/65536 -> dfexp nutzt fma; two_sum geschützt 65536/65536
+[szene] s1e12 Zoom 1e12 800×450: 103 Bit, Referenz 998 It. (Period) in 0.00 s, Pixelabstand 2^-46.7
+[wahrheit] s1e12 360000 Pixel, Methode plain, aus Cache
+[probe] nvidia-vulkan f32 64×64: 4 Submits, GPU 0.6 ms (max Submit 0.34 ms), 16.29 Mrd. It/s
+[bench] nvidia-vulkan s1e12 f32: 106.31 Mrd. It/s, GPU 7 ms, 7 Submits; 360000 Pixel: anderes n 36169 (10.047 %), davon |Δn|>1/innen↔außen 26811, max |Δn| innen↔außen; |Δμ| Mittel 6.49e0, p50 1.48e-4, p99 1.88e2, max 2.40e3; |Δμ|>0,01: 20.755 %, >0,1: 12.808 %, >1: 8.015 %
+[probe] nvidia-vulkan f32r 64×64: 4 Submits, GPU 1.2 ms (max Submit 0.74 ms), 7.64 Mrd. It/s
+[bench] nvidia-vulkan s1e12 f32r: 54.64 Mrd. It/s, GPU 14 ms, 7 Submits; 360000 Pixel: anderes n 36224 (10.062 %), davon |Δn|>1/innen↔außen 26781, max |Δn| innen↔außen; |Δμ| Mittel 6.54e0, p50 1.49e-4, p99 1.90e2, max 2.36e3; |Δμ|>0,01: 20.778 %, >0,1: 12.802 %, >1: 8.012 %
+[probe] nvidia-vulkan fexp 64×64: 4 Submits, GPU 1.7 ms (max Submit 1.09 ms), 5.38 Mrd. It/s
+[bench] nvidia-vulkan s1e12 fexp: 24.66 Mrd. It/s, GPU 30 ms, 8 Submits; 360000 Pixel: anderes n 36224 (10.062 %), davon |Δn|>1/innen↔außen 26781, max |Δn| innen↔außen; |Δμ| Mittel 6.54e0, p50 1.49e-4, p99 1.90e2, max 2.36e3; |Δμ|>0,01: 20.778 %, >0,1: 12.802 %, >1: 8.012 %
+[probe] nvidia-vulkan dfexp 64×64: 4 Submits, GPU 2.8 ms (max Submit 1.73 ms), 3.28 Mrd. It/s
+[bench] nvidia-vulkan s1e12 dfexp: 11.53 Mrd. It/s, GPU 64 ms, 10 Submits; 360000 Pixel: anderes n 1107 (0.307 %), davon |Δn|>1/innen↔außen 811, max |Δn| 1793; |Δμ| Mittel 2.00e-1, p50 5.96e-8, p99 1.02e-3, max 1.79e3; |Δμ|>0,01: 0.636 %, >0,1: 0.396 %, >1: 0.244 %
+[probe] nvidia-vulkan f64 64×64: 4 Submits, GPU 3.8 ms (max Submit 2.51 ms), 2.39 Mrd. It/s
+[bench] nvidia-vulkan s1e12 f64: 5.26 Mrd. It/s, GPU 140 ms, 15 Submits; 360000 Pixel: anderes n 564 (0.157 %), davon |Δn|>1/innen↔außen 425, max |Δn| 721; |Δμ| Mittel 1.16e-1, p50 5.96e-8, p99 3.78e-5, max 7.21e2; |Δμ|>0,01: 0.312 %, >0,1: 0.202 %, >1: 0.127 %
+[bench] Chaos-Test für 39401 Pixel: 0.2 s
+[szene] m1e30 Zoom 1e30 800×450: 163 Bit, Referenz 3087 It. (Period) in 0.01 s, Pixelabstand 2^-106.5
+[wahrheit] m1e30 360000 Pixel, Methode plain, aus Cache
+[probe] nvidia-vulkan f32 64×64: 6 Submits, GPU 9.8 ms (max Submit 5.02 ms), 13.58 Mrd. It/s
+[bench] nvidia-vulkan m1e30 f32: 103.19 Mrd. It/s, GPU 52 ms, 12 Submits; 360000 Pixel: anderes n 91774 (25.493 %), davon |Δn|>1/innen↔außen 69277, max |Δn| 9008; |Δμ| Mittel 1.88e1, p50 9.88e-3, p99 3.21e2, max 9.01e3; |Δμ|>0,01: 49.901 %, >0,1: 32.245 %, >1: 20.657 %
+[probe] nvidia-vulkan f32r 64×64: 6 Submits, GPU 22.9 ms (max Submit 12.09 ms), 5.84 Mrd. It/s
+[bench] nvidia-vulkan m1e30 f32r: 53.55 Mrd. It/s, GPU 100 ms, 14 Submits; 360000 Pixel: anderes n 91807 (25.502 %), davon |Δn|>1/innen↔außen 69435, max |Δn| innen↔außen; |Δμ| Mittel 1.89e1, p50 9.91e-3, p99 3.20e2, max 9.01e3; |Δμ|>0,01: 49.923 %, >0,1: 32.294 %, >1: 20.669 %
+[probe] nvidia-vulkan fexp 64×64: 7 Submits, GPU 31.7 ms (max Submit 13.64 ms), 4.22 Mrd. It/s
+[bench] nvidia-vulkan m1e30 fexp: 24.64 Mrd. It/s, GPU 218 ms, 22 Submits; 360000 Pixel: anderes n 91807 (25.502 %), davon |Δn|>1/innen↔außen 69435, max |Δn| innen↔außen; |Δμ| Mittel 1.89e1, p50 9.91e-3, p99 3.20e2, max 9.01e3; |Δμ|>0,01: 49.922 %, >0,1: 32.294 %, >1: 20.669 %
+[probe] nvidia-vulkan dfexp 64×64: 8 Submits, GPU 54.4 ms (max Submit 15.63 ms), 2.45 Mrd. It/s
+[bench] nvidia-vulkan m1e30 dfexp: 11.66 Mrd. It/s, GPU 460 ms, 37 Submits; 360000 Pixel: anderes n 2582 (0.717 %), davon |Δn|>1/innen↔außen 1912, max |Δn| 1185; |Δμ| Mittel 4.47e-1, p50 5.96e-8, p99 6.57e-2, max 1.18e3; |Δμ|>0,01: 1.482 %, >0,1: 0.913 %, >1: 0.575 %
+[probe] nvidia-vulkan f64 64×64: 8 Submits, GPU 60.6 ms (max Submit 15.58 ms), 2.20 Mrd. It/s
+[bench] nvidia-vulkan m1e30 f64: 5.26 Mrd. It/s, GPU 1019 ms, 73 Submits; 360000 Pixel: anderes n 1281 (0.356 %), davon |Δn|>1/innen↔außen 957, max |Δn| 773; |Δμ| Mittel 2.20e-1, p50 5.96e-8, p99 2.51e-3, max 7.72e2; |Δμ|>0,01: 0.741 %, >0,1: 0.454 %, >1: 0.284 %
+[bench] Chaos-Test für 97191 Pixel: 4.0 s
+[szene] m4e40 Zoom 4e40 800×450: 198 Bit, Referenz 5060 It. (Period) in 0.01 s, Pixelabstand 2^-141.7
+[wahrheit] m4e40 360000 Pixel, Methode plain, aus Cache
+[bench] nvidia-vulkan m4e40 f32: Pixelabstand 2^-142 unter dem Bereich von f32
+[probe] nvidia-vulkan f32r 64×64: 22 Submits, GPU 292.2 ms (max Submit 16.62 ms), 2.29 Mrd. It/s
+[bench] nvidia-vulkan m4e40 f32r: 55.37 Mrd. It/s, GPU 212 ms, 23 Submits; 360000 Pixel: anderes n 117793 (32.720 %), davon |Δn|>1/innen↔außen 89789, max |Δn| innen↔außen; |Δμ| Mittel 2.64e1, p50 3.58e-2, p99 3.91e2, max 8.22e3; |Δμ|>0,01: 62.489 %, >0,1: 41.423 %, >1: 26.996 %
+[probe] nvidia-vulkan fexp 64×64: 9 Submits, GPU 64.0 ms (max Submit 15.60 ms), 10.46 Mrd. It/s
+[bench] nvidia-vulkan m4e40 fexp: 25.91 Mrd. It/s, GPU 454 ms, 37 Submits; 360000 Pixel: anderes n 117793 (32.720 %), davon |Δn|>1/innen↔außen 89789, max |Δn| innen↔außen; |Δμ| Mittel 2.64e1, p50 3.58e-2, p99 3.91e2, max 8.22e3; |Δμ|>0,01: 62.489 %, >0,1: 41.423 %, >1: 26.996 %
+[probe] nvidia-vulkan dfexp 64×64: 11 Submits, GPU 117.1 ms (max Submit 16.05 ms), 5.72 Mrd. It/s
+[bench] nvidia-vulkan m4e40 dfexp: 12.01 Mrd. It/s, GPU 979 ms, 70 Submits; 360000 Pixel: anderes n 3524 (0.979 %), davon |Δn|>1/innen↔außen 2596, max |Δn| 3042; |Δμ| Mittel 6.32e-1, p50 5.96e-8, p99 2.88e-1, max 3.04e3; |Δμ|>0,01: 1.982 %, >0,1: 1.243 %, >1: 0.782 %
+[probe] nvidia-vulkan f64 64×64: 14 Submits, GPU 155.1 ms (max Submit 15.79 ms), 4.32 Mrd. It/s
+[bench] nvidia-vulkan m4e40 f64: 5.37 Mrd. It/s, GPU 2188 ms, 146 Submits; 360000 Pixel: anderes n 1807 (0.502 %), davon |Δn|>1/innen↔außen 1350, max |Δn| 3484; |Δμ| Mittel 3.37e-1, p50 5.96e-8, p99 1.17e-2, max 3.48e3; |Δμ|>0,01: 1.030 %, >0,1: 0.645 %, >1: 0.408 %
+[bench] Chaos-Test für 117795 Pixel: 10.5 s
+[szene] m1e97 Zoom 1e97 800×450: 386 Bit, Referenz 20353 It. (Period) in 0.04 s, Pixelabstand 2^-329.0
+[wahrheit] m1e97 120000 Pixel, Methode plain, 10.2 s
+[bench] nvidia-vulkan m1e97 f32: Pixelabstand 2^-329 unter dem Bereich von f32
+[probe] nvidia-vulkan f32r 64×64: 36 Submits, GPU 482.4 ms (max Submit 15.92 ms), 6.08 Mrd. It/s
+[bench] nvidia-vulkan m1e97 f32r: 38.84 Mrd. It/s, GPU 471 ms, 37 Submits; 120000 Pixel: anderes n 62658 (52.215 %), davon |Δn|>1/innen↔außen 49065, max |Δn| innen↔außen; |Δμ| Mittel 5.21e1, p50 4.66e-1, p99 7.57e2, max 3.41e4; |Δμ|>0,01: 89.498 %, >0,1: 64.890 %, >1: 43.860 %
+[probe] nvidia-vulkan fexp 64×64: 25 Submits, GPU 314.3 ms (max Submit 15.82 ms), 9.34 Mrd. It/s
+[bench] nvidia-vulkan m1e97 fexp: 20.68 Mrd. It/s, GPU 885 ms, 63 Submits; 120000 Pixel: anderes n 62658 (52.215 %), davon |Δn|>1/innen↔außen 49065, max |Δn| innen↔außen; |Δμ| Mittel 5.21e1, p50 4.66e-1, p99 7.57e2, max 3.41e4; |Δμ|>0,01: 89.498 %, >0,1: 64.890 %, >1: 43.860 %
+[probe] nvidia-vulkan dfexp 64×64: 41 Submits, GPU 581.3 ms (max Submit 16.18 ms), 5.05 Mrd. It/s
+[bench] nvidia-vulkan m1e97 dfexp: 10.01 Mrd. It/s, GPU 1829 ms, 123 Submits; 120000 Pixel: anderes n 1799 (1.499 %), davon |Δn|>1/innen↔außen 1357, max |Δn| 2164; |Δμ| Mittel 9.94e-1, p50 8.94e-8, p99 3.15e0, max 2.16e3; |Δμ|>0,01: 3.046 %, >0,1: 1.899 %, >1: 1.226 %
+[probe] nvidia-vulkan f64 64×64: 51 Submits, GPU 745.9 ms (max Submit 15.92 ms), 3.93 Mrd. It/s
+[bench] nvidia-vulkan m1e97 f64: 5.13 Mrd. It/s, GPU 3569 ms, 234 Submits; 120000 Pixel: anderes n 860 (0.717 %), davon |Δn|>1/innen↔außen 647, max |Δn| 1305; |Δμ| Mittel 5.41e-1, p50 5.96e-8, p99 6.69e-2, max 1.30e3; |Δμ|>0,01: 1.477 %, >0,1: 0.915 %, >1: 0.587 %
+[bench] Chaos-Test für 62658 Pixel: 25.7 s
+[szene] m2e333 Zoom 2e333 800×450: 1171 Bit, Referenz 162952 It. (Period) in 0.40 s, Pixelabstand 2^-1114.0
+[wahrheit] m2e333 360000 Pixel, Methode bla53, 7.6 s
+[bench] nvidia-vulkan m2e333 f32: Pixelabstand 2^-1114 unter dem Bereich von f32
+[probe] nvidia-vulkan f32r 64×64: 106 Submits, GPU 1610.5 ms (max Submit 19.92 ms), 9.46 Mrd. It/s
+[bench] nvidia-vulkan m2e333 f32r: 62.77 Mrd. It/s, GPU 8308 ms, 536 Submits; 360000 Pixel: anderes n 326506 (90.696 %), davon |Δn|>1/innen↔außen 289883, max |Δn| innen↔außen; |Δμ| Mittel 1.77e2, p50 3.67e1, p99 2.13e3, max 3.82e5; |Δμ|>0,01: 99.805 %, >0,1: 98.005 %, >1: 84.752 %
+[probe] nvidia-vulkan fexp 64×64: 118 Submits, GPU 1795.2 ms (max Submit 18.96 ms), 8.49 Mrd. It/s
+[bench] nvidia-vulkan m2e333 fexp: 27.06 Mrd. It/s, GPU 19271 ms, 1233 Submits; 360000 Pixel: anderes n 326506 (90.696 %), davon |Δn|>1/innen↔außen 289883, max |Δn| innen↔außen; |Δμ| Mittel 1.77e2, p50 3.67e1, p99 2.13e3, max 3.82e5; |Δμ|>0,01: 99.805 %, >0,1: 98.005 %, >1: 84.752 %
+[probe] nvidia-vulkan dfexp 64×64: 224 Submits, GPU 3464.3 ms (max Submit 19.16 ms), 4.40 Mrd. It/s
+[bench] nvidia-vulkan m2e333 dfexp: 12.33 Mrd. It/s, GPU 42311 ms, 2698 Submits; 360000 Pixel: anderes n 11496 (3.193 %), davon |Δn|>1/innen↔außen 8570, max |Δn| 2090; |Δμ| Mittel 2.02e0, p50 4.17e-7, p99 6.02e1, max 2.09e3; |Δμ|>0,01: 6.684 %, >0,1: 4.112 %, >1: 2.584 %
+[bench] nvidia-vulkan m2e333 f64: Pixelabstand 2^-1114 unter dem Bereich von f64
+[bench] Chaos-Test für 326510 Pixel: 35.4 s
+[szene] m4e755 Zoom 4e755 400×225: 2574 Bit, Referenz 651855 It. (Period) in 2.91 s, Pixelabstand 2^-2515.9
+[wahrheit] m4e755 90000 Pixel, Methode bla53, 2.1 s
+[bench] nvidia-vulkan m4e755 f32: Pixelabstand 2^-2516 unter dem Bereich von f32
+[probe] nvidia-vulkan f32r 64×64: 417 Submits, GPU 6475.1 ms (max Submit 18.30 ms), 6.74 Mrd. It/s
+[bench] nvidia-vulkan m4e755 f32r: 45.22 Mrd. It/s, GPU 13269 ms, 850 Submits; 90000 Pixel: anderes n 88590 (98.433 %), davon |Δn|>1/innen↔außen 87303, max |Δn| innen↔außen; |Δμ| Mittel 6.04e2, p50 9.44e1, p99 3.63e3, max 1.11e6; |Δμ|>0,01: 99.981 %, >0,1: 99.861 %, >1: 98.527 %
+[probe] nvidia-vulkan fexp 64×64: 484 Submits, GPU 7554.9 ms (max Submit 17.90 ms), 5.78 Mrd. It/s
+[bench] nvidia-vulkan m4e755 fexp: 22.47 Mrd. It/s, GPU 26702 ms, 1704 Submits; 90000 Pixel: anderes n 88590 (98.433 %), davon |Δn|>1/innen↔außen 87303, max |Δn| innen↔außen; |Δμ| Mittel 6.04e2, p50 9.44e1, p99 3.63e3, max 1.11e6; |Δμ|>0,01: 99.981 %, >0,1: 99.861 %, >1: 98.527 %
+[probe] nvidia-vulkan dfexp 64×64: 897 Submits, GPU 14048.8 ms (max Submit 19.30 ms), 3.11 Mrd. It/s
+[bench] nvidia-vulkan m4e755 dfexp: 10.54 Mrd. It/s, GPU 56899 ms, 3624 Submits; 90000 Pixel: anderes n 5163 (5.737 %), davon |Δn|>1/innen↔außen 3892, max |Δn| 1384; |Δμ| Mittel 3.81e0, p50 6.20e-6, p99 1.28e2, max 1.38e3; |Δμ|>0,01: 11.721 %, >0,1: 7.340 %, >1: 4.662 %
+[bench] nvidia-vulkan m4e755 f64: Pixelabstand 2^-2516 unter dem Bereich von f64
+[bench] Chaos-Test für 88594 Pixel: 10.3 s
+[szene] m1e1135 Zoom 1e1135 400×225: 3834 Bit, Referenz 1303804 It. (Period) in 8.59 s, Pixelabstand 2^-3776.2
+[wahrheit] m1e1135 90000 Pixel, Methode bla53, 2.2 s
+[bench] nvidia-vulkan m1e1135 f32: Pixelabstand 2^-3776 unter dem Bereich von f32
+[probe] nvidia-vulkan f32r 64×64: 1027 Submits, GPU 16078.2 ms (max Submit 18.48 ms), 5.33 Mrd. It/s
+[bench] nvidia-vulkan m1e1135 f32r: 40.80 Mrd. It/s, GPU 30474 ms, 1944 Submits; 90000 Pixel: anderes n 89323 (99.248 %), davon |Δn|>1/innen↔außen 88830, max |Δn| innen↔außen; |Δμ| Mittel 2.20e3, p50 1.76e2, p99 5.10e3, max 9.41e6; |Δμ|>0,01: 99.997 %, >0,1: 99.952 %, >1: 99.461 %
+[probe] nvidia-vulkan fexp 64×64: 1211 Submits, GPU 18974.0 ms (max Submit 17.84 ms), 4.52 Mrd. It/s
+[bench] nvidia-vulkan m1e1135 fexp: 21.06 Mrd. It/s, GPU 59052 ms, 3763 Submits; 90000 Pixel: anderes n 89323 (99.248 %), davon |Δn|>1/innen↔außen 88830, max |Δn| innen↔außen; |Δμ| Mittel 2.20e3, p50 1.76e2, p99 5.10e3, max 9.41e6; |Δμ|>0,01: 99.997 %, >0,1: 99.952 %, >1: 99.461 %
+[probe] nvidia-vulkan dfexp 64×64: 2232 Submits, GPU 35044.5 ms (max Submit 18.41 ms), 2.45 Mrd. It/s
+[bench] nvidia-vulkan m1e1135 dfexp: 10.00 Mrd. It/s, GPU 124379 ms, 7972 Submits; 90000 Pixel: anderes n 6398 (7.109 %), davon |Δn|>1/innen↔außen 4798, max |Δn| 2621; |Δμ| Mittel 4.82e0, p50 1.84e-5, p99 1.54e2, max 2.62e3; |Δμ|>0,01: 14.750 %, >0,1: 9.153 %, >1: 5.729 %
+[bench] nvidia-vulkan m1e1135 f64: Pixelabstand 2^-3776 unter dem Bereich von f64
+[bench] Chaos-Test für 89325 Pixel: 10.4 s
+[szene] m1e30 Zoom 1e33 400×225: 173 Bit, Referenz 3087 It. (Period) in 0.01 s, Pixelabstand 2^-115.4
+[wahrheit] m1e30 90000 Pixel, Methode plain, 5.0 s
+[probe] nvidia-vulkan f32 64×64: 9 Submits, GPU 88.3 ms (max Submit 15.63 ms), 4.64 Mrd. It/s
+[bench] nvidia-vulkan m1e30 f32: 37.27 Mrd. It/s, GPU 241 ms, 23 Submits; 90000 Pixel: anderes n 0 (0.000 %), davon |Δn|>1/innen↔außen 0, max |Δn| 0; |Δμ| Mittel -0.00e0, p50 0.00e0, p99 0.00e0, max 0.00e0; |Δμ|>0,01: 0.000 %, >0,1: 0.000 %, >1: 0.000 %
+[probe] nvidia-vulkan f32r 64×64: 6 Submits, GPU 21.6 ms (max Submit 10.87 ms), 18.99 Mrd. It/s
+[bench] nvidia-vulkan m1e30 f32r: 65.15 Mrd. It/s, GPU 138 ms, 14 Submits; 90000 Pixel: anderes n 0 (0.000 %), davon |Δn|>1/innen↔außen 0, max |Δn| 0; |Δμ| Mittel -0.00e0, p50 0.00e0, p99 0.00e0, max 0.00e0; |Δμ|>0,01: 0.000 %, >0,1: 0.000 %, >1: 0.000 %
+[bench] Chaos-Test für 0 Pixel: 0.0 s
+[szene] m1e30 Zoom 1e35 400×225: 180 Bit, Referenz 3087 It. (Period) in 0.01 s, Pixelabstand 2^-122.1
+[wahrheit] m1e30 90000 Pixel, Methode plain, aus Cache
+[probe] nvidia-vulkan f32 64×64: 6 Submits, GPU 10.5 ms (max Submit 5.29 ms), 38.96 Mrd. It/s
+[bench] nvidia-vulkan m1e30 f32: 119.14 Mrd. It/s, GPU 76 ms, 11 Submits; 90000 Pixel: anderes n 0 (0.000 %), davon |Δn|>1/innen↔außen 0, max |Δn| 0; |Δμ| Mittel -0.00e0, p50 0.00e0, p99 0.00e0, max 0.00e0; |Δμ|>0,01: 0.000 %, >0,1: 0.000 %, >1: 0.000 %
+[probe] nvidia-vulkan f32r 64×64: 6 Submits, GPU 21.5 ms (max Submit 10.88 ms), 19.01 Mrd. It/s
+[bench] nvidia-vulkan m1e30 f32r: 65.16 Mrd. It/s, GPU 138 ms, 14 Submits; 90000 Pixel: anderes n 0 (0.000 %), davon |Δn|>1/innen↔außen 0, max |Δn| 0; |Δμ| Mittel -0.00e0, p50 0.00e0, p99 0.00e0, max 0.00e0; |Δμ|>0,01: 0.000 %, >0,1: 0.000 %, >1: 0.000 %
+[bench] Chaos-Test für 0 Pixel: 0.0 s
+[szene] m1e30 Zoom 3e36 400×225: 185 Bit, Referenz 3087 It. (Period) in 0.01 s, Pixelabstand 2^-127.0
+[wahrheit] m1e30 90000 Pixel, Methode plain, aus Cache
+[bench] nvidia-vulkan m1e30 f32: Pixelabstand 2^-127 unter dem Bereich von f32
+[probe] nvidia-vulkan f32r 64×64: 6 Submits, GPU 21.6 ms (max Submit 10.90 ms), 18.98 Mrd. It/s
+[bench] nvidia-vulkan m1e30 f32r: 65.16 Mrd. It/s, GPU 138 ms, 14 Submits; 90000 Pixel: anderes n 0 (0.000 %), davon |Δn|>1/innen↔außen 0, max |Δn| 0; |Δμ| Mittel -0.00e0, p50 0.00e0, p99 0.00e0, max 0.00e0; |Δμ|>0,01: 0.000 %, >0,1: 0.000 %, >1: 0.000 %
+[bench] Chaos-Test für 0 Pixel: 0.0 s
+[szene] m1e30 Zoom 1e37 400×225: 186 Bit, Referenz 3087 It. (Period) in 0.01 s, Pixelabstand 2^-128.7
+[wahrheit] m1e30 90000 Pixel, Methode plain, aus Cache
+[bench] nvidia-vulkan m1e30 f32: Pixelabstand 2^-129 unter dem Bereich von f32
+[probe] nvidia-vulkan f32r 64×64: 6 Submits, GPU 21.6 ms (max Submit 10.88 ms), 19.00 Mrd. It/s
+[bench] nvidia-vulkan m1e30 f32r: 65.15 Mrd. It/s, GPU 138 ms, 14 Submits; 90000 Pixel: anderes n 0 (0.000 %), davon |Δn|>1/innen↔außen 0, max |Δn| 0; |Δμ| Mittel -0.00e0, p50 0.00e0, p99 0.00e0, max 0.00e0; |Δμ|>0,01: 0.000 %, >0,1: 0.000 %, >1: 0.000 %
+[bench] Chaos-Test für 0 Pixel: 0.0 s
+[szene] m1e30 Zoom 3e37 400×225: 188 Bit, Referenz 3087 It. (Period) in 0.01 s, Pixelabstand 2^-130.3
+[wahrheit] m1e30 90000 Pixel, Methode plain, aus Cache
+[bench] nvidia-vulkan m1e30 f32: Pixelabstand 2^-130 unter dem Bereich von f32
+[probe] nvidia-vulkan f32r 64×64: 6 Submits, GPU 21.6 ms (max Submit 10.87 ms), 19.00 Mrd. It/s
+[bench] nvidia-vulkan m1e30 f32r: 65.15 Mrd. It/s, GPU 138 ms, 14 Submits; 90000 Pixel: anderes n 0 (0.000 %), davon |Δn|>1/innen↔außen 0, max |Δn| 0; |Δμ| Mittel -0.00e0, p50 0.00e0, p99 0.00e0, max 0.00e0; |Δμ|>0,01: 0.000 %, >0,1: 0.000 %, >1: 0.000 %
+[bench] Chaos-Test für 0 Pixel: 0.0 s
+[szene] m4e40 Zoom 4e40 800×450: 198 Bit, Referenz 5060 It. (Period) in 0.01 s, Pixelabstand 2^-141.7
+[probe] nvidia-vulkan f32r 64×64: 7 Submits, GPU 44.6 ms (max Submit 14.87 ms), 15.02 Mrd. It/s
+[probe] nvidia-vulkan dfexp 64×64: 12 Submits, GPU 121.0 ms (max Submit 15.66 ms), 5.53 Mrd. It/s
+[szene] s1e12 Zoom 1e12 800×450: 103 Bit, Referenz 998 It. (Period) in 0.00 s, Pixelabstand 2^-46.7
+[probe] nvidia-vulkan f32 64×64: 4 Submits, GPU 0.6 ms (max Submit 0.34 ms), 16.01 Mrd. It/s
+[szene] s1e12 Zoom 1e12 800×450: 103 Bit, Referenz 998 It. (Period) in 0.00 s, Pixelabstand 2^-46.7
+[probe] nvidia-vulkan f32r 64×64: 4 Submits, GPU 1.3 ms (max Submit 0.77 ms), 7.36 Mrd. It/s
+[szene] s1e12 Zoom 1e12 800×450: 103 Bit, Referenz 998 It. (Period) in 0.00 s, Pixelabstand 2^-46.7
+[probe] nvidia-vulkan fexp 64×64: 4 Submits, GPU 1.8 ms (max Submit 1.12 ms), 5.25 Mrd. It/s
+[szene] m1e30 Zoom 1e30 800×450: 163 Bit, Referenz 3087 It. (Period) in 0.01 s, Pixelabstand 2^-106.5
+[probe] nvidia-vulkan f32 64×64: 6 Submits, GPU 10.1 ms (max Submit 5.10 ms), 13.28 Mrd. It/s
+[szene] m1e30 Zoom 1e30 800×450: 163 Bit, Referenz 3087 It. (Period) in 0.01 s, Pixelabstand 2^-106.5
+[probe] nvidia-vulkan f32r 64×64: 6 Submits, GPU 23.4 ms (max Submit 12.27 ms), 5.72 Mrd. It/s
+[szene] m1e30 Zoom 1e30 400×225: 163 Bit, Referenz 3087 It. (Period) in 0.01 s, Pixelabstand 2^-105.5
+[probe] nvidia-vulkan f32 64×64: 6 Submits, GPU 9.8 ms (max Submit 4.82 ms), 9.13 Mrd. It/s
+[szene] m4e40 Zoom 4e40 400×225: 198 Bit, Referenz 5060 It. (Period) in 0.01 s, Pixelabstand 2^-140.7
+[probe] nvidia-vulkan f32r 64×64: 7 Submits, GPU 45.7 ms (max Submit 15.02 ms), 7.75 Mrd. It/s
+[bench] geschrieben: output/bench_nvidia-vulkan.md

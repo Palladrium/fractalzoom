@@ -1,0 +1,1151 @@
+{
+ "window": [
+  1280,
+  800
+ ],
+ "actions": [
+  {
+   "do": "log",
+   "text": "QA: alle 41 Formeln + Julia (Taste J), je ein 720p-Export g-*.png/gj-*.png. Für den CPU-Vergleich denselben Lauf mit \"compute\": \"Cpu\" in settings.json wiederholen."
+  },
+  {
+   "do": "hint",
+   "show": false
+  },
+  {
+   "do": "panel",
+   "open": false
+  },
+  {
+   "do": "formula",
+   "id": "mandelbrot"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-01-mandelbrot.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-01-mandelbrot.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "multibrot3"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-02-multibrot3.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-02-multibrot3.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "multibrot4"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-03-multibrot4.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-03-multibrot4.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "multibrot5"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-04-multibrot5.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-04-multibrot5.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "tricorn"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-05-tricorn.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-05-tricorn.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "tricorn3"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-06-tricorn3.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-06-tricorn3.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "burning_ship"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-07-burning_ship.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-07-burning_ship.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "burning_ship3"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-08-burning_ship3.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-08-burning_ship3.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "celtic"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-09-celtic.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-09-celtic.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "buffalo"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-10-buffalo.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-10-buffalo.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "perpendicular_mandelbrot"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-11-perpendicular_mandelbrot.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-11-perpendicular_mandelbrot.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "perpendicular_burning_ship"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-12-perpendicular_burning_ship.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-12-perpendicular_burning_ship.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "heart"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-13-heart.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-13-heart.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "celtic_mandelbar"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-14-celtic_mandelbar.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-14-celtic_mandelbar.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "perpendicular_celtic"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-15-perpendicular_celtic.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-15-perpendicular_celtic.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "newton3"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-16-newton3.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "newton4"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-17-newton4.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "newton5"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-18-newton5.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "newton_cycle"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-19-newton_cycle.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "newton8"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-20-newton8.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "newton_sin"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-21-newton_sin.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "halley3"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-22-halley3.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "nova"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-23-nova.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-23-nova.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "magnet1"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-24-magnet1.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-24-magnet1.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "magnet2"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-25-magnet2.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-25-magnet2.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "phoenix"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-26-phoenix.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-26-phoenix.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "lambda"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-27-lambda.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-27-lambda.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "sine"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-28-sine.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-28-sine.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "exp"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-29-exp.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-29-exp.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "cosh"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-30-cosh.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-30-cosh.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "tetration"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-31-tetration.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "manowar"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-32-manowar.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-32-manowar.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "spider"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-33-spider.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "glynn"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-34-glynn.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "collatz"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-35-collatz.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "barnsley1"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-36-barnsley1.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-36-barnsley1.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "barnsley2"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-37-barnsley2.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-37-barnsley2.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "barnsley3"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-38-barnsley3.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "key",
+   "name": "J"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "gj-38-barnsley3.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "sierpinski"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-39-sierpinski.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "lyapunov"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-40-lyapunov.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "formula",
+   "id": "inverse_mandelbrot"
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 30000
+  },
+  {
+   "do": "export",
+   "file": "g-41-inverse_mandelbrot.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "quit"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+[package]
+name = "fz-num"
+description = "Zahlentypen für Fractalzoom: eigener Festkomma-Bignum (K1), floatexp, Double-Float"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+dashu-int.workspace = true
+
+# P5-2: physische Kerne (GetLogicalProcessorInformationEx) und Priorität „unter normal“ der
+# Orbit-Arbeiter (SetThreadPriority); Merkmale Win32_System_SystemInformation/Threading im Workspace.
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
+[dev-dependencies]
+dashu-float.workspace = true
+dashu-base.workspace = true

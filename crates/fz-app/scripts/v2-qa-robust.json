@@ -1,0 +1,1341 @@
+{
+"window": [
+1280,
+800
+],
+"actions": [
+{
+"do": "hint",
+"show": false
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "log",
+"text": "--- Datei kaputt.fzl"
+},
+{
+"do": "open_file",
+"path": "kaputt.fzl"
+},
+{
+"do": "wait_ms",
+"ms": 600
+},
+{
+"do": "screenshot",
+"file": "r00-datei-kaputt.fzl.png"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "log",
+"text": "--- Datei zufall.png"
+},
+{
+"do": "open_file",
+"path": "zufall.png"
+},
+{
+"do": "wait_ms",
+"ms": 600
+},
+{
+"do": "screenshot",
+"file": "r00-datei-zufall.png.png"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "log",
+"text": "--- Datei fremd.png"
+},
+{
+"do": "open_file",
+"path": "fremd.png"
+},
+{
+"do": "wait_ms",
+"ms": 600
+},
+{
+"do": "screenshot",
+"file": "r00-datei-fremd.png.png"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "log",
+"text": "--- Datei unsinn.kfr"
+},
+{
+"do": "open_file",
+"path": "unsinn.kfr"
+},
+{
+"do": "wait_ms",
+"ms": 600
+},
+{
+"do": "screenshot",
+"file": "r00-datei-unsinn.kfr.png"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "log",
+"text": "--- Datei leer.json"
+},
+{
+"do": "open_file",
+"path": "leer.json"
+},
+{
+"do": "wait_ms",
+"ms": 600
+},
+{
+"do": "screenshot",
+"file": "r00-datei-leer.json.png"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "log",
+"text": "--- Datei riesig.fzl"
+},
+{
+"do": "open_file",
+"path": "riesig.fzl"
+},
+{
+"do": "wait_ms",
+"ms": 600
+},
+{
+"do": "screenshot",
+"file": "r00-datei-riesig.fzl.png"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "log",
+"text": "--- Datei falsche-typen.json"
+},
+{
+"do": "open_file",
+"path": "falsche-typen.json"
+},
+{
+"do": "wait_ms",
+"ms": 600
+},
+{
+"do": "screenshot",
+"file": "r00-datei-falsche-typen.json.png"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "log",
+"text": "--- Datei fehlt.fzl"
+},
+{
+"do": "open_file",
+"path": "fehlt.fzl"
+},
+{
+"do": "wait_ms",
+"ms": 600
+},
+{
+"do": "screenshot",
+"file": "r00-datei-fehlt.fzl.png"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "log",
+"text": "--- Datei julia-ohne-modus.fzl"
+},
+{
+"do": "open_file",
+"path": "julia-ohne-modus.fzl"
+},
+{
+"do": "wait_ms",
+"ms": 600
+},
+{
+"do": "screenshot",
+"file": "r00-datei-julia-ohne-modus.fzl.png"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "log",
+"text": "--- Datei nan.fzl"
+},
+{
+"do": "open_file",
+"path": "nan.fzl"
+},
+{
+"do": "wait_ms",
+"ms": 600
+},
+{
+"do": "screenshot",
+"file": "r00-datei-nan.fzl.png"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log_location"
+},
+{
+"do": "location",
+"dto": {
+"formula": "mandelbrot",
+"center_re": "-0.7436438870371587",
+"center_im": "0.1318259042053120",
+"zoom_log2": 40.0,
+"max_iter": 6000
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "frame_stats"
+},
+{
+"do": "rapid_zoom",
+"count": 500
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "frame_stats"
+},
+{
+"do": "mouse_wheel",
+"x": 0.2,
+"y": 0.2,
+"lines": -2
+},
+{
+"do": "mouse_wheel",
+"x": 0.30000000000000004,
+"y": 0.35,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.4,
+"y": 0.5,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.5,
+"y": 0.6499999999999999,
+"lines": -2
+},
+{
+"do": "mouse_wheel",
+"x": 0.6000000000000001,
+"y": 0.8,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.7,
+"y": 0.2,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.8,
+"y": 0.35,
+"lines": -2
+},
+{
+"do": "mouse_wheel",
+"x": 0.2,
+"y": 0.5,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.30000000000000004,
+"y": 0.6499999999999999,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.4,
+"y": 0.8,
+"lines": -2
+},
+{
+"do": "mouse_wheel",
+"x": 0.5,
+"y": 0.2,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.6000000000000001,
+"y": 0.35,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.7,
+"y": 0.5,
+"lines": -2
+},
+{
+"do": "mouse_wheel",
+"x": 0.8,
+"y": 0.6499999999999999,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.2,
+"y": 0.8,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.30000000000000004,
+"y": 0.2,
+"lines": -2
+},
+{
+"do": "mouse_wheel",
+"x": 0.4,
+"y": 0.35,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.5,
+"y": 0.5,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.6000000000000001,
+"y": 0.6499999999999999,
+"lines": -2
+},
+{
+"do": "mouse_wheel",
+"x": 0.7,
+"y": 0.8,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.8,
+"y": 0.2,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.2,
+"y": 0.35,
+"lines": -2
+},
+{
+"do": "mouse_wheel",
+"x": 0.30000000000000004,
+"y": 0.5,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.4,
+"y": 0.6499999999999999,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.5,
+"y": 0.8,
+"lines": -2
+},
+{
+"do": "mouse_wheel",
+"x": 0.6000000000000001,
+"y": 0.2,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.7,
+"y": 0.35,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.8,
+"y": 0.5,
+"lines": -2
+},
+{
+"do": "mouse_wheel",
+"x": 0.2,
+"y": 0.6499999999999999,
+"lines": 3
+},
+{
+"do": "mouse_wheel",
+"x": 0.30000000000000004,
+"y": 0.8,
+"lines": 3
+},
+{
+"do": "mouse_drag",
+"x0": 0.5,
+"y0": 0.5,
+"x1": 0.44,
+"y1": 0.52
+},
+{
+"do": "mouse_drag",
+"x0": 0.5,
+"y0": 0.5,
+"x1": 0.47,
+"y1": 0.5
+},
+{
+"do": "mouse_drag",
+"x0": 0.5,
+"y0": 0.5,
+"x1": 0.5,
+"y1": 0.48
+},
+{
+"do": "mouse_drag",
+"x0": 0.5,
+"y0": 0.5,
+"x1": 0.53,
+"y1": 0.52
+},
+{
+"do": "mouse_drag",
+"x0": 0.5,
+"y0": 0.5,
+"x1": 0.44,
+"y1": 0.5
+},
+{
+"do": "mouse_drag",
+"x0": 0.5,
+"y0": 0.5,
+"x1": 0.47,
+"y1": 0.48
+},
+{
+"do": "mouse_drag",
+"x0": 0.5,
+"y0": 0.5,
+"x1": 0.5,
+"y1": 0.52
+},
+{
+"do": "mouse_drag",
+"x0": 0.5,
+"y0": 0.5,
+"x1": 0.53,
+"y1": 0.5
+},
+{
+"do": "mouse_drag",
+"x0": 0.5,
+"y0": 0.5,
+"x1": 0.44,
+"y1": 0.48
+},
+{
+"do": "mouse_drag",
+"x0": 0.5,
+"y0": 0.5,
+"x1": 0.47,
+"y1": 0.52
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "frame_stats"
+},
+{
+"do": "screenshot",
+"file": "r01-nach-sturm.png"
+},
+{
+"do": "log",
+"text": "--- schneller Formelwechsel"
+},
+{
+"do": "formula",
+"id": "mandelbrot"
+},
+{
+"do": "formula",
+"id": "multibrot3"
+},
+{
+"do": "formula",
+"id": "multibrot4"
+},
+{
+"do": "formula",
+"id": "multibrot5"
+},
+{
+"do": "formula",
+"id": "tricorn"
+},
+{
+"do": "formula",
+"id": "tricorn3"
+},
+{
+"do": "formula",
+"id": "burning_ship"
+},
+{
+"do": "formula",
+"id": "burning_ship3"
+},
+{
+"do": "formula",
+"id": "celtic"
+},
+{
+"do": "formula",
+"id": "buffalo"
+},
+{
+"do": "formula",
+"id": "perpendicular_mandelbrot"
+},
+{
+"do": "formula",
+"id": "perpendicular_burning_ship"
+},
+{
+"do": "formula",
+"id": "heart"
+},
+{
+"do": "formula",
+"id": "celtic_mandelbar"
+},
+{
+"do": "formula",
+"id": "perpendicular_celtic"
+},
+{
+"do": "formula",
+"id": "newton3"
+},
+{
+"do": "formula",
+"id": "newton4"
+},
+{
+"do": "formula",
+"id": "newton5"
+},
+{
+"do": "formula",
+"id": "newton_cycle"
+},
+{
+"do": "formula",
+"id": "newton8"
+},
+{
+"do": "formula",
+"id": "newton_sin"
+},
+{
+"do": "formula",
+"id": "halley3"
+},
+{
+"do": "formula",
+"id": "nova"
+},
+{
+"do": "formula",
+"id": "magnet1"
+},
+{
+"do": "formula",
+"id": "magnet2"
+},
+{
+"do": "formula",
+"id": "phoenix"
+},
+{
+"do": "formula",
+"id": "lambda"
+},
+{
+"do": "formula",
+"id": "sine"
+},
+{
+"do": "formula",
+"id": "exp"
+},
+{
+"do": "formula",
+"id": "cosh"
+},
+{
+"do": "formula",
+"id": "tetration"
+},
+{
+"do": "formula",
+"id": "manowar"
+},
+{
+"do": "formula",
+"id": "spider"
+},
+{
+"do": "formula",
+"id": "glynn"
+},
+{
+"do": "formula",
+"id": "collatz"
+},
+{
+"do": "formula",
+"id": "barnsley1"
+},
+{
+"do": "formula",
+"id": "barnsley2"
+},
+{
+"do": "formula",
+"id": "barnsley3"
+},
+{
+"do": "formula",
+"id": "sierpinski"
+},
+{
+"do": "formula",
+"id": "lyapunov"
+},
+{
+"do": "formula",
+"id": "inverse_mandelbrot"
+},
+{
+"do": "formula",
+"id": "fibonacci_mandelbrot"
+},
+{
+"do": "formula",
+"id": "fibonacci_celtic"
+},
+{
+"do": "formula",
+"id": "pole_mandelbrot"
+},
+{
+"do": "formula",
+"id": "magnet_power"
+},
+{
+"do": "formula",
+"id": "newton_hybrid"
+},
+{
+"do": "formula",
+"id": "twist_mandelbrot"
+},
+{
+"do": "formula",
+"id": "twist_mandelbrot"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "newton_hybrid"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "magnet_power"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "pole_mandelbrot"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "fibonacci_celtic"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "fibonacci_mandelbrot"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "inverse_mandelbrot"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "lyapunov"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "sierpinski"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "barnsley3"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "barnsley2"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "barnsley1"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "collatz"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "glynn"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "spider"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "manowar"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "tetration"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "cosh"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "exp"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "sine"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "lambda"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "phoenix"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "magnet2"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "magnet1"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "nova"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "halley3"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "newton_sin"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "newton8"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "newton_cycle"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "newton5"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "newton4"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "newton3"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "perpendicular_celtic"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "celtic_mandelbar"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "heart"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "perpendicular_burning_ship"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "perpendicular_mandelbrot"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "buffalo"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "celtic"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "burning_ship3"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "burning_ship"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "tricorn3"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "tricorn"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "multibrot5"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "multibrot4"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "multibrot3"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "formula",
+"id": "mandelbrot"
+},
+{
+"do": "key",
+"name": "J"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "frame_stats"
+},
+{
+"do": "screenshot",
+"file": "r02-nach-formelwechsel.png"
+},
+{
+"do": "log_location"
+},
+{
+"do": "log",
+"text": "--- Auflösung während der Rechnung"
+},
+{
+"do": "location",
+"dto": {
+"formula": "mandelbrot",
+"center_re": "-0.743643887037150779177337127648807378400682722189270727083180571481311637633691158306005104565326922943558",
+"center_im": "0.131825904205329750198853866111489757036538835279774556788926785293774963965434781170297142590181758088784",
+"zoom_log2": 322.2,
+"max_iter": 1000000
+}
+},
+{
+"do": "resolution",
+"value": "4K"
+},
+{
+"do": "wait_ms",
+"ms": 400
+},
+{
+"do": "resolution",
+"value": "240p"
+},
+{
+"do": "wait_ms",
+"ms": 300
+},
+{
+"do": "resolution",
+"value": "1440p"
+},
+{
+"do": "wait_ms",
+"ms": 300
+},
+{
+"do": "resolution",
+"value": "480p"
+},
+{
+"do": "wait_ms",
+"ms": 200
+},
+{
+"do": "resolution",
+"value": "4K"
+},
+{
+"do": "wait_done",
+"timeout_ms": 120000
+},
+{
+"do": "frame_stats"
+},
+{
+"do": "screenshot",
+"file": "r03-4k-tief.png"
+},
+{
+"do": "resolution",
+"value": "720p"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "log",
+"text": "--- alles abbrechen"
+},
+{
+"do": "minibrot",
+"choose": "none"
+},
+{
+"do": "wait_ms",
+"ms": 500
+},
+{
+"do": "export",
+"file": "abbruch.png",
+"resolution": "4K",
+"supersample": 4,
+"wait": false
+},
+{
+"do": "video",
+"file": "abbruch.mp4",
+"resolution": "1080p",
+"duration_s": 6,
+"format": "mp4",
+"wait": false
+},
+{
+"do": "wait_ms",
+"ms": 1500
+},
+{
+"do": "task_status"
+},
+{
+"do": "screenshot",
+"file": "r04-drei-auftraege.png"
+},
+{
+"do": "cancel_minibrot"
+},
+{
+"do": "cancel_export"
+},
+{
+"do": "cancel_video"
+},
+{
+"do": "key",
+"name": "Escape"
+},
+{
+"do": "key",
+"name": "Home"
+},
+{
+"do": "wait_ms",
+"ms": 1000
+},
+{
+"do": "task_status"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "screenshot",
+"file": "r05-nach-abbruch.png"
+},
+{
+"do": "frame_stats"
+},
+{
+"do": "location",
+"dto": {
+"formula": "mandelbrot",
+"center_re": "-0.75",
+"center_im": "0.0",
+"zoom_log2": 2.0,
+"max_iter": 1000000000
+}
+},
+{
+"do": "wait_ms",
+"ms": 3000
+},
+{
+"do": "frame_stats"
+},
+{
+"do": "formula",
+"id": "burning_ship"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "location",
+"dto": {
+"formula": "mandelbrot",
+"center_re": "-0.75",
+"center_im": "0.0",
+"zoom_log2": 2.0,
+"max_iter": 1
+}
+},
+{
+"do": "wait_done",
+"timeout_ms": 30000
+},
+{
+"do": "screenshot",
+"file": "r06-1-iteration.png"
+},
+{
+"do": "location",
+"dto": {
+"formula": "mandelbrot",
+"center_re": "0.25",
+"center_im": "0.0",
+"zoom_log2": 300000.0,
+"max_iter": 1000
+}
+},
+{
+"do": "wait_ms",
+"ms": 3000
+},
+{
+"do": "frame_stats"
+},
+{
+"do": "screenshot",
+"file": "r07-riesige-tiefe.png"
+},
+{
+"do": "key",
+"name": "Home"
+},
+{
+"do": "wait_done",
+"timeout_ms": 60000
+},
+{
+"do": "frame_stats"
+},
+{
+"do": "screenshot",
+"file": "r08-pos1.png"
+},
+{
+"do": "quit"
+}
+]
+}

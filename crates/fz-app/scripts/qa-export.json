@@ -1,0 +1,164 @@
+{
+ "window": [
+  1600,
+  900
+ ],
+ "actions": [
+  {
+   "do": "log",
+   "text": "QA: Exporte 720p–4K mit 1–4× Kantenglättung, 8/16 Bit, Export im Hintergrund, 1e97 (Videos: qa-video.json)."
+  },
+  {
+   "do": "hint",
+   "show": false
+  },
+  {
+   "do": "panel",
+   "open": false
+  },
+  {
+   "do": "landmark",
+   "name": "Doppelspirale"
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "export",
+   "file": "x-720p-1x-8.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "sixteen_bit": false,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "export",
+   "file": "x-1080p-2x-8.png",
+   "resolution": "1080p",
+   "supersample": 2,
+   "sixteen_bit": false,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "export",
+   "file": "x-1440p-3x-16.png",
+   "resolution": "1440p",
+   "supersample": 3,
+   "sixteen_bit": true,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "export",
+   "file": "x-4k-1x-8.png",
+   "resolution": "4K",
+   "supersample": 1,
+   "sixteen_bit": false,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "export",
+   "file": "x-720p-4x-16.png",
+   "resolution": "720p",
+   "supersample": 4,
+   "sixteen_bit": true,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "export",
+   "file": "x-4k-2x-8.png",
+   "resolution": "4K",
+   "supersample": 2,
+   "wait": false
+  },
+  {
+   "do": "wait_ms",
+   "ms": 500
+  },
+  {
+   "do": "screenshot",
+   "file": "b01-export-dialog.png"
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "frame_stats"
+  },
+  {
+   "do": "mouse_wheel",
+   "x": 0.5,
+   "y": 0.5,
+   "lines": 2
+  },
+  {
+   "do": "wait_done"
+  },
+  {
+   "do": "frame_stats"
+  },
+  {
+   "do": "export",
+   "file": "x-dummy.png",
+   "resolution": "720p",
+   "supersample": 1,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "location",
+   "dto": {
+    "formula": "mandelbrot",
+    "center_re": "-0.743643887037150779177337127648807378400682722189270727083180571481311637633691158306005104565326922943558",
+    "center_im": "0.131825904205329750198853866111489757036538835279774556788926785293774963965434781170297142590181758088784",
+    "zoom_log2": 322.2,
+    "max_iter": 1000000
+   }
+  },
+  {
+   "do": "wait_done",
+   "timeout_ms": 60000
+  },
+  {
+   "do": "screenshot",
+   "file": "b02-1e97.png"
+  },
+  {
+   "do": "export",
+   "file": "x-1e97-1080p-2x.png",
+   "resolution": "1080p",
+   "supersample": 2,
+   "sixteen_bit": false,
+   "wait": true
+  },
+  {
+   "do": "dialog",
+   "name": "none"
+  },
+  {
+   "do": "quit"
+  }
+ ]
+}

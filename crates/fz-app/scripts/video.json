@@ -1,0 +1,28 @@
+{
+  "window": [1280, 800],
+  "actions": [
+    {"do": "log", "text": "Zoomvideo: Dialog, Abbruch, kurzes MP4 (720p30, 3 s), PNG-Folge"},
+    {"do": "hint", "show": false},
+    {"do": "auto_iterations", "on": false},
+    {"do": "location", "dto": {"formula": "mandelbrot", "center_re": "-0.743643887037158704752191506114774", "center_im": "0.131825904205311970493132056385139", "zoom_log2": 26.575424759098897, "max_iter": 4000}},
+    {"do": "wait_done", "timeout_ms": 60000},
+    {"do": "dialog", "name": "video"},
+    {"do": "screenshot", "file": "v01-dialog.png"},
+    {"do": "video", "file": "abbruch.mp4", "resolution": "1080p", "fps": 60, "duration_s": 10, "format": "mp4", "wait": false},
+    {"do": "wait_ms", "ms": 2500},
+    {"do": "screenshot", "file": "v02-laeuft.png"},
+    {"do": "dialog", "name": "none"},
+    {"do": "wait_ms", "ms": 600},
+    {"do": "screenshot", "file": "v03-statuszeile.png"},
+    {"do": "dialog", "name": "video"},
+    {"do": "cancel_video"},
+    {"do": "wait_ms", "ms": 1500},
+    {"do": "screenshot", "file": "v04-abgebrochen.png"},
+    {"do": "video", "file": "zoom.mp4", "resolution": "720p", "fps": 30, "duration_s": 3, "format": "mp4", "wait": true},
+    {"do": "screenshot", "file": "v05-fertig.png"},
+    {"do": "video", "file": "zoom-png", "resolution": "720p", "fps": 30, "duration_s": 1, "format": "png", "colors": "view", "start_zoom_log10": 4, "wait": true},
+    {"do": "screenshot", "file": "v06-png-fertig.png"},
+    {"do": "dialog", "name": "none"},
+    {"do": "quit"}
+  ]
+}

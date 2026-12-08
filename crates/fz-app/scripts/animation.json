@@ -1,0 +1,22 @@
+{
+  "window": [1280, 800],
+  "actions": [
+    {"do": "log", "text": "Zoom-Animation: Doppelklick und Rechtsklick, Bilder während der Animation"},
+    {"do": "hint", "show": false},
+    {"do": "panel", "open": false},
+    {"do": "landmark", "name": "Doppelspirale"},
+    {"do": "wait_done", "timeout_ms": 60000},
+    {"do": "screenshot", "file": "40-vorher.png"},
+    {"do": "double_click", "x": 0.7, "y": 0.35},
+    {"do": "wait_ms", "ms": 60},
+    {"do": "screenshot", "file": "41-animation-mitte.png"},
+    {"do": "wait_done", "timeout_ms": 60000},
+    {"do": "screenshot", "file": "42-nach-doppelklick.png"},
+    {"do": "right_click", "x": 0.5, "y": 0.5},
+    {"do": "wait_ms", "ms": 60},
+    {"do": "screenshot", "file": "43-herauszoomen-mitte.png"},
+    {"do": "wait_done", "timeout_ms": 60000},
+    {"do": "screenshot", "file": "44-nach-rechtsklick.png"},
+    {"do": "quit"}
+  ]
+}
