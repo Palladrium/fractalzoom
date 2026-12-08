@@ -38,6 +38,7 @@ use fz_core::RawImage;
 use fz_core::navigate::TargetKind;
 use fz_core::structure::{Feature, FeatureKind};
 use fz_engine::{MinibrotTarget, NavEvent, NavHandle, SpiralTarget, TargetRequest};
+use fz_i18n::{tr, trf};
 
 use crate::app::App;
 
@@ -127,7 +128,7 @@ pub struct MinibrotSearch {
 impl MinibrotSearch {
     /// Phase für die Anzeige.
     pub fn phase_text(&self) -> String {
-        if self.phase.is_empty() { "Suche startet".to_string() } else { self.phase.clone() }
+        if self.phase.is_empty() { tr("Suche startet").to_string() } else { self.phase.clone() }
     }
 }
 
@@ -139,24 +140,24 @@ pub fn minibrot_possible(loc: &fz_core::Location) -> bool {
 /// Wie [`minibrot_possible`], mit Begründung für den Tooltip, wenn es nicht geht.
 pub fn minibrot_availability(loc: &fz_core::Location) -> (bool, &'static str) {
     if loc.julia.is_some() {
-        return (false, "Im Julia-Modus gibt es keine Minibrots. Verlasse den Julia-Modus (J).");
+        return (false, tr("Im Julia-Modus gibt es keine Minibrots. Verlasse den Julia-Modus (J)."));
     }
     if !fz_core::render::supports_de(loc.formula) {
         return (
             false,
-            "Minibrots (kleine Kopien des Apfelmännchens) sucht Fractalzoom nur bei Mandelbrot und Multibrot.",
+            tr("Minibrots (kleine Kopien des Apfelmännchens) sucht Fractalzoom nur bei Mandelbrot und Multibrot."),
         );
     }
-    (true, "Sucht das nächste Minibrot nahe der Bildmitte und zeigt drei Ziele zur Wahl (Taste M)")
+    (true, tr("Sucht das nächste Minibrot nahe der Bildmitte und zeigt drei Ziele zur Wahl (Taste M)"))
 }
 
 /// Gehen die Struktur-Werkzeuge (Was ist hier?, Form verdoppeln, Spirale) für diesen Ort?
 pub fn structure_availability(loc: &fz_core::Location) -> (bool, &'static str) {
     if loc.julia.is_some() {
-        return (false, "Im Julia-Modus gibt es dieses Werkzeug nicht. Verlasse den Julia-Modus (J).");
+        return (false, tr("Im Julia-Modus gibt es dieses Werkzeug nicht. Verlasse den Julia-Modus (J)."));
     }
     if !fz_core::hp::is_power_formula(loc.formula) {
-        return (false, "Dieses Werkzeug gibt es bisher nur bei Mandelbrot und Multibrot.");
+        return (false, tr("Dieses Werkzeug gibt es bisher nur bei Mandelbrot und Multibrot."));
     }
     (true, "")
 }
@@ -333,7 +334,7 @@ impl App {
     pub fn cancel_minibrot(&mut self) {
         self.discover.auto_choose = None;
         if self.minibrot.take().is_some() {
-            self.toasts.info("Minibrot-Suche abgebrochen.");
+            self.toasts.info(tr("Minibrot-Suche abgebrochen."));
         }
     }
 
@@ -405,13 +406,13 @@ impl App {
         let name = kind.name_de(d);
         self.fly_to(loc, &name);
         let msg = match kind {
-            TargetKind::Minibrot => format!(
+            TargetKind::Minibrot => trf!(
                 "Minibrot der Periode {} (Zoom {}).",
                 theme_thousands(t.period),
                 crate::theme::zoom_label(self.loc.zoom_log10())
             ),
-            TargetKind::JuliaForm => "Julia-Form: die Form um das Minibrot, zweifach.".to_string(),
-            TargetKind::Shape(k) => format!("{name}: Was du gesehen hast, erscheint jetzt {}-fach.", d.pow(k)),
+            TargetKind::JuliaForm => tr("Julia-Form: die Form um das Minibrot, zweifach.").to_string(),
+            TargetKind::Shape(k) => trf!("{}: Was du gesehen hast, erscheint jetzt {}-fach.", name, d.pow(k)),
             TargetKind::Spiral => name.clone(),
         };
         self.toasts.success(msg);
@@ -529,14 +530,14 @@ impl App {
         }
         self.canvas.mode = crate::app::CanvasMode::PickDouble;
         self.discover.doubling = None;
-        self.toasts.info("Klicke auf eine Stelle der Form, die du verdoppeln willst (Esc bricht ab).");
+        self.toasts.info(tr("Klicke auf eine Stelle der Form, die du verdoppeln willst (Esc bricht ab)."));
     }
 
     /// Klick bei „Form verdoppeln“: Minibrot nahe dem Klick suchen, Vorschau vorbereiten.
     pub fn double_at(&mut self, px: f64, py: f64) {
         self.canvas.mode = crate::app::CanvasMode::Normal;
         let Some(raw) = self.engine().last_raw() else {
-            self.toasts.info("Einen Moment – das Bild wird noch berechnet.");
+            self.toasts.info(tr("Einen Moment – das Bild wird noch berechnet."));
             return;
         };
         let Some(raw_loc) = self.loc_of_gen(self.last_done_gen).cloned() else { return };
@@ -584,13 +585,13 @@ impl App {
             Some(l) => {
                 let deg = fz_core::hp::power_degree(l.formula);
                 self.fly_to(l, &kind.name_de(deg));
-                self.toasts.success(format!(
+                self.toasts.success(trf!(
                     "{}: Die Form erscheint jetzt {}-fach. Klicke in einen anderen Arm, um weiter zu verdoppeln (F).",
                     kind.name_de(deg),
                     deg.pow(d.k)
                 ));
             }
-            None => self.toasts.info("Hier ist man schon tiefer als die Form – wähle „Minibrot“ (M)."),
+            None => self.toasts.info(tr("Hier ist man schon tiefer als die Form – wähle „Minibrot“ (M).")),
         }
     }
 
@@ -631,11 +632,11 @@ impl App {
     }
 
     fn arrive_at_spiral(&mut self, t: SpiralTarget) {
-        self.fly_to(t.location.clone(), "Spiralzentrum");
+        self.fly_to(t.location.clone(), tr("Spiralzentrum"));
         let deg = t.spiral.degrees_per_zoom10().abs();
-        self.toasts.success(format!(
-            "Spiralzentrum gefunden: Beim Hineinzoomen dreht sich das Bild um {:.0}° je Zoom × 10. Spiralflug: Umschalt+S.",
-            deg
+        self.toasts.success(trf!(
+            "Spiralzentrum gefunden: Beim Hineinzoomen dreht sich das Bild um {}° je Zoom × 10. Spiralflug: Umschalt+S.",
+            fz_i18n::dec(deg, 0)
         ));
         self.discover.last_spiral = Some(t);
     }
@@ -646,7 +647,7 @@ impl App {
             return;
         }
         let Some(t) = self.discover.last_spiral.clone() else {
-            self.toasts.info("Erst ein Spiralzentrum suchen (Taste S), dann startet hier der Spiralflug.");
+            self.toasts.info(tr("Erst ein Spiralzentrum suchen (Taste S), dann startet hier der Spiralflug."));
             return;
         };
         // Zur Spirale zurück, falls man weggeflogen ist
@@ -664,7 +665,7 @@ impl App {
             self.jump_to(l);
         }
         self.discover.flight = Some(SpiralFlight { target: t, speed: FLIGHT_SPEED, last: Instant::now() });
-        self.toasts.info("Spiralflug: endloser Zoom mit Mitdrehen. Esc oder eine Bewegung beendet ihn.");
+        self.toasts.info(tr("Spiralflug: endloser Zoom mit Mitdrehen. Esc oder eine Bewegung beendet ihn."));
     }
 
     /// Ein Schritt des Spiralflugs (je Frame).
@@ -694,7 +695,7 @@ impl App {
         // Ende der berechneten Genauigkeit des Punkts
         if fz_core::location::bits_for_zoom(self.loc.zoom_log2 + dz, h) + 16 > f.target.point.frac_bits {
             self.discover.flight = None;
-            self.toasts.info("Spiralflug beendet: Hier endet die berechnete Genauigkeit des Spiralzentrums.");
+            self.toasts.info(tr("Spiralflug beendet: Hier endet die berechnete Genauigkeit des Spiralzentrums."));
             return;
         }
         self.loc.zoom_log2 += dz;
@@ -738,7 +739,7 @@ impl App {
                             s.features.iter().filter(|f| f.kind == FeatureKind::Spiral).count(),
                         );
                         if m + sp == 0 {
-                            self.toasts.info("Hier hat Fractalzoom keine Minibrots oder Spiralen gefunden.");
+                            self.toasts.info(tr("Hier hat Fractalzoom keine Minibrots oder Spiralen gefunden."));
                         }
                     }
                 }
@@ -921,7 +922,7 @@ impl App {
     pub fn toggle_heat_map(&mut self) {
         self.settings.interest_map = !self.settings.interest_map;
         if self.settings.interest_map {
-            self.toasts.info("Interessant-Karte: Je wärmer die Farbe, desto mehr Details gibt es dort.");
+            self.toasts.info(tr("Interessant-Karte: Je wärmer die Farbe, desto mehr Details gibt es dort."));
         }
     }
 
@@ -1017,7 +1018,8 @@ impl App {
             let hot = h.values.iter().filter(|v| **v > 0.5).count();
             parts.push(format!("Interessant-Karte: {hot} heiße Kacheln"));
         }
-        if let Some(st) = self.discover.gallery.status() {
+        // Stand des Laufs mit den deutschen Texten (Protokoll), nicht übersetzt wie `gallery.status()`
+        if let Some(st) = self.discover.gallery.run.as_ref().map(|r| r.status()) {
             let (n, fields) = self.discover.gallery.archive().map(|a| (a.len(), a.filled_fields())).unwrap_or((0, 0));
             parts.push(format!(
                 "Vielfalt-Galerie: {} ({} Bilder, {:.1} s, {n} Stellen, {fields}/20 Felder, {} verworfen{})",
@@ -1062,19 +1064,20 @@ pub fn hint_for(f: &fz_engine::ViewFinding, view: &fz_core::Location, h: u32) ->
             if !inside {
                 return None;
             }
-            Some(format!(
-                "Minibrot der Periode {period} hier im Bild (Zoom {}) – M",
+            Some(trf!(
+                "Minibrot der Periode {} hier im Bild (Zoom {}) – M",
+                period,
                 crate::theme::zoom_label(z * std::f64::consts::LOG10_2)
             ))
         }
-        _ => Some(format!("Minibrot der Periode {period} in der Nähe – M")),
+        _ => Some(trf!("Minibrot der Periode {} in der Nähe – M", period)),
     }
 }
 
 /// Gehen „Symmetrie aufbauen“ und die Strukturmutationen der Galerie hier? (wie die Strukturwerkzeuge)
 pub fn morph_availability(loc: &fz_core::Location) -> (bool, &'static str) {
     let (ok, why) = structure_availability(loc);
-    if ok { (true, "Baut Schritt für Schritt symmetrische Formen: Vorschläge wählen oder n Schritte automatisch") } else { (false, why) }
+    if ok { (true, tr("Baut Schritt für Schritt symmetrische Formen: Vorschläge wählen oder n Schritte automatisch")) } else { (false, why) }
 }
 
 /// Zielart aus einem Namen (Automatik): `julia`, `double`/`2`, `4`, `8`, `minibrot`.

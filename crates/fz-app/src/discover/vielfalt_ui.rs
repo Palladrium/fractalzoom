@@ -14,6 +14,7 @@ use std::collections::HashMap;
 use eframe::egui::{self, Align2, Color32, CornerRadius, FontId, Pos2, Rect, RichText, Sense, Stroke, Vec2};
 use fz_color::Coloring;
 use fz_core::Location;
+use fz_i18n::{dec, tr, trc, trf};
 
 use super::vielfalt::{self, Budget, DEPTH_BOUNDS_DEC, Elite, GalleryRun, RunConfig, RunStatus, SYMMETRIES, Structure};
 use crate::app::App;
@@ -46,8 +47,14 @@ impl GalleryState {
         self.run.as_ref().is_some_and(|r| r.is_running())
     }
 
+    /// Stand des Laufs, Phase und Ende in der Sprache der Oberfläche (Fenster, Aufgaben-Kasten).
     pub fn status(&self) -> Option<RunStatus> {
-        self.run.as_ref().map(|r| r.status())
+        self.run.as_ref().map(|r| {
+            let mut st = r.status();
+            st.phase = tr(&st.phase).to_string();
+            st.end_reason = tr(&st.end_reason).to_string();
+            st
+        })
     }
 
     /// Kopie des Archivs (Automatik, Protokoll).
@@ -61,25 +68,31 @@ pub fn depth_labels(start_log10: f64) -> [String; 4] {
     let z = |d: f64| theme::zoom_label(start_log10 + d);
     let b = DEPTH_BOUNDS_DEC;
     [
-        format!("bis Zoom {}", z(b[0])),
+        trf!("bis Zoom {}", z(b[0])),
         format!("Zoom {} – {}", z(b[0]), z(b[1])),
         format!("Zoom {} – {}", z(b[1]), z(b[2])),
-        format!("tiefer als {}", z(b[2])),
+        trf!("tiefer als {}", z(b[2])),
     ]
 }
 
 /// Text zu einer Stelle (Mausüber).
 pub fn elite_text(e: &Elite) -> String {
     let (m, v) = e.metrics.symmetry;
-    let sym = if v >= vielfalt::SYM_MIN { format!("{m}-fach (Wert {v:.2})") } else { "keine deutliche".to_string() };
-    let dim = e.metrics.dimension.map(|d| format!("{d:.2} ({})", vielfalt::dimension_name(e.cell.dimension))).unwrap_or_else(|| "–".into());
-    format!(
-        "{} · Zoom {}\nWert {:.2} · Symmetrie {sym}\nFeinheit (Dimension) {dim} · Innenfläche {:.0} %\nWeg: {}\n\nKlick: hinfliegen · Stern: merken · Rechtsklick: Varianten",
-        e.cell.structure.name_de(),
+    let sym = if v >= vielfalt::SYM_MIN { trf!("{}-fach (Wert {})", m, dec(v as f64, 2)) } else { tr("keine deutliche").to_string() };
+    let dim = e
+        .metrics
+        .dimension
+        .map(|d| format!("{} ({})", dec(d as f64, 2), vielfalt::dimension_name(e.cell.dimension)))
+        .unwrap_or_else(|| "–".into());
+    trf!(
+        "{} · Zoom {}\nWert {} · Symmetrie {}\nFeinheit (Dimension) {} · Innenfläche {} %\nWeg: {}\n\nKlick: hinfliegen · Stern: merken · Rechtsklick: Varianten",
+        tr(e.cell.structure.name_de()),
         theme::zoom_label(e.loc.zoom_log10()),
-        e.score,
-        e.metrics.interior * 100.0,
-        e.path_text()
+        dec(e.score as f64, 2),
+        sym,
+        dim,
+        dec(e.metrics.interior as f64 * 100.0, 0),
+        e.path_label()
     )
 }
 
@@ -145,18 +158,25 @@ impl App {
             let st = r.status();
             let (n, fields) = r.archive.lock().map(|a| (a.len(), a.filled_fields())).unwrap_or((0, 0));
             let msg = if n == 0 {
-                format!("Vielfalt-Galerie: keine Stellen gefunden ({}).", st.end_reason)
+                trf!("Vielfalt-Galerie: keine Stellen gefunden ({}).", tr(&st.end_reason))
             } else {
-                format!("Vielfalt-Galerie fertig: {n} Stellen in {fields} von 20 Feldern ({} Bilder, {:.0} s).", st.evaluations, st.elapsed_s)
+                trf!(
+                    "Vielfalt-Galerie fertig: {} Stellen in {} von 20 Feldern ({} Bilder, {} s).",
+                    n,
+                    fields,
+                    st.evaluations,
+                    dec(st.elapsed_s, 0)
+                )
             };
             self.toasts.info(msg);
         }
     }
 
-    /// Stelle unter „Meine Fundorte“ speichern (mit der aktuellen Färbung).
+    /// Stelle unter „Meine Fundorte“ speichern (mit der aktuellen Färbung). `label`: Strukturtyp
+    /// (deutscher Name, hier übersetzt).
     pub fn save_found_place(&mut self, loc: &Location, label: &str) {
         let id = self.bookmarks.iter().map(|b| b.id).max().unwrap_or(0) + 1;
-        let name = format!("{label} · {}", crate::bookmarks::suggest_name(loc));
+        let name = format!("{} · {}", tr(label), crate::bookmarks::suggest_name(loc));
         self.bookmarks.insert(
             0,
             crate::bookmarks::Bookmark {
@@ -168,7 +188,7 @@ impl App {
             },
         );
         self.save_bookmarks();
-        self.toasts.success(format!("„{name}“ unter „Meine Fundorte“ gespeichert."));
+        self.toasts.success(trf!("„{}“ unter „Meine Fundorte“ gespeichert.", name));
     }
 
     /// Vorschaubild einer Stelle (gefärbt wie der Lauf; nach Farbänderung neu aus den Rohdaten).
@@ -250,42 +270,45 @@ impl App {
                     ui.set_width(panel_w - 24.0);
                     ui.set_max_height(panel_h - 24.0);
                     ui.horizontal(|ui| {
-                        ui.label(RichText::new(format!("{}  Vielfalt-Galerie", icon::SQUARES_FOUR)).heading());
+                        ui.label(RichText::new(format!("{}  {}", icon::SQUARES_FOUR, tr("Vielfalt-Galerie"))).heading());
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if theme::icon_button(ui, icon::X, "Schließen (Esc, G) – die Suche läuft weiter", true).clicked() {
+                            if theme::icon_button(ui, icon::X, tr("Schließen (Esc, G) – die Suche läuft weiter"), true).clicked() {
                                 close = true;
                             }
                         });
                     });
                     theme::hint(
                         ui,
-                        "Verschiedene schöne Stellen ab der Ansicht beim Start – nach Art (Zeilen) und Tiefe (Spalten). Klick auf ein Bild fliegt hin, der Stern (oben rechts auf dem Bild) speichert es unter „Meine Fundorte“.",
+                        tr("Verschiedene schöne Stellen ab der Ansicht beim Start – nach Art (Zeilen) und Tiefe (Spalten). Klick auf ein Bild fliegt hin, der Stern (oben rechts auf dem Bild) speichert es unter „Meine Fundorte“."),
                     );
                     ui.add_space(4.0);
                     // Budget und Knöpfe
                     ui.horizontal_wrapped(|ui| {
                         ui.add_enabled_ui(!running, |ui| {
-                            ui.label("Suchzeit");
+                            ui.label(tr("Suchzeit"));
                             ui.add(egui::Slider::new(&mut budget.seconds, 20.0..=600.0).logarithmic(true).suffix(" s").max_decimals(0))
-                                .on_hover_text("Höchstens so lange sucht die Galerie (Standard 60 s).");
-                            ui.label("Bilder");
+                                .on_hover_text(tr("Höchstens so lange sucht die Galerie (Standard 60 s)."));
+                            ui.label(trc("galerie", "Bilder"));
                             ui.add(egui::Slider::new(&mut budget.evaluations, 50..=2000).logarithmic(true))
-                                .on_hover_text("Höchstens so viele Probebilder (240p) rechnet die Galerie (Standard 150).");
+                                .on_hover_text(tr("Höchstens so viele Probebilder (240p) rechnet die Galerie (Standard 150)."));
                         });
                         if running {
-                            if theme::button(ui, format!("{}  Anhalten", icon::STOP)).on_hover_text("Suche beenden – die gefundenen Stellen bleiben").clicked() {
+                            if theme::button(ui, format!("{}  {}", icon::STOP, tr("Anhalten")))
+                                .on_hover_text(tr("Suche beenden – die gefundenen Stellen bleiben"))
+                                .clicked()
+                            {
                                 stop = true;
                             }
                         } else {
-                            if theme::primary_button(ui, format!("{}  Hier neu suchen", icon::PLAY))
-                                .on_hover_text("Neue Suche ab der jetzigen Ansicht (die bisherigen Stellen werden verworfen)")
+                            if theme::primary_button(ui, format!("{}  {}", icon::PLAY, tr("Hier neu suchen")))
+                                .on_hover_text(tr("Neue Suche ab der jetzigen Ansicht (die bisherigen Stellen werden verworfen)"))
                                 .clicked()
                             {
                                 start_new = true;
                             }
                             if n_elites > 0
-                                && theme::button(ui, format!("{}  Weitersuchen", icon::ARROWS_CLOCKWISE))
-                                    .on_hover_text("Mit den gefundenen Stellen weitersuchen (gleicher Start)")
+                                && theme::button(ui, format!("{}  {}", icon::ARROWS_CLOCKWISE, tr("Weitersuchen")))
+                                    .on_hover_text(tr("Mit den gefundenen Stellen weitersuchen (gleicher Start)"))
                                     .clicked()
                             {
                                 resume = true;
@@ -293,30 +316,31 @@ impl App {
                         }
                     });
                     if let Some(st) = &status {
-                        let text = format!(
-                            "{} von {} Bildern · {:.0} s · {} Stellen",
+                        let text = trf!(
+                            "{} von {} Bildern · {} s · {} Stellen",
                             st.evaluations,
                             st.budget.evaluations,
-                            st.elapsed_s,
+                            dec(st.elapsed_s, 0),
                             n_elites
                         );
                         theme::big_progress(ui, if running { st.fraction() } else { 1.0 }, &text, false);
-                        let phase = if running { st.phase.clone() } else { format!("Fertig: {}", st.end_reason) };
+                        let phase = if running { st.phase.clone() } else { trf!("Fertig: {}", st.end_reason) };
                         ui.label(RichText::new(phase).size(12.0).color(p.text_weak));
                     }
                     // Filter
                     ui.horizontal_wrapped(|ui| {
-                        ui.label(RichText::new("Symmetrie:").color(p.text_weak));
-                        let mut s_opt: Vec<(Option<u8>, String)> = vec![(None, "alle".into()), (Some(0), "keine".into())];
-                        s_opt.extend((1..SYMMETRIES.len()).map(|i| (Some(i as u8), format!("{}-fach", SYMMETRIES[i]))));
+                        ui.label(RichText::new(tr("Symmetrie:")).color(p.text_weak));
+                        let mut s_opt: Vec<(Option<u8>, String)> = vec![(None, trc("filter", "alle").into()), (Some(0), trc("filter", "keine").into())];
+                        s_opt.extend((1..SYMMETRIES.len()).map(|i| (Some(i as u8), trf!("{}-fach", SYMMETRIES[i]))));
                         for (v, l) in s_opt {
                             if ui.selectable_label(sym == v, l).clicked() {
                                 sym = v;
                             }
                         }
                         ui.add_space(12.0);
-                        ui.label(RichText::new("Feinheit:").color(p.text_weak)).on_hover_text("Box-Dimension der Ränder: ruhig (1,2) bis sehr fein (1,8)");
-                        let mut d_opt: Vec<(Option<u8>, String)> = vec![(None, "alle".into())];
+                        ui.label(RichText::new(tr("Feinheit:")).color(p.text_weak))
+                            .on_hover_text(tr("Box-Dimension der Ränder: ruhig (1,2) bis sehr fein (1,8)"));
+                        let mut d_opt: Vec<(Option<u8>, String)> = vec![(None, trc("filter", "alle").into())];
                         d_opt.extend((0..4u8).map(|i| (Some(i), vielfalt::dimension_name(i).to_string())));
                         for (v, l) in d_opt {
                             if ui.selectable_label(dim == v, l).clicked() {
@@ -351,17 +375,17 @@ impl App {
                             }
                             ui.horizontal(|ui| {
                                 ui.add_space(indent);
-                                ui.add_sized(Vec2::new(label_w, cw * 9.0 / 16.0), egui::Label::new(RichText::new(s.name_de()).strong()))
+                                ui.add_sized(Vec2::new(label_w, cw * 9.0 / 16.0), egui::Label::new(RichText::new(tr(s.name_de())).strong()))
                                     .on_hover_text(s.tip());
                                 ui.add_space(gap - ui.spacing().item_spacing.x);
                                 for (col, cell) in grid[row].iter().enumerate() {
                                     match cell {
                                         Some(e) => {
-                                            let (r, star) = gallery_card(ui, p, cw, tex.get(&e.id).copied(), &format!("{} · Wert {:.2}", theme::zoom_label(e.loc.zoom_log10()), e.score));
+                                            let (r, star) = gallery_card(ui, p, cw, tex.get(&e.id).copied(), &card_caption(e));
                                             if star {
                                                 save = Some((e.loc.clone(), e.cell.structure.name_de().to_string()));
                                             } else if r.clicked() {
-                                                fly = Some((e.loc.clone(), format!("Vielfalt: {}", e.cell.structure.name_de())));
+                                                fly = Some((e.loc.clone(), trf!("Vielfalt: {}", tr(e.cell.structure.name_de()))));
                                             }
                                             if r.secondary_clicked() {
                                                 variants = Some((*s, col as u8));
@@ -401,21 +425,21 @@ impl App {
                     super::ui::panel_frame(p).show(ui, |ui| {
                         ui.set_max_width((rect.width() - 80.0).min(900.0));
                         ui.horizontal(|ui| {
-                            ui.label(RichText::new(format!("{} – alle Varianten ({})", s.name_de(), labels[d.min(3) as usize])).strong());
+                            ui.label(RichText::new(trf!("{} – alle Varianten ({})", tr(s.name_de()), labels[d.min(3) as usize])).strong());
                             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                if theme::icon_button(ui, icon::X, "Schließen", true).clicked() {
+                                if theme::icon_button(ui, icon::X, tr("Schließen"), true).clicked() {
                                     close_v = true;
                                 }
                             });
                         });
-                        theme::hint(ui, "Gleiche Art und Tiefe, verschiedene Symmetrie und Feinheit.");
+                        theme::hint(ui, tr("Gleiche Art und Tiefe, verschiedene Symmetrie und Feinheit."));
                         ui.horizontal_wrapped(|ui| {
                             for (e, t) in list.iter().zip(&tex2) {
-                                let (r, star) = gallery_card(ui, p, 180.0, *t, &format!("{} · Wert {:.2}", theme::zoom_label(e.loc.zoom_log10()), e.score));
+                                let (r, star) = gallery_card(ui, p, 180.0, *t, &card_caption(e));
                                 if star {
                                     save = Some((e.loc.clone(), e.cell.structure.name_de().to_string()));
                                 } else if r.clicked() {
-                                    fly = Some((e.loc.clone(), format!("Vielfalt: {}", e.cell.structure.name_de())));
+                                    fly = Some((e.loc.clone(), trf!("Vielfalt: {}", tr(e.cell.structure.name_de()))));
                                     close_v = true;
                                 }
                                 r.on_hover_text(elite_text(e));
@@ -457,6 +481,11 @@ impl App {
     }
 }
 
+/// Bildunterschrift einer Karte: Zoom und Wert.
+fn card_caption(e: &Elite) -> String {
+    trf!("{} · Wert {}", theme::zoom_label(e.loc.zoom_log10()), dec(e.score as f64, 2))
+}
+
 /// Karte einer Stelle mit Stern (☆ = merken). Rückgabe: Antwort der Karte, Stern geklickt.
 fn gallery_card(ui: &mut egui::Ui, p: &theme::Palette, w: f32, tex: Option<egui::TextureId>, caption: &str) -> (egui::Response, bool) {
     let img_h = (w * 9.0 / 16.0).round();
@@ -481,18 +510,21 @@ fn gallery_card(ui: &mut egui::Ui, p: &theme::Palette, w: f32, tex: Option<egui:
                 if star.hovered() { Color32::from_rgb(255, 210, 80) } else { Color32::WHITE },
             );
         }
-        ui.painter().text(
-            Pos2::new(img.left() + 2.0, img.bottom() + 3.0),
-            Align2::LEFT_TOP,
-            caption,
-            FontId::proportional(12.0),
-            p.text_weak,
-        );
+        // Unterschrift auf Kartenbreite kürzen (sonst überlappen Nachbarkarten; voller Text im Tooltip)
+        let mut job = egui::text::LayoutJob::simple_singleline(caption.to_string(), FontId::proportional(12.0), p.text_weak);
+        job.wrap = egui::text::TextWrapping {
+            max_width: (w - 4.0).max(8.0),
+            max_rows: 1,
+            break_anywhere: true,
+            overflow_character: Some('…'),
+        };
+        let galley = ui.painter().layout_job(job);
+        ui.painter().galley(Pos2::new(img.left() + 2.0, img.bottom() + 3.0), galley, p.text_weak);
     }
     if star.hovered() {
         ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
     }
-    let star_clicked = star.on_hover_text("Unter „Meine Fundorte“ speichern").clicked();
+    let star_clicked = star.on_hover_text(tr("Unter „Meine Fundorte“ speichern")).clicked();
     (resp, star_clicked)
 }
 
@@ -506,7 +538,7 @@ fn empty_card(ui: &mut egui::Ui, p: &theme::Palette, w: f32, running: bool) {
     ui.painter().text(
         img.center(),
         Align2::CENTER_CENTER,
-        if running { "wird gesucht …" } else { "noch leer" },
+        if running { tr("wird gesucht …") } else { tr("noch leer") },
         FontId::proportional(12.0),
         p.text_weak,
     );

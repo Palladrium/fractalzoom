@@ -96,7 +96,7 @@ impl Compiler {
             if r.is_lost() {
                 let mut g = self.inner.lock();
                 g.busy = None;
-                g.failed.insert(key, "GPU verloren".into());
+                g.failed.insert(key, fz_i18n::tr("GPU verloren").into());
                 g.stop = true;
                 drop(g);
                 self.cv.notify_all();

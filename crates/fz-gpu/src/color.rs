@@ -984,7 +984,7 @@ fn wait_mapped_plain(
         }
         let now = std::time::Instant::now();
         if now >= deadline {
-            return Err(GpuError::Busy(format!("Auslesen nach {} ms nicht fertig", timeout.as_millis())));
+            return Err(GpuError::Busy(fz_i18n::trf!("Auslesen nach {} ms nicht fertig", timeout.as_millis())));
         }
         let _ = dev.poll(wgpu::PollType::Poll);
         std::thread::sleep(pause.min(deadline - now));

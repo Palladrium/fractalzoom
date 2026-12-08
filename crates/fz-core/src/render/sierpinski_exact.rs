@@ -172,7 +172,7 @@ impl SierpinskiContext {
     }
 
     pub fn number_label(&self) -> &'static str {
-        "exakt (Bits)"
+        fz_i18n::tr("exakt (Bits)")
     }
 }
 

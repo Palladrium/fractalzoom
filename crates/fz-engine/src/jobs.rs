@@ -36,6 +36,7 @@ use fz_core::frame::{FrameSpec, no_progress};
 use fz_core::types::flags;
 use fz_core::{Location, RawImage};
 use fz_gpu::KernelKey;
+use fz_i18n::{tr, trf};
 
 use crate::display;
 use crate::refs::{self, DeepView, RefEntry, RefGoal};
@@ -133,7 +134,7 @@ impl Drop for JobRun {
     fn drop(&mut self) {
         if !self.ended {
             let _ = self.tx.send(JobEvent::Failed(
-                "interner Fehler der Engine – bitte erneut versuchen".into(),
+                tr("interner Fehler der Engine – bitte erneut versuchen").into(),
             ));
         }
     }
@@ -297,7 +298,7 @@ impl Worker {
                 }
                 Some(Err(e)) => {
                     self.finished_refs.remove(&id);
-                    Err(format!("Referenz: {e}"))
+                    Err(trf!("Referenz: {}", e))
                 }
             },
             JStage::Run => self.job_run(j),
@@ -315,10 +316,10 @@ impl Worker {
     fn job_init(&mut self, j: &mut JobRun) -> Result<bool, String> {
         let maxd = self.ctx.limits.max_texture_dimension_2d.max(16384);
         if j.job.width == 0 || j.job.height == 0 {
-            return Err("leere Bildgröße".into());
+            return Err(tr("leere Bildgröße").into());
         }
         if j.job.width > maxd || j.job.height > maxd {
-            return Err(format!("Bild zu groß ({}×{})", j.job.width, j.job.height));
+            return Err(trf!("Bild zu groß ({}×{})", j.job.width, j.job.height));
         }
         // Nur Rohdaten: in Ergebnisgröße, ohne Supersampling
         j.ss = if j.raw_only {
@@ -597,13 +598,13 @@ impl Worker {
             Unit::Gpu(u) => match &gpu {
                 Some(r) if !self.lost => u.slice(r, target).map_err(Some),
                 _ => Err(Some(fz_gpu::GpuError::DeviceLost(
-                    "GPU nicht verfügbar".into(),
+                    tr("GPU nicht verfügbar").into(),
                 ))),
             },
             Unit::Tiled(t) => match &gpu {
                 Some(r) if !self.lost => t.slice(r, target).map_err(Some),
                 _ => Err(Some(fz_gpu::GpuError::DeviceLost(
-                    "GPU nicht verfügbar".into(),
+                    tr("GPU nicht verfügbar").into(),
                 ))),
             },
             Unit::Cpu(u) => u.slice(self.cpu_pool(), &j.cancel).map_err(|_| None),

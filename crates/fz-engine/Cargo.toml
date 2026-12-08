@@ -7,6 +7,7 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
+fz-i18n.workspace = true
 fz-core.workspace = true
 fz-num.workspace = true
 fz-color.workspace = true

@@ -140,9 +140,9 @@ pub fn gradient_editor(ui: &mut Ui, g: &mut Gradient, st: &mut GradientEditState
             });
         }
     }
-    let resp = resp.on_hover_text(
+    let resp = resp.on_hover_text(fz_i18n::tr(
         "Klicken: neuen Farbpunkt setzen · Punkt ziehen: verschieben · Rechtsklick auf Punkt (oder Entf): löschen",
-    );
+    ));
 
     // Entf löscht den ausgewählten Punkt (nur wenn kein Textfeld aktiv ist)
     if let Some(i) = st.selected

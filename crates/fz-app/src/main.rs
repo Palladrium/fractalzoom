@@ -108,6 +108,8 @@ fn parse_cli() -> Result<Cli, String> {
 }
 
 fn main() -> eframe::Result<()> {
+    // Sprache vorläufig (FZ_LANG bzw. Windows); App::new übernimmt danach die Einstellung
+    fz_i18n::set_lang(fz_i18n::auto_lang());
     let cli = match parse_cli() {
         Ok(c) => c,
         Err(e) => {

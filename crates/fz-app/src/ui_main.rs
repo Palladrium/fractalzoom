@@ -4,6 +4,7 @@ use std::time::{Duration, Instant};
 
 use eframe::egui::{self, Key, Modifiers};
 use fz_core::{FormulaId, Location};
+use fz_i18n::{tr, trf};
 
 use crate::app::{App, Dialog, tab_from_name};
 use crate::script::{Action, Wait};
@@ -34,7 +35,7 @@ impl eframe::App for App {
         if let Some(r) = self.export.poll() {
             match r {
                 Ok(p) => {
-                    self.toasts.success(format!("Bild gespeichert: {}", p.display()));
+                    self.toasts.success(trf!("Bild gespeichert: {}", p.display()));
                     if let crate::export::Phase::Done(_, secs) = &self.export.phase {
                         let secs = *secs;
                         self.task_image_finished(p, secs);
@@ -164,7 +165,7 @@ impl App {
 
     pub fn copy_location(&mut self, ctx: &egui::Context) {
         ctx.copy_text(crate::locfile::to_text(&self.loc, None));
-        self.toasts.info("Ort in die Zwischenablage kopiert.");
+        self.toasts.info(tr("Ort in die Zwischenablage kopiert."));
     }
 
     fn handle_shortcuts(&mut self, ctx: &egui::Context) {
@@ -319,14 +320,14 @@ impl App {
     /// Entdecken: Vorschläge aus dem letzten fertigen Bild.
     pub fn open_suggestions(&mut self) {
         let Some(raw) = self.engine().last_raw() else {
-            self.toasts.info("Einen Moment – das Bild wird noch berechnet.");
+            self.toasts.info(tr("Einen Moment – das Bild wird noch berechnet."));
             return;
         };
         let Some(base) = self.loc_of_gen(self.last_done_gen).cloned() else { return };
         let seed = self.suggestions.as_ref().map(|s| s.seed + 1).unwrap_or(self.frame_no);
         let spots = crate::discover::suggestions(&raw, 6, seed);
         if spots.is_empty() {
-            self.toasts.info("Hier gibt es wenig Details – zoome etwas heraus oder wähle eine andere Stelle.");
+            self.toasts.info(tr("Hier gibt es wenig Details – zoome etwas heraus oder wähle eine andere Stelle."));
             return;
         }
         self.thumbs.forget_prefix("sug:");
@@ -804,7 +805,13 @@ impl App {
                 Some(id) => self.delete_bookmark(id),
                 None => r.fail(&format!("kein Lesezeichen {index}")),
             },
-            Action::Settings { ui_scale, compute, cpu_threads, submit_ms, fast_deep_zoom } => {
+            Action::Settings { ui_scale, compute, cpu_threads, submit_ms, fast_deep_zoom, language } => {
+                if let Some(l) = language {
+                    match crate::settings::LanguageChoice::from_code(&l) {
+                        Some(c) => self.settings.language = c,
+                        None => r.fail(&format!("unbekannte Sprache {l}")),
+                    }
+                }
                 if let Some(f) = fast_deep_zoom {
                     self.settings.fast_deep_zoom = f;
                 }
@@ -1000,7 +1007,7 @@ impl App {
         match (e, what) {
             (Some(e), 0) => {
                 self.discover.gallery.open = false;
-                self.fly_to(e.loc.clone(), &format!("Vielfalt: {}", e.cell.structure.name_de()));
+                self.fly_to(e.loc.clone(), &trf!("Vielfalt: {}", tr(e.cell.structure.name_de())));
             }
             (Some(e), 1) => self.save_found_place(&e.loc, e.cell.structure.name_de()),
             (Some(e), _) => self.discover.gallery.variants = Some((e.cell.structure, e.cell.depth)),

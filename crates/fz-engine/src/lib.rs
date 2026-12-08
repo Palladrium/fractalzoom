@@ -166,14 +166,16 @@ pub enum Phase {
 }
 
 impl Phase {
+    /// Name der Phase (deutscher Schlüssel; anzeigen mit `fz_i18n::tr`).
     pub fn name_de(self) -> &'static str {
+        use fz_i18n::n_;
         match self {
-            Phase::Idle => "Bereit",
-            Phase::Reference => "Referenzpunkt",
-            Phase::Table => "Sprungtabelle",
-            Phase::Preview => "Vorschau",
-            Phase::Pixels => "Rechne",
-            Phase::Done => "Fertig",
+            Phase::Idle => n_("Bereit"),
+            Phase::Reference => n_("Referenzpunkt"),
+            Phase::Table => n_("Sprungtabelle"),
+            Phase::Preview => n_("Vorschau"),
+            Phase::Pixels => n_("Rechne"),
+            Phase::Done => n_("Fertig"),
         }
     }
 }
@@ -186,7 +188,8 @@ pub struct EngineStatus {
     pub phase: Phase,
     /// Fortschritt der aktuellen Ansicht in `[0, 1]`.
     pub progress: f32,
-    /// Kurztext, z. B. „Referenzpunkt 45 %“.
+    /// Kurztext in der Sprache der Oberfläche, z. B. „Referenzpunkt 45 %“ (wie Zahlentyp und
+    /// Fehlermeldung beim Setzen übersetzt).
     pub message: String,
     /// Rechenweg, z. B. „GPU: NVIDIA GeForce RTX 3060 (Vulkan)“ oder „CPU (8 Threads)“.
     pub backend: String,

@@ -80,7 +80,7 @@ impl FfmpegSink {
         let exe = spec
             .ffmpeg_exe
             .clone()
-            .ok_or("ffmpeg.exe wurde nicht gefunden")?;
+            .ok_or(fz_i18n::tr("ffmpeg.exe wurde nicht gefunden"))?;
         let _ = std::fs::remove_file(&spec.path);
         let mut cmd = Command::new(&exe);
         cmd.args(arguments(spec))
@@ -95,7 +95,7 @@ impl FfmpegSink {
         }
         let mut child = cmd
             .spawn()
-            .map_err(|e| format!("ffmpeg lässt sich nicht starten ({}): {e}", exe.display()))?;
+            .map_err(|e| fz_i18n::trf!("ffmpeg lässt sich nicht starten ({}): {}", exe.display(), e))?;
         let stdin = child.stdin.take();
         let tail = Arc::new(Mutex::new(Vec::<String>::new()));
         let reader = child.stderr.take().map(|mut err| {
@@ -148,11 +148,11 @@ impl FfmpegSink {
 impl Sink for FfmpegSink {
     fn write(&mut self, _index: u32, rgba: &[u8]) -> Result<(), String> {
         let Some(stdin) = &mut self.stdin else {
-            return Err("ffmpeg: Eingabe geschlossen".into());
+            return Err(fz_i18n::tr("ffmpeg: Eingabe geschlossen").into());
         };
         if let Err(e) = stdin.write_all(rgba) {
             self.stdin = None;
-            return Err(self.error_text(&format!("Bild konnte nicht übergeben werden ({e})")));
+            return Err(self.error_text(&fz_i18n::trf!("Bild konnte nicht übergeben werden ({})", e)));
         }
         Ok(())
     }
@@ -167,10 +167,10 @@ impl Sink for FfmpegSink {
             Some(Ok(s)) if s.success() && self.path.is_file() => Ok(()),
             Some(Ok(s)) => {
                 let tail = self.stderr_tail.lock().join(" | ");
-                Err(format!("ffmpeg endete mit Fehler ({s}): {tail}"))
+                Err(fz_i18n::trf!("ffmpeg endete mit Fehler ({}): {}", s, tail))
             }
             Some(Err(e)) => Err(format!("ffmpeg: {e}")),
-            None => Err("ffmpeg läuft nicht".into()),
+            None => Err(fz_i18n::tr("ffmpeg läuft nicht").into()),
         }
     }
 
@@ -256,6 +256,7 @@ mod tests {
             ffmpeg_args: " -preset  slow ".into(),
             threads: 2,
             info: String::new(),
+            info_file: "LIESMICH.txt",
         };
         let a = arguments(&spec);
         let j = a.join(" ");

@@ -10,6 +10,7 @@ use eframe::egui::{
 };
 use fz_core::navigate::{InflectionPreview, TargetKind};
 use fz_core::structure::{Feature, FeatureKind};
+use fz_i18n::{dec, tr, trc, trf};
 
 use crate::app::App;
 use crate::theme::{self, icon};
@@ -90,15 +91,16 @@ pub fn feature_text(f: &Feature, expert: bool, view_zoom_log2: f64) -> String {
                 .targets
                 .iter()
                 .find(|t| t.kind == TargetKind::Minibrot)
-                .map(|t| format!(" Tiefe {}.", theme::zoom_label(t.zoom_log2 * std::f64::consts::LOG10_2)))
+                .map(|t| trf!(" Tiefe {}.", theme::zoom_label(t.zoom_log2 * std::f64::consts::LOG10_2)))
                 .unwrap_or_default();
-            format!("Minibrot – eine kleine Kopie der ganzen Form.{depth}\nKlicken: Ziel wählen (Julia-Form, Form verdoppeln, Minibrot).")
+            trf!("Minibrot – eine kleine Kopie der ganzen Form.{}\nKlicken: Ziel wählen (Julia-Form, Form verdoppeln, Minibrot).", depth)
         }
         FeatureKind::Spiral => {
             let sp = f.multiplier.unwrap_or(fz_core::misiurewicz::Spiral { repeat_zoom_log2: 1.0, turn: 0.0 });
-            let dir = if sp.turn >= 0.0 { "links herum" } else { "rechts herum" };
-            format!(
-                "Spiralzentrum – beim Hineinzoomen dreht sich das Bild hier endlos ({dir}).\nKlicken: hinfliegen; danach Spiralflug mit Umschalt+S."
+            let dir = if sp.turn >= 0.0 { tr("links herum") } else { tr("rechts herum") };
+            trf!(
+                "Spiralzentrum – beim Hineinzoomen dreht sich das Bild hier endlos ({}).\nKlicken: hinfliegen; danach Spiralflug mit Umschalt+S.",
+                dir
             )
         }
     };
@@ -106,24 +108,24 @@ pub fn feature_text(f: &Feature, expert: bool, view_zoom_log2: f64) -> String {
         match f.kind {
             FeatureKind::Minibrot => {
                 let size = f.size.map(|z| z.log2).unwrap_or(f64::NAN);
-                s.push_str(&format!(
-                    "\n\nPeriode {} · Größe 2^{:.1} (Ansicht 2^{:.1}) · Drehung {:.1}°{}",
+                s.push_str(&trf!(
+                    "\n\nPeriode {} · Größe 2^{} (Ansicht 2^{}) · Drehung {}°{}",
                     theme::thousands(f.period as u64),
-                    size,
-                    fz_core::navigate::half_height_log2(view_zoom_log2),
-                    f.size.map(|z| z.arg.to_degrees()).unwrap_or(0.0),
-                    f.atom_log2.map(|a| format!(" · Atom-Domäne 2^{a:.1}")).unwrap_or_default()
+                    dec(size, 1),
+                    dec(fz_core::navigate::half_height_log2(view_zoom_log2), 1),
+                    dec(f.size.map(|z| z.arg.to_degrees()).unwrap_or(0.0), 1),
+                    f.atom_log2.map(|a| trf!(" · Atom-Domäne 2^{}", dec(a, 1))).unwrap_or_default()
                 ));
             }
             FeatureKind::Spiral => {
                 if let Some(sp) = f.multiplier {
-                    s.push_str(&format!(
-                        "\n\nMisiurewicz-Punkt M({}, {}) (Präperiode, Periode) · |D| = 2^{:.2} · arg D = {:.2}° · {:.1}° je Zoom × 10",
+                    s.push_str(&trf!(
+                        "\n\nMisiurewicz-Punkt M({}, {}) (Präperiode, Periode) · |D| = 2^{} · arg D = {}° · {}° je Zoom × 10",
                         f.preperiod,
                         f.period,
-                        sp.repeat_zoom_log2,
-                        sp.turn.to_degrees(),
-                        sp.degrees_per_zoom10()
+                        dec(sp.repeat_zoom_log2, 2),
+                        dec(sp.turn.to_degrees(), 2),
+                        dec(sp.degrees_per_zoom10(), 1)
                     ));
                 }
             }
@@ -237,7 +239,8 @@ impl App {
             }
         }
         painter.add(Shape::mesh(mesh));
-        let legend = "Interessant-Karte: je wärmer, desto mehr Details (H schaltet aus)";
+        // `tr` ist hier eine Ecke des Bildes, daher voll qualifiziert
+        let legend = fz_i18n::tr("Interessant-Karte: je wärmer, desto mehr Details (H schaltet aus)");
         let galley = painter.layout_no_wrap(legend.into(), FontId::proportional(12.5), Color32::WHITE);
         let r = Rect::from_min_size(Pos2::new(rect.left() + 10.0, rect.bottom() - 32.0), galley.size() + Vec2::new(14.0, 8.0));
         painter.rect_filled(r, CornerRadius::same(6), Color32::from_black_alpha(170));
@@ -258,7 +261,7 @@ impl App {
             let pos = px_to_screen(rect, w, h, fz_core::structure::navigate_pixel(&cur, w, h, &c.target.nucleus));
             if rect.expand(20.0).contains(pos) {
                 paint_minibrot_marker(&painter, pos, 12.0, p.accent, true);
-                label_box(&painter, pos + Vec2::new(16.0, -10.0), "Minibrot", 200.0);
+                label_box(&painter, pos + Vec2::new(16.0, -10.0), tr("Minibrot"), 200.0);
             }
         }
         let Some(s) = &self.discover.structures else { return };
@@ -326,7 +329,7 @@ impl App {
             let r = 0.05 * rect.height();
             painter.circle_stroke(hp, r, Stroke::new(3.0, Color32::from_black_alpha(160)));
             painter.circle_stroke(hp, r, Stroke::new(1.5, Color32::WHITE));
-            label_box(&painter, hp + Vec2::new(r + 6.0, -12.0), "Hier verdoppeln", 200.0);
+            label_box(&painter, hp + Vec2::new(r + 6.0, -12.0), tr("Hier verdoppeln"), 200.0);
         }
         if let Some(d) = &self.discover.doubling {
             let cur = self.view_loc();
@@ -375,7 +378,7 @@ impl App {
             let near = hover.is_some_and(|hp| hp.distance(c) < 8.0);
             painter.circle_filled(c, if near { 5.0 } else { 3.5 }, if near { p.accent } else { Color32::WHITE });
             if near {
-                tip = Some((c, format!("{} · Zoom {} – klicken springt zurück", m.label, theme::zoom_label(m.zoom_log2 * std::f64::consts::LOG10_2))));
+                tip = Some((c, trf!("{} · Zoom {} – klicken springt zurück", m.label, theme::zoom_label(m.zoom_log2 * std::f64::consts::LOG10_2))));
                 if resp.clicked_by(PointerButton::Primary) {
                     jump = Some(i);
                 }
@@ -437,18 +440,18 @@ impl App {
             .show(ctx, |ui| {
                 panel_frame(p).show(ui, |ui| {
                     ui.horizontal(|ui| {
-                        ui.label(RichText::new(format!("{}  Ziel wählen", icon::CROSSHAIR)).heading());
+                        ui.label(RichText::new(format!("{}  {}", icon::CROSSHAIR, tr("Ziel wählen"))).heading());
                         ui.label(
-                            RichText::new(format!("Minibrot der Periode {}", theme::thousands(period as u64))).color(p.text_weak),
+                            RichText::new(trf!("Minibrot der Periode {}", theme::thousands(period as u64))).color(p.text_weak),
                         )
-                        .on_hover_text("Die Periode zählt, nach wie vielen Schritten sich die Rechnung im Minibrot wiederholt – je größer, desto tiefer liegt es.");
+                        .on_hover_text(tr("Die Periode zählt, nach wie vielen Schritten sich die Rechnung im Minibrot wiederholt – je größer, desto tiefer liegt es."));
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if theme::icon_button(ui, icon::X, "Schließen (Esc)", true).clicked() {
+                            if theme::icon_button(ui, icon::X, tr("Schließen (Esc)"), true).clicked() {
                                 close = true;
                             }
                         });
                     });
-                    theme::hint(ui, "Wie tief soll es gehen? Klicke auf ein Bild (oder Taste 1, 2, 3).");
+                    theme::hint(ui, tr("Wie tief soll es gehen? Klicke auf ein Bild (oder Taste 1, 2, 3)."));
                     ui.add_space(4.0);
                     ui.horizontal(|ui| {
                         for (i, (kind, loc)) in main.iter().enumerate() {
@@ -459,11 +462,13 @@ impl App {
                             let failed = self.thumbs.is_failed(&k);
                             let title = format!("{}  {} · Zoom {}", i + 1, kind.name_de(d), theme::zoom_label(loc.zoom_log10()));
                             let tip = match kind {
-                                TargetKind::JuliaForm => "Julia-Form: die Form, die das Minibrot umgibt – zweifach, wie eine Blüte.".to_string(),
-                                TargetKind::Shape(1) => "Form verdoppeln: Was du jetzt siehst, erscheint doppelt um die Mitte.".to_string(),
-                                TargetKind::Shape(_) => format!("Was du jetzt siehst, erscheint {}-fach um die Mitte.", kind.symmetry(d)),
-                                _ => "Minibrot: die kleine Kopie des Apfelmännchens selbst.".to_string(),
+                                TargetKind::JuliaForm => tr("Julia-Form: die Form, die das Minibrot umgibt – zweifach, wie eine Blüte.").to_string(),
+                                TargetKind::Shape(1) => tr("Form verdoppeln: Was du jetzt siehst, erscheint doppelt um die Mitte.").to_string(),
+                                TargetKind::Shape(_) => trf!("Was du jetzt siehst, erscheint {}-fach um die Mitte.", kind.symmetry(d)),
+                                _ => tr("Minibrot: die kleine Kopie des Apfelmännchens selbst.").to_string(),
                             };
+                            // Zoom auch im Tooltip: Bei schmalen Karten kürzt die Unterschrift
+                            let tip = format!("{tip}\n{title}");
                             let r = crate::ui_side::thumb_card(ui, card_w, tex.as_ref().map(|t| t.id()), &title, false, failed)
                                 .on_hover_text(tip);
                             if r.clicked() {
@@ -473,10 +478,10 @@ impl App {
                     });
                     if !more.is_empty() {
                         ui.horizontal(|ui| {
-                            ui.label(RichText::new("Noch mehr Symmetrie:").color(p.text_weak));
+                            ui.label(RichText::new(tr("Noch mehr Symmetrie:")).color(p.text_weak));
                             for (kind, loc) in &more {
                                 if theme::button(ui, kind.name_de(d))
-                                    .on_hover_text(format!(
+                                    .on_hover_text(trf!(
                                         "Die aktuelle Form {}-fach um die Mitte (Zoom {}).",
                                         kind.symmetry(d),
                                         theme::zoom_label(loc.zoom_log10())
@@ -514,7 +519,7 @@ impl App {
             .map(|t| t.targets.iter().filter_map(|x| if let TargetKind::Shape(k) = x.kind { Some(k) } else { None }).collect())
             .unwrap_or_default();
         let deg = fz_core::hp::power_degree(d.raw_loc.formula);
-        let job = self.discover.target_job.as_ref().map(|j| (j.progress, if j.phase.is_empty() { "Suche startet".to_string() } else { j.phase.clone() }));
+        let job = self.discover.target_job.as_ref().map(|j| (j.progress, if j.phase.is_empty() { tr("Suche startet").to_string() } else { j.phase.clone() }));
         let mut go = false;
         let mut cancel = false;
         let mut stage = None;
@@ -526,9 +531,9 @@ impl App {
                 panel_frame(p).show(ui, |ui| {
                     ui.set_width(size.x);
                     ui.horizontal(|ui| {
-                        ui.label(RichText::new(format!("{}  Form verdoppeln", icon::COPY)).heading());
+                        ui.label(RichText::new(format!("{}  {}", icon::COPY, tr("Form verdoppeln"))).heading());
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if theme::icon_button(ui, icon::X, "Abbrechen (Esc)", true).clicked() {
+                            if theme::icon_button(ui, icon::X, tr("Abbrechen (Esc)"), true).clicked() {
                                 cancel = true;
                             }
                         });
@@ -540,7 +545,7 @@ impl App {
                             ui.painter().text(
                                 r.left_bottom() + Vec2::new(8.0, -8.0),
                                 Align2::LEFT_BOTTOM,
-                                "Vorschau aus dem jetzigen Bild",
+                                tr("Vorschau aus dem jetzigen Bild"),
                                 FontId::proportional(12.0),
                                 Color32::from_white_alpha(200),
                             );
@@ -564,20 +569,20 @@ impl App {
                     ui.horizontal(|ui| {
                         if ready {
                             for s in &stages {
-                                let lbl = format!("{}-fach", deg.pow(*s));
-                                if ui.selectable_label(*s == k, lbl).on_hover_text("Wie oft die Form um die Mitte erscheinen soll").clicked() {
+                                let lbl = trf!("{}-fach", deg.pow(*s));
+                                if ui.selectable_label(*s == k, lbl).on_hover_text(tr("Wie oft die Form um die Mitte erscheinen soll")).clicked() {
                                     stage = Some(*s);
                                 }
                             }
                             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                if theme::primary_button(ui, format!("{}  Los", icon::AIRPLANE_TILT)).on_hover_text("Hinfliegen (Enter)").clicked() {
+                                if theme::primary_button(ui, format!("{}  {}", icon::AIRPLANE_TILT, tr("Los"))).on_hover_text(tr("Hinfliegen (Enter)")).clicked() {
                                     go = true;
                                 }
                             });
                         } else if err.is_none() {
-                            theme::hint(ui, "Fractalzoom sucht die Mitte der Form, die du angeklickt hast …");
+                            theme::hint(ui, tr("Fractalzoom sucht die Mitte der Form, die du angeklickt hast …"));
                         } else {
-                            theme::hint(ui, "Klicke mit „Form verdoppeln“ (F) an eine andere Stelle.");
+                            theme::hint(ui, tr("Klicke mit „Form verdoppeln“ (F) an eine andere Stelle."));
                         }
                     });
                 });
@@ -615,9 +620,9 @@ impl App {
                 panel_frame(p).show(ui, |ui| {
                     ui.set_width(250.0);
                     ui.horizontal(|ui| {
-                        ui.label(RichText::new(format!("{}  Was ist hier?", icon::MAGNIFYING_GLASS)).strong());
+                        ui.label(RichText::new(format!("{}  {}", icon::MAGNIFYING_GLASS, tr("Was ist hier?"))).strong());
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if theme::icon_button(ui, icon::X, "Markierungen ausblenden (Esc, I)", true).clicked() {
+                            if theme::icon_button(ui, icon::X, tr("Markierungen ausblenden (Esc, I)"), true).clicked() {
                                 close = true;
                             }
                         });
@@ -633,22 +638,22 @@ impl App {
                         icon::CIRCLE_DASHED,
                         Color32::from_rgb(120, 220, 255),
                         match n_mini {
-                            0 => "keine Minibrots".into(),
-                            1 => "1 Minibrot".into(),
-                            n => format!("{n} Minibrots"),
+                            0 => tr("keine Minibrots").into(),
+                            1 => tr("1 Minibrot").into(),
+                            n => trf!("{} Minibrots", n),
                         },
-                        "Minibrot = kleine Kopie der ganzen Form. Klick auf den Ring: Ziel wählen.",
+                        tr("Minibrot = kleine Kopie der ganzen Form. Klick auf den Ring: Ziel wählen."),
                     );
                     row(
                         ui,
                         icon::SPIRAL,
                         Color32::from_rgb(255, 200, 90),
                         match n_spiral {
-                            0 => "keine Spiralzentren".into(),
-                            1 => "1 Spiralzentrum".into(),
-                            n => format!("{n} Spiralzentren"),
+                            0 => tr("keine Spiralzentren").into(),
+                            1 => tr("1 Spiralzentrum").into(),
+                            n => trf!("{} Spiralzentren", n),
                         },
-                        "Spiralzentrum = Stelle, an der sich das Bild beim Zoomen endlos dreht.",
+                        tr("Spiralzentrum = Stelle, an der sich das Bild beim Zoomen endlos dreht."),
                     );
                     if let Some((m, v)) = sym
                         && v > 0.45
@@ -657,15 +662,15 @@ impl App {
                             ui,
                             icon::FLOWER,
                             Color32::from_rgb(200, 150, 255),
-                            format!("Du bist in einer Form mit {m}-facher Symmetrie"),
-                            "Die Mitte des Bildes ist eine verdoppelte Form (Julia-Form). „Form verdoppeln“ (F) macht daraus noch mehr Arme.",
+                            trf!("Du bist in einer Form mit {}-facher Symmetrie", m),
+                            tr("Die Mitte des Bildes ist eine verdoppelte Form (Julia-Form). „Form verdoppeln“ (F) macht daraus noch mehr Arme."),
                         );
                     }
                     if running {
                         theme::big_progress(ui, progress, &format!("{:.0} %", progress * 100.0), false);
                         ui.label(RichText::new(phase).size(12.0).color(p.text_weak));
                     } else {
-                        theme::hint(ui, "Fahre über eine Markierung für Einzelheiten, klicke zum Hinfliegen.");
+                        theme::hint(ui, tr("Fahre über eine Markierung für Einzelheiten, klicke zum Hinfliegen."));
                     }
                 });
             });
@@ -697,13 +702,13 @@ impl App {
                             ui.label(RichText::new(icon::CIRCLE_DASHED).color(Color32::from_rgb(120, 220, 255)));
                             let r = ui
                                 .add(egui::Button::new(RichText::new(&text).color(Color32::WHITE).size(13.0)).frame_when_inactive(false))
-                                .on_hover_text("Klicken (oder M): Ziele zu diesem Minibrot zeigen – Julia-Form, Form verdoppeln, Minibrot.");
+                                .on_hover_text(tr("Klicken (oder M): Ziele zu diesem Minibrot zeigen – Julia-Form, Form verdoppeln, Minibrot."));
                             if r.clicked() {
                                 follow = true;
                             }
                             if ui
                                 .add(egui::Button::new(RichText::new(icon::X).color(Color32::from_white_alpha(180))).frame_when_inactive(false))
-                                .on_hover_text("Hinweis ausblenden")
+                                .on_hover_text(tr("Hinweis ausblenden"))
                                 .clicked()
                             {
                                 dismiss = true;
@@ -734,9 +739,9 @@ impl App {
                     .show(ui, |ui| {
                         ui.horizontal(|ui| {
                             ui.label(RichText::new(icon::SPIRAL).size(18.0).color(Color32::from_rgb(255, 200, 90)));
-                            let extra = if self.settings.expert_mode { format!(" ({deg:.0}° je Zoom × 10)") } else { String::new() };
-                            ui.label(RichText::new(format!("Spiralflug{extra} – Esc beendet")).color(Color32::WHITE));
-                            if ui.add(egui::Button::new(RichText::new("Beenden").color(Color32::WHITE)).small()).clicked() {
+                            let extra = if self.settings.expert_mode { trf!(" ({}° je Zoom × 10)", dec(deg, 0)) } else { String::new() };
+                            ui.label(RichText::new(trf!("Spiralflug{} – Esc beendet", extra)).color(Color32::WHITE));
+                            if ui.add(egui::Button::new(RichText::new(trc("anhalten", "Beenden")).color(Color32::WHITE)).small()).clicked() {
                                 stop = true;
                             }
                         });
@@ -758,7 +763,7 @@ impl App {
             ui.set_min_width(320.0);
             self.discover_menu_items(ui, &mut act);
         });
-        r.0.on_hover_text("Alle Entdecken-Werkzeuge");
+        r.0.on_hover_text(tr("Alle Entdecken-Werkzeuge"));
         if let Some(a) = act {
             let ctx = ui.ctx().clone();
             self.run_menu_action(&ctx, a);
@@ -783,38 +788,38 @@ impl App {
                 *act = Some(a);
             }
         };
-        set(A::Discover, item(ui, icon::SPARKLE, "Vorschläge in der Nähe", "E", true, "Bilder von spannenden Stellen in diesem Bild"));
+        set(A::Discover, item(ui, icon::SPARKLE, tr("Vorschläge in der Nähe"), "E", true, tr("Bilder von spannenden Stellen in diesem Bild")));
         set(
             A::WhatIsHere,
-            item(ui, icon::MAGNIFYING_GLASS, "Was ist hier?", "I", st_ok, if st_ok { "Markiert Minibrots und Spiralzentren im Bild" } else { st_why }),
+            item(ui, icon::MAGNIFYING_GLASS, tr("Was ist hier?"), "I", st_ok, if st_ok { tr("Markiert Minibrots und Spiralzentren im Bild") } else { st_why }),
         );
-        set(A::Minibrot, item(ui, icon::CROSSHAIR, "Minibrot – Ziel wählen", "M", mb_ok, mb_why));
+        set(A::Minibrot, item(ui, icon::CROSSHAIR, tr("Minibrot – Ziel wählen"), "M", mb_ok, mb_why));
         set(
             A::DoubleShape,
-            item(ui, icon::COPY, "Form verdoppeln …", "F", st_ok, if st_ok { "Klicke in eine Form: Sie erscheint doppelt um die Mitte" } else { st_why }),
+            item(ui, icon::COPY, tr("Form verdoppeln …"), "F", st_ok, if st_ok { tr("Klicke in eine Form: Sie erscheint doppelt um die Mitte") } else { st_why }),
         );
         set(
             A::Spiral,
-            item(ui, icon::SPIRAL, "Zum Spiralzentrum", "S", st_ok, if st_ok { "Fliegt zur nächsten Spirale nahe der Bildmitte" } else { st_why }),
+            item(ui, icon::SPIRAL, tr("Zum Spiralzentrum"), "S", st_ok, if st_ok { tr("Fliegt zur nächsten Spirale nahe der Bildmitte") } else { st_why }),
         );
         set(
             A::SpiralFlight,
             item(
                 ui,
                 icon::PLAY,
-                if self.discover.flight.is_some() { "Spiralflug beenden" } else { "Spiralflug" },
-                "Umschalt+S",
+                if self.discover.flight.is_some() { tr("Spiralflug beenden") } else { tr("Spiralflug") },
+                tr("Umschalt+S"),
                 self.discover.last_spiral.is_some() || self.discover.flight.is_some(),
-                "Endloser Zoom auf das Spiralzentrum, das Bild dreht sich mit (erst „Zum Spiralzentrum“)",
+                tr("Endloser Zoom auf das Spiralzentrum, das Bild dreht sich mit (erst „Zum Spiralzentrum“)"),
             ),
         );
         let heat_glyph = if self.settings.interest_map { icon::CHECK_SQUARE } else { icon::SQUARE };
-        set(A::InterestMap, item(ui, heat_glyph, "Interessant-Karte", "H", true, "Wärmefarben über Stellen mit vielen Details"));
+        set(A::InterestMap, item(ui, heat_glyph, tr("Interessant-Karte"), "H", true, tr("Wärmefarben über Stellen mit vielen Details")));
         ui.separator();
         // Welle 2
         set(
             A::Gallery,
-            item(ui, icon::SQUARES_FOUR, "Vielfalt-Galerie", "G", true, "Sucht ab hier viele verschiedene schöne Stellen und zeigt sie als Galerie"),
+            item(ui, icon::SQUARES_FOUR, tr("Vielfalt-Galerie"), "G", true, tr("Sucht ab hier viele verschiedene schöne Stellen und zeigt sie als Galerie")),
         );
         let ap_on = self.discover.autopilot.is_some();
         set(
@@ -822,21 +827,35 @@ impl App {
             item(
                 ui,
                 icon::AIRPLANE_IN_FLIGHT,
-                if ap_on { "Autopilot beenden" } else { "Autopilot" },
+                if ap_on { tr("Autopilot beenden") } else { tr("Autopilot") },
                 "A",
                 true,
-                "Fractalzoom fliegt selbst zu spannenden Stellen – du lenkst mit „Gefällt mir“ und „Zurück“",
+                tr("Fractalzoom fliegt selbst zu spannenden Stellen – du lenkst mit „Gefällt mir“ und „Zurück“"),
             ),
         );
         let (mo_ok, mo_why) = crate::discover::morph_availability(&self.loc);
         set(
             A::BuildSymmetry,
-            item(ui, icon::SNOWFLAKE, if self.discover.morph.is_some() { "Symmetrie aufbauen beenden" } else { "Symmetrie aufbauen …" }, "B", mo_ok || self.discover.morph.is_some(), mo_why),
+            item(
+                ui,
+                icon::SNOWFLAKE,
+                if self.discover.morph.is_some() { tr("Symmetrie aufbauen beenden") } else { tr("Symmetrie aufbauen …") },
+                "B",
+                mo_ok || self.discover.morph.is_some(),
+                mo_why,
+            ),
         );
         let has_flight = self.discover.autopilot.as_ref().is_some_and(|a| !a.flight.stations.is_empty()) || self.discover.last_flight.is_some();
         set(
             A::FlightVideo,
-            item(ui, icon::FILM_STRIP, "Letzten Flug als Video …", "", has_flight, "Den letzten Autopilot-Flug als Zoomvideo speichern (öffnet den Video-Dialog)"),
+            item(
+                ui,
+                icon::FILM_STRIP,
+                tr("Letzten Flug als Video …"),
+                "",
+                has_flight,
+                tr("Den letzten Autopilot-Flug als Zoomvideo speichern (öffnet den Video-Dialog)"),
+            ),
         );
     }
 }

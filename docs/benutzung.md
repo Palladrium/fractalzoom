@@ -1,6 +1,6 @@
 # Fractalzoom benutzen
 
-- **Stand:** 2026-12-06 (V2 nach der Gesamt-QA; Überblick [v2-stand.md](v2-stand.md), QA [messungen/v2-qa.md](messungen/v2-qa.md), frühere QA-Berichte [messungen/v1-qa.md](messungen/v1-qa.md), [messungen/v2-p1-qa.md](messungen/v2-p1-qa.md), [messungen/v2-entdecken-qa.md](messungen/v2-entdecken-qa.md))
+- **Stand:** 2026-12-08 (V2 nach der Gesamt-QA, Oberfläche zweisprachig; Überblick [v2-stand.md](v2-stand.md), QA [messungen/v2-qa.md](messungen/v2-qa.md), frühere QA-Berichte [messungen/v1-qa.md](messungen/v1-qa.md), [messungen/v2-p1-qa.md](messungen/v2-p1-qa.md), [messungen/v2-entdecken-qa.md](messungen/v2-entdecken-qa.md))
 - **Zielgruppe:** alle, die Fraktale erkunden wollen – Mathematik ist nicht nötig.
 
 Fractalzoom zeigt Fraktale: Formen, die beim Hineinzoomen immer neue Details zeigen. Du fliegst mit der Maus hinein, suchst schöne Stellen, färbst sie nach deinem Geschmack und speicherst sie als Bild.
@@ -247,7 +247,7 @@ Wie es funktioniert (kurz): Minibrots findet Fractalzoom über ihre Periode und 
 
 ## 10. Einstellungen
 
-- **Farbschema** (dunkel/hell), **Größe der Bedienelemente**.
+- **Farbschema** (dunkel/hell), **Größe der Bedienelemente**, **Sprache** (Automatisch, Deutsch, English; siehe Abschnitt 10b).
 - **Rechenweg:** automatisch (Grafikkarte, wenn möglich) oder nur Prozessor.
 - **Tiefzoom:** *Genau* (Standard) oder *Schnell (kleine Fehler möglich)*. *Schnell* rechnet in großer Tiefe mit vielen Rechenschritten etwa 2,5× so schnell, dafür können vereinzelt Bildpunkte falsch sein (ringförmige Fehler um Minibrote). Gilt auch für gespeicherte Bilder und Videos.
 - **Innenerkennung:** *Automatisch* (Standard), *Ein* oder *Aus*. Schwarze Innenflächen (Punkte, die nie entkommen) werden früh erkannt, statt bis zur Höchstzahl der Iterationen gerechnet zu werden; in der Tiefe an und in Minibroten oft vielfach schneller, das Bild bleibt gleich. *Automatisch* schaltet sie ein, wenn die Bildmitte innen liegt, das vorige Bild Innenflächen hatte oder die Höchstzahl der Iterationen groß ist (ab 50.000). Die Statuszeile zeigt dann „Innen erkannt … %“. Gilt für Mandelbrot & Potenzen, Tricorn, Burning Ship & Verwandte.
@@ -270,6 +270,18 @@ Stürzt Fractalzoom ab, erscheint ein Hinweis mit dem Pfad des Protokolls; dort 
 
 Das **i-Symbol** oben rechts (oder *Über Fractalzoom* unten in der Hilfe) zeigt Programmname, Version, eine Kurzbeschreibung und die Quellen der Mathematik. **Lizenzhinweise öffnen** zeigt `THIRD-PARTY-NOTICES.html` im Browser: die Lizenztexte aller mitgelieferten Bibliotheken, der Icons und Schriften. Die Hinweise sind in die exe eingebettet; zum Anzeigen schreibt Fractalzoom sie als `THIRD-PARTY-NOTICES.html` in den Datenordner (`%APPDATA%\Fractalzoom`).
 
+## 10b. Sprache der Oberfläche
+
+Die Oberfläche gibt es auf **Deutsch** und **Englisch**. Diese Anleitung und die übrige Dokumentation sind deutsch.
+
+- **Automatisch** (Standard): Fractalzoom richtet sich nach der Anzeigesprache von Windows – Deutsch bei jeder deutschen Anzeigesprache (`de-DE`, `de-AT`, `de-CH` …), sonst Englisch. Der Tooltip zeigt, welche Sprache Windows gerade meldet.
+- **Deutsch** oder **English** in den *Einstellungen → Darstellung → Sprache* legt die Sprache fest. Das Umschalten wirkt **sofort**, ohne Neustart, und wird in `settings.json` gespeichert.
+- Mit der Sprache wechselt auch die Schreibweise der Zahlen: Deutsch „1.234.567“, „2,5 s“, „Zoom 3,20 · 10¹⁵⁴“; Englisch „1,234,567“, „2.5 s“, „Zoom 3.20 × 10¹⁵⁴“. Die Zahlenfelder im Reiter „Farben“ und im Video-Dialog verstehen beim Eintippen Komma und Punkt.
+- Mitgelieferte Orte haben deutsche und englische Namen und Beschreibungen. **Eigene Namen** (Meine Fundorte) werden nicht übersetzt.
+- **Dateien bleiben sprachunabhängig:** Einstellungen, Fundorte, Ortsdateien, PNG-Metadaten und Skripte speichern feste Schlüssel (Formel-Schlüssel, deutsche Vorlagennamen, Menü-Aktionen), keine angezeigten Texte. Ein Bild oder Fundort aus der deutschen Oberfläche öffnet sich in der englischen genauso.
+- Texte, die schon angezeigt werden (Meldungen, fertige Aufgaben im Aufgaben-Kasten), bleiben in der alten Sprache, bis sie neu entstehen.
+- Für Entwickler: Begriffe und Stil der englischen Texte stehen im [Glossar](glossar-ui.md); wie neue Texte übersetzbar werden, steht in [`crates/fz-i18n/src/lib.rs`](../crates/fz-i18n/src/lib.rs).
+
 ## 11. Automatik für Tests (für Entwickler)
 
 ```
@@ -279,6 +291,7 @@ fractalzoom --script crates\fz-app\scripts\rundgang.json --out <ordner>
 - Führt eine Liste von Aktionen aus: Fraktal, Ort, Zoomen, Verschieben, Reiter, Dialoge, Vorlagen, Auflösung, Fenstergröße, Minimieren, Export, Warten auf das fertige Bild, Bildschirmfoto.
 - Schreibt Bildschirmfotos und ein Protokoll (`script-log.txt`) nach `<ordner>` und beendet sich danach.
 - Nutzt einen frischen Datenordner `<ordner>\appdata`, damit die eigenen Einstellungen unberührt bleiben. `--data-dir` wählt einen anderen.
+- **Sprache:** Die Umgebungsvariable `FZ_LANG=de` bzw. `FZ_LANG=en` legt die Sprache beim Start fest (vor der Einstellung und der Windows-Anzeigesprache); die Aktion `{"do": "settings", "language": "en"}` (`auto`, `de`, `en`) schaltet während des Laufs um. Alle Aktionen arbeiten mit festen Namen und funktionieren in beiden Sprachen gleich; nur Klicks an Fensterstellen (`screen_click`) hängen vom Layout und damit von der Textlänge ab.
 - **Läuft im Hintergrund** (seit 2026-12-06): Das Fenster eines Skriptlaufs wird ohne Aktivierung geöffnet und hinter die anderen Fenster gelegt; es nimmt nie den Fokus, auch nicht beim Minimieren/Wiederherstellen (`minimize`) oder bei `window_size`. Man kann am selben Rechner ungestört weiterarbeiten. Bildschirmfotos (`screenshot`) kommen aus dem eigenen gerechneten Bild des Programms, nicht vom Bildschirm; sie gelingen also auch, wenn das Fenster verdeckt ist. Fällt ein Bild aus (z. B. weil die GPU gerade von einem anderen Programm belegt ist), fordert die Automatik es nach 1,5 s erneut an (Frist 15 s). Nur ein minimiertes Fenster malt nicht – Bildschirmfotos deshalb erst nach `minimize` mit `"value": false`. Der normale Start (ohne `--script`) öffnet das Fenster wie gewohnt im Vordergrund; `--bench`, `--vielfalt` und `--bilder` öffnen gar kein Fenster.
 - Während eines Skripts werden echte Maus- und Zeiger-Ereignisse verworfen. Die Aktionen `mouse_wheel`, `mouse_drag`, `mouse_click` und `mouse_double_click` speisen stattdessen künstliche Ereignisse ein. So wird genau der Weg geprüft, den echte Mausbedienung nimmt, ohne die Maus des Nutzers zu bewegen.
 - Beispiele liegen in `crates/fz-app/scripts/`:
@@ -296,6 +309,7 @@ fractalzoom --script crates\fz-app\scripts\rundgang.json --out <ordner>
   - `v2-entdecken.json`, `v2-entdecken-hell.json`: Paket P7 ([messungen/v2-entdecken-qa.md](messungen/v2-entdecken-qa.md)) mit den neuen Aktionen `what_is_here`, `open_feature`, `hover_feature`, `choose_target` (`julia`, `double`, `4`, `8`, `minibrot`), `double_at`, `double_stage`, `double_go`, `spiral`, `spiral_flight`, `interest_map`, `expert`, `hint_follow`, `discover_status`, `paste_text` (z. B. KFR-Text) und `minibrot` mit `choose` (`none` lässt die Zielwahl offen; ohne Angabe wird wie in V1 das Minibrot angeflogen).
 
   - `v2-entdecken2.json`, `v2-entdecken2-hell.json`: Entdecken Welle 2 ([messungen/v2-entdecken2-qa.md](messungen/v2-entdecken2-qa.md)) mit den Aktionen `vielfalt` (`seconds`, `evaluations`, `wait`), `vielfalt_resume`, `vielfalt_open`, `vielfalt_filter` (`symmetry`, `dimension`), `vielfalt_fly`/`vielfalt_save`/`vielfalt_variants` (`row` = Art 0–4, `col` = Tiefe 0–3), `vielfalt_export` (alle Stellen als PNG und `galerie.json`), `wait_vielfalt`, `autopilot` (`on`), `autopilot_like`, `autopilot_back`, `autopilot_pause`, `autopilot_adventure`, `autopilot_video`, `wait_autopilot` (`stations`), `morph` (`on`), `morph_choose` (`index`), `morph_auto` (`n`).
+  - `v2-sprache.json`, `v2-sprache-groessen.json`: zweisprachige Oberfläche – Rundgang durch alle Reiter, Menüs, Dialoge und Entdecken-Werkzeuge bei 1280×800 sowie Fenstergrößen 1600 und 1920, hell/dunkel, 100/150 % und Umschalten der Sprache ohne Neustart; Aufruf mit `FZ_LANG=de` bzw. `FZ_LANG=en`. Englische Bildschirmfotos: [messungen/v2-i18n/](messungen/v2-i18n/).
 
 Die Aktionen sind in [`script.rs`](../crates/fz-app/src/script.rs) beschrieben.
 

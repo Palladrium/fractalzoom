@@ -17,6 +17,7 @@ use std::thread::JoinHandle;
 use std::time::Instant;
 
 use crossbeam_channel::{Receiver, Sender, bounded};
+use fz_i18n::{n_, tr, trf};
 use parking_lot::Mutex;
 
 mod ffmpeg;
@@ -40,11 +41,12 @@ pub enum OutputKind {
 }
 
 impl OutputKind {
+    /// Name (deutscher Schlüssel; anzeigen mit `fz_i18n::tr`).
     pub fn name_de(self) -> &'static str {
         match self {
             OutputKind::Mp4 => "MP4 (H.264)",
-            OutputKind::PngSequence => "PNG-Bildfolge",
-            OutputKind::Ffmpeg => "MP4 über ffmpeg",
+            OutputKind::PngSequence => n_("PNG-Bildfolge"),
+            OutputKind::Ffmpeg => n_("MP4 über ffmpeg"),
         }
     }
 }
@@ -59,11 +61,12 @@ pub enum Quality {
 }
 
 impl Quality {
+    /// Name, zugleich Kennung der Automatik (deutscher Schlüssel; anzeigen mit `fz_i18n::tr`).
     pub fn name_de(self) -> &'static str {
         match self {
-            Quality::Good => "gut",
-            Quality::VeryGood => "sehr gut",
-            Quality::Max => "maximal",
+            Quality::Good => n_("gut"),
+            Quality::VeryGood => n_("sehr gut"),
+            Quality::Max => n_("maximal"),
         }
     }
     /// CRF für ffmpeg (x264/x265-Skala).
@@ -105,8 +108,18 @@ pub(crate) struct OutputSpec {
     pub ffmpeg_args: String,
     /// Threads für PNG bzw. den Software-H.264-Encoder.
     pub threads: usize,
-    /// Text für `LIESMICH.txt` im PNG-Ordner.
+    /// Text für die Textdatei im PNG-Ordner.
     pub info: String,
+    /// Name dieser Textdatei ([`readme_name`]: `LIESMICH.txt` bzw. `README.txt`).
+    pub info_file: &'static str,
+}
+
+/// Name der Textdatei im PNG-Ordner in der Sprache der Oberfläche: `LIESMICH.txt` bzw. `README.txt`.
+pub(crate) fn readme_name() -> &'static str {
+    match fz_i18n::lang() {
+        fz_i18n::Lang::De => "LIESMICH.txt",
+        fz_i18n::Lang::En => "README.txt",
+    }
 }
 
 /// Ein Encoder (lebt in genau einem Thread).
@@ -135,6 +148,8 @@ pub(crate) struct EncoderStage {
     shared: Arc<StageShared>,
     frame_bytes: usize,
     created_dir: Option<PathBuf>,
+    /// Name der Textdatei im PNG-Ordner (beim Abbruch mit gelöscht).
+    info_file: &'static str,
 }
 
 /// Ergebnis einer abgeschlossenen Ausgabe.
@@ -157,11 +172,15 @@ impl EncoderStage {
                 Ok(s) => Ok(s),
                 Err(e) => {
                     let folder = spec.path.with_extension("");
-                    let warn = format!(
-                        "H.264 über Windows Media Foundation ist nicht verfügbar ({e}). Das Video wird stattdessen als PNG-Bildfolge in „{}“ gespeichert.",
+                    log::warn!(
+                        "H.264 über Windows Media Foundation ist nicht verfügbar ({e}), PNG-Bildfolge in {}",
                         folder.display()
                     );
-                    log::warn!("{warn}");
+                    let warn = trf!(
+                        "H.264 über Windows Media Foundation ist nicht verfügbar ({}). Das Video wird stattdessen als PNG-Bildfolge in „{}“ gespeichert.",
+                        e,
+                        folder.display()
+                    );
                     let mut s2 = spec.clone();
                     s2.kind = OutputKind::PngSequence;
                     s2.path = folder;
@@ -194,15 +213,16 @@ impl EncoderStage {
             Some(spec.path.clone())
         };
         std::fs::create_dir_all(&spec.path).map_err(|e| {
-            format!(
-                "Ordner „{}“ lässt sich nicht anlegen: {e}",
-                spec.path.display()
+            trf!(
+                "Ordner „{}“ lässt sich nicht anlegen: {}",
+                spec.path.display(),
+                e
             )
         })?;
         let n_workers = spec.threads.clamp(1, 4).div_ceil(2);
         let (tx, rx) = bounded::<(u32, Vec<u8>)>(n_workers * 2);
         let (spare_tx, spare_rx) = bounded::<Vec<u8>>(n_workers * 2 + 2);
-        let desc = format!("PNG-Bildfolge ({} Threads)", n_workers);
+        let desc = trf!("PNG-Bildfolge ({} Threads)", n_workers);
         let shared = Self::new_shared(OutputKind::PngSequence, spec.path.clone(), desc, warnings);
         let mut workers = Vec::new();
         for i in 0..n_workers {
@@ -217,7 +237,7 @@ impl EncoderStage {
                 .map_err(|e| format!("Thread: {e}"))?;
             workers.push(h);
         }
-        let _ = std::fs::write(spec.path.join("LIESMICH.txt"), &spec.info);
+        let _ = std::fs::write(spec.path.join(spec.info_file), &spec.info);
         Ok(EncoderStage {
             tx: Some(tx),
             spare_rx,
@@ -225,6 +245,7 @@ impl EncoderStage {
             shared,
             frame_bytes: (spec.width * spec.height * 4) as usize,
             created_dir,
+            info_file: spec.info_file,
         })
     }
 
@@ -234,7 +255,7 @@ impl EncoderStage {
             && !dir.as_os_str().is_empty()
         {
             std::fs::create_dir_all(dir)
-                .map_err(|e| format!("Ordner „{}“ lässt sich nicht anlegen: {e}", dir.display()))?;
+                .map_err(|e| trf!("Ordner „{}“ lässt sich nicht anlegen: {}", dir.display(), e))?;
         }
         let (tx, rx) = bounded::<(u32, Vec<u8>)>(3);
         let (spare_tx, spare_rx) = bounded::<Vec<u8>>(5);
@@ -256,8 +277,8 @@ impl EncoderStage {
                         (Box::new(s) as Box<dyn Sink>, d)
                     }),
                     #[cfg(not(windows))]
-                    OutputKind::Mp4 => Err("Media Foundation gibt es nur unter Windows".into()),
-                    OutputKind::PngSequence => Err("intern: PNG im Einzel-Thread".into()),
+                    OutputKind::Mp4 => Err(tr("Media Foundation gibt es nur unter Windows").into()),
+                    OutputKind::PngSequence => Err(tr("intern: PNG im Einzel-Thread").into()),
                 };
                 match opened {
                     Ok((sink, desc)) => {
@@ -280,6 +301,7 @@ impl EncoderStage {
                 shared,
                 frame_bytes: (spec.width * spec.height * 4) as usize,
                 created_dir: None,
+                info_file: spec.info_file,
             }),
             Ok(Err(e)) => {
                 let _ = h.join();
@@ -287,7 +309,7 @@ impl EncoderStage {
             }
             Err(_) => {
                 let _ = h.join();
-                Err("Encoder-Thread ist abgestürzt".into())
+                Err(tr("Encoder-Thread ist abgestürzt").into())
             }
         }
     }
@@ -314,13 +336,13 @@ impl EncoderStage {
         if let Some(e) = self.shared.error.lock().clone() {
             return Err(e);
         }
-        let tx = self.tx.as_ref().ok_or("Encoder ist geschlossen")?;
+        let tx = self.tx.as_ref().ok_or(tr("Encoder ist geschlossen"))?;
         tx.send((index, rgba)).map_err(|_| {
             self.shared
                 .error
                 .lock()
                 .clone()
-                .unwrap_or_else(|| "Encoder ist unerwartet beendet".into())
+                .unwrap_or_else(|| tr("Encoder ist unerwartet beendet").into())
         })
     }
 
@@ -329,7 +351,7 @@ impl EncoderStage {
         self.tx = None;
         for w in self.workers.drain(..) {
             if w.join().is_err() {
-                *self.shared.error.lock() = Some("Encoder-Thread ist abgestürzt".into());
+                *self.shared.error.lock() = Some(tr("Encoder-Thread ist abgestürzt").into());
             }
         }
         let failed = self.shared.error.lock().clone();
@@ -362,7 +384,7 @@ impl EncoderStage {
     fn cleanup_after_abort(&mut self) {
         let (kind, path, _) = self.shared.actual.lock().clone();
         if kind == OutputKind::PngSequence {
-            let _ = std::fs::remove_file(path.join("LIESMICH.txt"));
+            let _ = std::fs::remove_file(path.join(self.info_file));
             if let Some(d) = &self.created_dir {
                 let _ = std::fs::remove_dir(d);
             } else if path.read_dir().is_ok_and(|mut r| r.next().is_none()) {
@@ -420,15 +442,19 @@ fn worker_loop(
             let e = res.clone().unwrap_err();
             sink.abort();
             let folder = spec.path.with_extension("");
-            let warn = format!(
-                "H.264 über Windows Media Foundation ist beim ersten Bild fehlgeschlagen ({e}). Das Video wird stattdessen als PNG-Bildfolge in „{}“ gespeichert.",
+            log::warn!(
+                "H.264 über Windows Media Foundation ist beim ersten Bild fehlgeschlagen ({e}), PNG-Bildfolge in {}",
                 folder.display()
             );
-            log::warn!("{warn}");
+            let warn = trf!(
+                "H.264 über Windows Media Foundation ist beim ersten Bild fehlgeschlagen ({}). Das Video wird stattdessen als PNG-Bildfolge in „{}“ gespeichert.",
+                e,
+                folder.display()
+            );
             shared.warnings.lock().push(warn);
             match std::fs::create_dir_all(&folder) {
                 Ok(()) => {
-                    let _ = std::fs::write(folder.join("LIESMICH.txt"), &spec.info);
+                    let _ = std::fs::write(folder.join(spec.info_file), &spec.info);
                     sink = Box::new(png_seq::PngSink::new(
                         &folder,
                         spec.width,
@@ -438,11 +464,11 @@ fn worker_loop(
                     *shared.actual.lock() = (
                         OutputKind::PngSequence,
                         folder,
-                        "PNG-Bildfolge (Rückfall)".into(),
+                        tr("PNG-Bildfolge (Rückfall)").into(),
                     );
                     res = sink.write(index, &buf);
                 }
-                Err(e2) => res = Err(format!("{e}; Ordner für PNG nicht anlegbar: {e2}")),
+                Err(e2) => res = Err(trf!("{}; Ordner für PNG nicht anlegbar: {}", e, e2)),
             }
         }
         first = false;
@@ -515,6 +541,7 @@ mod tests {
             ffmpeg_args: String::new(),
             threads: 2,
             info: "Test".into(),
+            info_file: readme_name(),
         };
         let st = EncoderStage::start(&spec).unwrap();
         for i in 0..3 {

@@ -7,6 +7,7 @@ use std::path::Path;
 
 use fz_color::Coloring;
 use fz_core::{Location, LocationDto};
+use fz_i18n::{tr, trf};
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -31,7 +32,7 @@ pub fn load(path: &Path) -> (Vec<Bookmark>, Option<String>) {
     let bytes = match std::fs::read(path) {
         Ok(b) => b,
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => return (Vec::new(), None),
-        Err(e) => return (Vec::new(), Some(format!("Meine Fundorte nicht lesbar: {e}"))),
+        Err(e) => return (Vec::new(), Some(trf!("Meine Fundorte nicht lesbar: {}", e))),
     };
     let file: BookmarkFile = match serde_json::from_slice(&bytes) {
         Ok(f) => f,
@@ -41,7 +42,7 @@ pub fn load(path: &Path) -> (Vec<Bookmark>, Option<String>) {
             log::warn!("Lesezeichen-Datei beschädigt ({e}), Kopie unter {}", bak.display());
             return (
                 Vec::new(),
-                Some(format!(
+                Some(trf!(
                     "Die Datei mit deinen Fundorten ist beschädigt und konnte nicht geladen werden. Eine Kopie liegt unter {}.",
                     bak.display()
                 )),
@@ -55,7 +56,7 @@ pub fn load(path: &Path) -> (Vec<Bookmark>, Option<String>) {
             Ok(mut b) if Location::from_dto(&b.location).is_ok() => {
                 crate::settings::sanitize_coloring(&mut b.coloring);
                 if b.name.trim().is_empty() {
-                    b.name = "Ohne Namen".into();
+                    b.name = tr("Ohne Namen").into();
                 }
                 out.push(b);
             }
@@ -72,7 +73,13 @@ pub fn load(path: &Path) -> (Vec<Bookmark>, Option<String>) {
             seen.insert(b.id);
         }
     }
-    let msg = (bad > 0).then(|| format!("{bad} beschädigte Fundorte wurden übersprungen."));
+    let msg = (bad > 0).then(|| {
+        if bad == 1 {
+            tr("Ein beschädigter Fundort wurde übersprungen.").to_string()
+        } else {
+            trf!("{} beschädigte Fundorte wurden übersprungen.", bad)
+        }
+    });
     (out, msg)
 }
 
@@ -80,19 +87,20 @@ pub fn save(path: &Path, list: &[Bookmark]) -> Result<(), String> {
     let file =
         BookmarkFile { version: 1, bookmarks: list.iter().filter_map(|b| serde_json::to_value(b).ok()).collect() };
     let json = serde_json::to_vec_pretty(&file).map_err(|e| e.to_string())?;
-    crate::paths::atomic_write(path, &json).map_err(|e| format!("Fundorte nicht gespeichert: {e}"))
+    crate::paths::atomic_write(path, &json).map_err(|e| trf!("Fundorte nicht gespeichert: {}", e))
 }
 
 pub fn now_unix() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
 }
 
-/// Vorschlag für einen Namen: „Mandelbrot · Zoom 3.2e12“.
+/// Vorschlag für einen Namen: „Mandelbrot · Zoom 3.2e12“ (Formelname in der Sprache der Oberfläche;
+/// der Name ist danach Eigentum des Nutzers und wird nicht mehr übersetzt).
 pub fn suggest_name(loc: &Location) -> String {
-    format!("{} · Zoom {}", loc.formula.info().name, crate::theme::zoom_label(loc.zoom_log10()))
+    format!("{} · Zoom {}", tr(loc.formula.info().name), crate::theme::zoom_label(loc.zoom_log10()))
 }
 
-/// Datum als „04.12.2026“ (UTC, für die Liste genügt das).
+/// Datum in der Sprache der Oberfläche: „04.12.2026“ bzw. „4 Dec 2026“ (UTC, für die Liste genügt das).
 pub fn format_date(unix: u64) -> String {
     let days = (unix / 86_400) as i64;
     // Civil-from-days (Howard Hinnant)
@@ -106,7 +114,13 @@ pub fn format_date(unix: u64) -> String {
     let d = doy - (153 * mp + 2) / 5 + 1;
     let m = if mp < 10 { mp + 3 } else { mp - 9 };
     let y = if m <= 2 { y + 1 } else { y };
-    format!("{d:02}.{m:02}.{y}")
+    match fz_i18n::lang() {
+        fz_i18n::Lang::De => format!("{d:02}.{m:02}.{y}"),
+        fz_i18n::Lang::En => {
+            const MONTHS: [&str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            format!("{d} {} {y}", MONTHS[(m - 1).clamp(0, 11) as usize])
+        }
+    }
 }
 
 #[cfg(test)]
@@ -212,7 +226,18 @@ mod tests {
 
     #[test]
     fn date_format() {
-        assert_eq!(format_date(0), "01.01.1970");
-        assert_eq!(format_date(1_796_342_400), "04.12.2026");
+        fz_i18n::with_lang(fz_i18n::Lang::De, || {
+            assert_eq!(format_date(0), "01.01.1970");
+            assert_eq!(format_date(1_796_342_400), "04.12.2026");
+        });
+    }
+
+    #[test]
+    fn date_format_english() {
+        fz_i18n::with_lang(fz_i18n::Lang::En, || {
+            assert_eq!(format_date(0), "1 Jan 1970");
+            assert_eq!(format_date(1_796_342_400), "4 Dec 2026");
+            assert_eq!(format_date(1_796_342_400 + 4 * 86_400 + 13 * 3600), "8 Dec 2026");
+        });
     }
 }

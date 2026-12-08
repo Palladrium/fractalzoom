@@ -8,6 +8,7 @@
 
 use std::path::Path;
 
+use fz_i18n::tr;
 use windows::Win32::Media::MediaFoundation::*;
 use windows::Win32::System::Com::{COINIT_MULTITHREADED, CoInitializeEx, CoUninitialize};
 use windows::core::{GUID, HSTRING, Interface};
@@ -30,7 +31,7 @@ impl MfRuntime {
                 if com {
                     CoUninitialize();
                 }
-                return Err(format!("Media Foundation startet nicht: {}", e.message()));
+                return Err(fz_i18n::trf!("Media Foundation startet nicht: {}", e.message()));
             }
             Ok(MfRuntime { com })
         }
@@ -117,39 +118,39 @@ impl MfSink {
             "Software"
         };
         if self.encoder.is_empty() {
-            format!("H.264 über Media Foundation ({hw})")
+            fz_i18n::trf!("H.264 über Media Foundation ({})", hw)
         } else {
-            format!("H.264 über Media Foundation: {} ({hw})", self.encoder)
+            fz_i18n::trf!("H.264 über Media Foundation: {} ({})", self.encoder, hw)
         }
     }
 
     fn write_inner(&mut self, index: u32, rgba: &[u8]) -> Result<(), String> {
-        let writer = self.writer.as_ref().ok_or("Sink Writer ist geschlossen")?;
+        let writer = self.writer.as_ref().ok_or(tr("Sink Writer ist geschlossen"))?;
         let (w, h) = (self.spec.width, self.spec.height);
         let len = nv12_len(w, h) as u32;
         let fps = self.spec.fps.max(1) as i64;
         // SAFETY: Puffer wird gesperrt, genau `len` Byte beschrieben und wieder entsperrt.
         unsafe {
-            let buf = MFCreateMemoryBuffer(len).map_err(err("Puffer"))?;
+            let buf = MFCreateMemoryBuffer(len).map_err(err(tr("Puffer")))?;
             let mut p: *mut u8 = std::ptr::null_mut();
             buf.Lock(&mut p, None, None)
-                .map_err(err("Puffer sperren"))?;
+                .map_err(err(tr("Puffer sperren")))?;
             if p.is_null() {
                 let _ = buf.Unlock();
-                return Err("Puffer sperren: Nullzeiger".into());
+                return Err(tr("Puffer sperren: Nullzeiger").into());
             }
             rgba_to_nv12(rgba, w, h, std::slice::from_raw_parts_mut(p, len as usize));
-            buf.Unlock().map_err(err("Puffer entsperren"))?;
-            buf.SetCurrentLength(len).map_err(err("Pufferlänge"))?;
+            buf.Unlock().map_err(err(tr("Puffer entsperren")))?;
+            buf.SetCurrentLength(len).map_err(err(tr("Pufferlänge")))?;
             let sample = MFCreateSample().map_err(err("Sample"))?;
             sample.AddBuffer(&buf).map_err(err("Sample"))?;
             let t0 = index as i64 * 10_000_000 / fps;
             let t1 = (index as i64 + 1) * 10_000_000 / fps;
-            sample.SetSampleTime(t0).map_err(err("Zeitstempel"))?;
-            sample.SetSampleDuration(t1 - t0).map_err(err("Dauer"))?;
+            sample.SetSampleTime(t0).map_err(err(tr("Zeitstempel")))?;
+            sample.SetSampleDuration(t1 - t0).map_err(err(tr("Dauer")))?;
             writer
                 .WriteSample(self.stream, &sample)
-                .map_err(err("Bild schreiben"))?;
+                .map_err(err(tr("Bild schreiben")))?;
         }
         self.frames += 1;
         Ok(())
@@ -184,9 +185,9 @@ impl Sink for MfSink {
     }
 
     fn finish(&mut self) -> Result<(), String> {
-        let writer = self.writer.take().ok_or("Sink Writer ist geschlossen")?;
+        let writer = self.writer.take().ok_or(tr("Sink Writer ist geschlossen"))?;
         // SAFETY: gültiger Sink Writer, einmalig abgeschlossen.
-        unsafe { writer.Finalize() }.map_err(err("MP4 abschließen"))
+        unsafe { writer.Finalize() }.map_err(err(tr("MP4 abschließen")))
     }
 
     fn abort(&mut self) {
@@ -204,8 +205,8 @@ impl Drop for MfSink {
 fn video_type(subtype: &GUID, spec: &OutputSpec) -> Result<IMFMediaType, String> {
     // SAFETY: frisch erzeugter Medientyp, nur Attribute setzen.
     unsafe {
-        let t = MFCreateMediaType().map_err(err("Medientyp"))?;
-        let set = |r: windows::core::Result<()>| r.map_err(err("Medientyp"));
+        let t = MFCreateMediaType().map_err(err(tr("Medientyp")))?;
+        let set = |r: windows::core::Result<()>| r.map_err(err(tr("Medientyp")));
         set(t.SetGUID(&MF_MT_MAJOR_TYPE, &MFMediaType_Video))?;
         set(t.SetGUID(&MF_MT_SUBTYPE, subtype))?;
         set(t.SetUINT32(&MF_MT_INTERLACE_MODE, MFVideoInterlace_Progressive.0 as u32))?;
@@ -231,33 +232,33 @@ fn create_writer(
     // SAFETY: Aufrufe der Media-Foundation-API mit gültigen, lokal erzeugten Objekten.
     unsafe {
         let mut attrs: Option<IMFAttributes> = None;
-        MFCreateAttributes(&mut attrs, 4).map_err(err("Attribute"))?;
-        let attrs = attrs.ok_or("Attribute: leer")?;
+        MFCreateAttributes(&mut attrs, 4).map_err(err(tr("Attribute")))?;
+        let attrs = attrs.ok_or(tr("Attribute: leer"))?;
         attrs
             .SetUINT32(&MF_READWRITE_ENABLE_HARDWARE_TRANSFORMS, hardware as u32)
-            .map_err(err("Attribute"))?;
+            .map_err(err(tr("Attribute")))?;
         attrs
             .SetGUID(&MF_TRANSCODE_CONTAINERTYPE, &MFTranscodeContainerType_MPEG4)
-            .map_err(err("Attribute"))?;
+            .map_err(err(tr("Attribute")))?;
         let url = HSTRING::from(spec.path.as_path());
         let writer = MFCreateSinkWriterFromURL(&url, None::<&IMFByteStream>, &attrs)
             .map_err(err("Sink Writer"))?;
 
         let out = video_type(&MFVideoFormat_H264, spec)?;
         out.SetUINT32(&MF_MT_AVG_BITRATE, rate)
-            .map_err(err("Ausgabetyp"))?;
+            .map_err(err(tr("Ausgabetyp")))?;
         out.SetUINT32(&MF_MT_MPEG2_PROFILE, eAVEncH264VProfile_High.0 as u32)
-            .map_err(err("Ausgabetyp"))?;
-        let stream = writer.AddStream(&out).map_err(err("H.264-Ausgabe"))?;
+            .map_err(err(tr("Ausgabetyp")))?;
+        let stream = writer.AddStream(&out).map_err(err(tr("H.264-Ausgabe")))?;
 
         let inp = video_type(&MFVideoFormat_NV12, spec)?;
         inp.SetUINT32(&MF_MT_DEFAULT_STRIDE, spec.width)
-            .map_err(err("Eingabetyp"))?;
+            .map_err(err(tr("Eingabetyp")))?;
         let enc_params = if params {
             let mut p: Option<IMFAttributes> = None;
-            MFCreateAttributes(&mut p, 4).map_err(err("Encoder-Einstellungen"))?;
-            let p = p.ok_or("Encoder-Einstellungen: leer")?;
-            let s = |g: &GUID, v: u32| p.SetUINT32(g, v).map_err(err("Encoder-Einstellungen"));
+            MFCreateAttributes(&mut p, 4).map_err(err(tr("Encoder-Einstellungen")))?;
+            let p = p.ok_or(tr("Encoder-Einstellungen: leer"))?;
+            let s = |g: &GUID, v: u32| p.SetUINT32(g, v).map_err(err(tr("Encoder-Einstellungen")));
             s(
                 &CODECAPI_AVEncCommonRateControlMode,
                 eAVEncCommonRateControlMode_UnconstrainedVBR.0 as u32,
@@ -276,8 +277,8 @@ fn create_writer(
         };
         writer
             .SetInputMediaType(stream, &inp, enc_params.as_ref())
-            .map_err(err("NV12-Eingabe"))?;
-        writer.BeginWriting().map_err(err("Start"))?;
+            .map_err(err(tr("NV12-Eingabe")))?;
+        writer.BeginWriting().map_err(err(tr("Start")))?;
         Ok((writer, stream))
     }
 }
@@ -325,7 +326,7 @@ fn encoder_name(writer: &IMFSinkWriter, stream: u32) -> (String, Option<bool>) {
                 }
             });
             let name = get(&MFT_FRIENDLY_NAME_Attribute)
-                .or_else(|| vendor.map(|v| format!("{v}-Encoder")))
+                .or_else(|| vendor.map(|v| fz_i18n::trf!("{}-Encoder", v)))
                 .unwrap_or_else(|| {
                     if is_hw {
                         String::new()

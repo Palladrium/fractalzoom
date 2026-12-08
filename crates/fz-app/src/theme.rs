@@ -399,20 +399,12 @@ pub fn _catch_clicks(ui: &mut Ui, rect: egui::Rect) -> Response {
     ui.allocate_rect(rect, Sense::click())
 }
 
-/// Zahl mit deutschen Tausenderpunkten: 1234567 → „1.234.567“.
+/// Zahl mit Tausendertrennzeichen der Sprache: 1234567 → „1.234.567“ bzw. „1,234,567“.
 pub fn thousands(n: u64) -> String {
-    let s = n.to_string();
-    let mut out = String::with_capacity(s.len() + s.len() / 3);
-    for (i, ch) in s.chars().enumerate() {
-        if i > 0 && (s.len() - i).is_multiple_of(3) {
-            out.push('.');
-        }
-        out.push(ch);
-    }
-    out
+    fz_i18n::thousands(n)
 }
 
-/// Dauer lesbar: „0,8 s“, „12 s“, „3 min 5 s“.
+/// Dauer lesbar (Dezimalzeichen der Sprache): „0,8 s“, „12 s“, „3 min 5 s“.
 pub fn duration_text(ms: f64) -> String {
     if !ms.is_finite() || ms < 0.0 {
         return "–".into();
@@ -422,7 +414,7 @@ pub fn duration_text(ms: f64) -> String {
     }
     let s = ms / 1000.0;
     if s < 10.0 {
-        return format!("{:.1} s", s).replace('.', ",");
+        return format!("{} s", fz_i18n::dec(s, 1));
     }
     if s < 90.0 {
         return format!("{} s", s.round() as u64);
@@ -431,17 +423,17 @@ pub fn duration_text(ms: f64) -> String {
     if m < 90.0 {
         return format!("{} min {} s", m as u64, (s - m * 60.0).round() as u64);
     }
-    format!("{:.1} h", s / 3600.0).replace('.', ",")
+    format!("{} h", fz_i18n::dec(s / 3600.0, 1))
 }
 
-/// Bytes lesbar: „512 MB“, „2,1 GB“.
+/// Bytes lesbar (Dezimalzeichen der Sprache): „512 MB“, „2,1 GB“.
 pub fn bytes_text(b: f64) -> String {
     if b < 1e6 {
         format!("{} KB", (b / 1e3).round() as u64)
     } else if b < 1e9 {
         format!("{} MB", (b / 1e6).round() as u64)
     } else {
-        format!("{:.1} GB", b / 1e9).replace('.', ",")
+        format!("{} GB", fz_i18n::dec(b / 1e9, 1))
     }
 }
 
@@ -524,24 +516,25 @@ pub fn superscript(n: i64) -> String {
     s
 }
 
-/// Zoom lesbar (deutsche Schreibweise): „0,0039“, „1,00“, „384“, „12.345“, „3,20 · 10¹⁵⁴“.
-/// Komplexe Zahl kurz und deutsch: „−0,8 + 0,156i“.
+/// Komplexe Zahl kurz in der Schreibweise der Sprache: „−0,8 + 0,156i“ bzw. „−0.8 + 0.156i“.
 pub fn complex_text(c: (f64, f64)) -> String {
     let num = |v: f64| {
         let s = format!("{v:.6}");
         let s = s.trim_end_matches('0').trim_end_matches('.').to_string();
         let s = if s == "-0" { "0".to_string() } else { s };
-        s.replace('.', ",").replace('-', "−")
+        fz_i18n::localize_decimal(&s).replace('-', "−")
     };
     let (sign, im) = if c.1 < 0.0 { ("−", -c.1) } else { ("+", c.1) };
     format!("{} {sign} {}i", num(c.0), num(im))
 }
 
+/// Zoom lesbar in der Schreibweise der Sprache: „0,0039“, „1,00“, „384“, „12.345“, „3,20 · 10¹⁵⁴“
+/// (Englisch: „0.0039“, „1.00“, „384“, „12,345“, „3.20 × 10¹⁵⁴“).
 pub fn zoom_label(zoom_log10: f64) -> String {
     if !zoom_log10.is_finite() {
         return "–".into();
     }
-    let de = |s: String| s.replace('.', ",");
+    let de = |s: String| fz_i18n::localize_decimal(&s);
     if zoom_log10 < 0.0 {
         let z = 10f64.powf(zoom_log10);
         let digits = (1.0 - zoom_log10.floor()).clamp(2.0, 8.0) as usize;
@@ -560,7 +553,7 @@ pub fn zoom_label(zoom_log10: f64) -> String {
         m /= 10.0;
         e += 1;
     }
-    format!("{} · 10{}", de(format!("{m:.2}")), superscript(e))
+    format!("{} {} 10{}", de(format!("{m:.2}")), fz_i18n::times_sign(), superscript(e))
 }
 
 #[cfg(test)]
@@ -580,5 +573,17 @@ mod zoom_tests {
         assert_eq!(complex_text((-0.8, 0.156)), "−0,8 + 0,156i");
         assert_eq!(complex_text((0.285, -0.013)), "0,285 − 0,013i");
         assert_eq!(complex_text((-0.75, 0.0)), "−0,75 + 0i");
+    }
+
+    #[test]
+    fn zoom_labels_english() {
+        fz_i18n::with_lang(fz_i18n::Lang::En, || {
+            assert_eq!(zoom_label(0.0), "1.00");
+            assert_eq!(zoom_label(12345f64.log10()), "12,345");
+            assert_eq!(zoom_label(154.0 + 3.2f64.log10()), "3.20 × 10¹⁵⁴");
+            assert_eq!(complex_text((-0.8, 0.156)), "−0.8 + 0.156i");
+            assert_eq!(duration_text(1500.0), "1.5 s");
+            assert_eq!(bytes_text(2.1e9), "2.1 GB");
+        });
     }
 }

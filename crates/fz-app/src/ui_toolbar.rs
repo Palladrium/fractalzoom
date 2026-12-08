@@ -4,6 +4,7 @@ use eframe::egui::{self, Align, Layout, Margin, RichText, Stroke, Vec2};
 use fz_core::formula::FORMULAS;
 use fz_core::{Category, FormulaId};
 use fz_engine::Phase;
+use fz_i18n::{tr, trf};
 
 use crate::app::{App, Dialog};
 use crate::settings::{Resolution, Tab};
@@ -24,7 +25,7 @@ impl App {
                 ui.spacing_mut().item_spacing.x = 4.0;
                 self.main_menu_button(ui);
                 let side_icon = if self.settings.side_panel_open { icon::SIDEBAR_SIMPLE } else { icon::SIDEBAR };
-                if theme::icon_button(ui, side_icon, "Seitenleiste ein-/ausblenden (P)", true).clicked() {
+                if theme::icon_button(ui, side_icon, tr("Seitenleiste ein-/ausblenden (P)"), true).clicked() {
                     self.settings.side_panel_open = !self.settings.side_panel_open;
                 }
                 ui.add_space(2.0);
@@ -39,23 +40,23 @@ impl App {
                 self.fractal_picker(ui);
                 ui.add_space(8.0);
                 ui.separator();
-                if theme::icon_button(ui, icon::ARROW_LEFT, "Zurück (Rücktaste, Alt+←)", self.history.can_back())
+                if theme::icon_button(ui, icon::ARROW_LEFT, tr("Zurück (Rücktaste, Alt+←)"), self.history.can_back())
                     .clicked()
                 {
                     self.go_back();
                 }
-                if theme::icon_button(ui, icon::ARROW_RIGHT, "Vor (Alt+→)", self.history.can_forward()).clicked() {
+                if theme::icon_button(ui, icon::ARROW_RIGHT, tr("Vor (Alt+→)"), self.history.can_forward()).clicked() {
                     self.go_forward();
                 }
-                if theme::icon_button(ui, icon::HOUSE, "Gesamtansicht dieses Fraktals (Pos1)", true).clicked() {
+                if theme::icon_button(ui, icon::HOUSE, tr("Gesamtansicht dieses Fraktals (Pos1)"), true).clicked() {
                     self.go_home();
                 }
                 ui.separator();
                 if theme::tool_button(
                     ui,
                     icon::SPARKLE,
-                    if compact { "" } else { "Entdecken" },
-                    "Vorschläge für interessante Stellen in diesem Bild (E)",
+                    if compact { "" } else { tr("Entdecken") },
+                    tr("Vorschläge für interessante Stellen in diesem Bild (E)"),
                     self.suggestions.is_some(),
                 )
                 .clicked()
@@ -74,8 +75,8 @@ impl App {
                     && theme::tool_button(
                     ui,
                     icon::SQUARES_FOUR,
-                    if compact { "" } else { "Vielfalt" },
-                    "Vielfalt-Galerie: viele verschiedene schöne Stellen ab hier, nach Art und Tiefe (G)",
+                    if compact { "" } else { tr("Vielfalt") },
+                    tr("Vielfalt-Galerie: viele verschiedene schöne Stellen ab hier, nach Art und Tiefe (G)"),
                     self.discover.gallery.open,
                 )
                 .clicked()
@@ -87,7 +88,7 @@ impl App {
                     ui,
                     icon::AIRPLANE_IN_FLIGHT,
                     if compact { "" } else { "Autopilot" },
-                    "Autopilot: Fractalzoom fliegt selbst zu spannenden Stellen (A)",
+                    tr("Autopilot: Fractalzoom fliegt selbst zu spannenden Stellen (A)"),
                     self.discover.autopilot.is_some(),
                 )
                 .clicked()
@@ -101,7 +102,7 @@ impl App {
                     None if compact => icon::CROSSHAIR.to_string(),
                     None => format!("{}  Minibrot", icon::CROSSHAIR),
                 };
-                let mb_tip = if self.minibrot.is_some() { "Suche läuft – klicken bricht ab" } else { mb_why };
+                let mb_tip = if self.minibrot.is_some() { tr("Suche läuft – klicken bricht ab") } else { mb_why };
                 let mb = ui
                     .add_enabled_ui(mb_ok || self.minibrot.is_some(), |ui| {
                         let mut b = egui::Button::new(mb_label)
@@ -125,8 +126,8 @@ impl App {
                 if theme::tool_button(
                     ui,
                     icon::BOOKMARK_SIMPLE,
-                    if compact { "" } else { "Merken" },
-                    "Diesen Ort mit Farben und Einstellungen unter „Meine Fundorte“ speichern (Strg+B)",
+                    if compact { "" } else { tr("Merken") },
+                    tr("Diesen Ort mit Farben und Einstellungen unter „Meine Fundorte“ speichern (Strg+B)"),
                     false,
                 )
                 .clicked()
@@ -138,23 +139,26 @@ impl App {
 
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     ui.spacing_mut().item_spacing.x = 4.0;
-                    if theme::icon_button(ui, icon::QUESTION, "Hilfe und Tastenkürzel (F1)", true).clicked() {
+                    if theme::icon_button(ui, icon::QUESTION, tr("Hilfe und Tastenkürzel (F1)"), true).clicked() {
                         self.dialog = Dialog::Help;
                     }
-                    if !narrow && theme::icon_button(ui, icon::INFO, "Über Fractalzoom (Version, Quellen, Lizenzhinweise)", true).clicked() {
+                    if !narrow
+                        && theme::icon_button(ui, icon::INFO, tr("Über Fractalzoom (Version, Quellen, Lizenzhinweise)"), true)
+                            .clicked()
+                    {
                         self.dialog = Dialog::About;
                     }
-                    if theme::icon_button(ui, icon::GEAR_SIX, "Einstellungen", true).clicked() {
+                    if theme::icon_button(ui, icon::GEAR_SIX, tr("Einstellungen"), true).clicked() {
                         self.dialog = Dialog::Settings;
                     }
                     ui.add_space(4.0);
                     let save_label = if narrow {
                         icon::DOWNLOAD_SIMPLE.to_string()
                     } else {
-                        format!("{}  Bild speichern", icon::DOWNLOAD_SIMPLE)
+                        format!("{}  {}", icon::DOWNLOAD_SIMPLE, tr("Bild speichern"))
                     };
                     if theme::primary_button(ui, save_label)
-                        .on_hover_text("Diese Stelle in hoher Auflösung als PNG speichern (Strg+S)")
+                        .on_hover_text(tr("Diese Stelle in hoher Auflösung als PNG speichern (Strg+S)"))
                         .clicked()
                     {
                         self.open_export_dialog();
@@ -164,7 +168,7 @@ impl App {
                         ui,
                         icon::FILM_STRIP,
                         video_label,
-                        "Zoomvideo von der Gesamtansicht bis zu dieser Stelle erstellen",
+                        tr("Zoomvideo von der Gesamtansicht bis zu dieser Stelle erstellen"),
                         self.video.is_busy(),
                     )
                     .clicked()
@@ -191,15 +195,15 @@ impl App {
         let mut chosen = None;
         let r = egui::containers::menu::MenuButton::from_button(button).ui(ui, |ui| {
             ui.set_min_width(330.0);
-            theme::hint(ui, "Auflösung beim Erkunden – kleiner ist flüssiger:");
+            theme::hint(ui, tr("Auflösung beim Erkunden – kleiner ist flüssiger:"));
             for r in Resolution::ALL {
                 let tip = match r {
-                    Resolution::R240 => "sehr grob, für langsame Rechner und große Tiefen",
-                    Resolution::R480 => "grob, aber sehr flüssig",
-                    Resolution::R720 => "flüssig (Standard)",
-                    Resolution::R1080 => "scharf",
-                    Resolution::R1440 => "sehr scharf",
-                    Resolution::R2160 => "am schärfsten, aber langsamer",
+                    Resolution::R240 => tr("sehr grob, für langsame Rechner und große Tiefen"),
+                    Resolution::R480 => tr("grob, aber sehr flüssig"),
+                    Resolution::R720 => tr("flüssig (Standard)"),
+                    Resolution::R1080 => tr("scharf"),
+                    Resolution::R1440 => tr("sehr scharf"),
+                    Resolution::R2160 => tr("am schärfsten, aber langsamer"),
                 };
                 let g = if r == cur { icon::RADIO_BUTTON } else { icon::CIRCLE };
                 let [w, h] = r.size();
@@ -211,7 +215,7 @@ impl App {
                 }
             }
         });
-        r.0.on_hover_text("Auflösung beim Erkunden (240p bis 4K)");
+        r.0.on_hover_text(tr("Auflösung beim Erkunden (240p bis 4K)"));
         if let Some(r) = chosen {
             self.set_explore_resolution(r);
         }
@@ -221,14 +225,14 @@ impl App {
         let p = theme::pal(ui);
         let info = self.loc.formula.info();
         let julia = if self.loc.julia.is_some() && !info.pixel_is_z0 { " · Julia" } else { "" };
-        let text = RichText::new(format!("{}  {}{}  {}", icon::POLYGON, info.name, julia, icon::CARET_DOWN));
+        let text = RichText::new(format!("{}  {}{}  {}", icon::POLYGON, tr(info.name), julia, icon::CARET_DOWN));
         let btn = ui
             .add(
                 egui::Button::new(text)
                     .min_size(Vec2::new(if ui.ctx().content_rect().width() < 900.0 { 150.0 } else { 200.0 }, 32.0))
                     .corner_radius(egui::CornerRadius::same(theme::RADIUS)),
             )
-            .on_hover_text("Fraktal wählen (Vorschaubilder im Reiter „Fraktale“)");
+            .on_hover_text(tr("Fraktal wählen (Vorschaubilder im Reiter „Fraktale“)"));
         let popup_id = egui::Popup::default_response_id(&btn);
         if self.fractal_menu_open {
             egui::Popup::open_id(ui.ctx(), popup_id);
@@ -243,7 +247,7 @@ impl App {
                 let max_h = (ui.ctx().content_rect().height() - 120.0).clamp(200.0, 640.0);
                 egui::ScrollArea::vertical().max_height(max_h).show(ui, |ui| {
                     for cat in Category::ALL {
-                        theme::section(ui, cat.name_de());
+                        theme::section(ui, tr(cat.name_de()));
                         let list: Vec<_> = FORMULAS.iter().filter(|f| f.category == cat).collect();
                         let half = list.len().div_ceil(2);
                         ui.columns(2, |cols| {
@@ -254,11 +258,11 @@ impl App {
                                         let sel = f.id == self.loc.formula;
                                         let r = ui
                                             .add(
-                                                egui::Button::selectable(sel, RichText::new(f.name))
+                                                egui::Button::selectable(sel, RichText::new(tr(f.name)))
                                                     .frame_when_inactive(false)
                                                     .min_size(Vec2::new(0.0, 26.0)),
                                             )
-                                            .on_hover_text(f.description);
+                                            .on_hover_text(tr(f.description));
                                         if r.clicked() {
                                             chosen = Some(f.id);
                                         }
@@ -268,7 +272,7 @@ impl App {
                         });
                     }
                     ui.add_space(4.0);
-                    theme::hint(ui, "Tipp: Im Reiter „Fraktale“ gibt es zu jedem Fraktal ein Vorschaubild.");
+                    theme::hint(ui, tr("Tipp: Im Reiter „Fraktale“ gibt es zu jedem Fraktal ein Vorschaubild."));
                 });
             });
         let _ = p;
@@ -294,34 +298,34 @@ impl App {
                 let st = &self.status;
                 let computing = self.is_computing();
                 let (dot, text) = if let Some(e) = &st.error {
-                    (p.error, format!("Fehler: {e}"))
+                    (p.error, trf!("Fehler: {}", e))
                 } else if computing {
                     let msg = if st.view_generation == self.current_gen && !st.message.is_empty() {
                         st.message.clone()
                     } else {
-                        Phase::Preview.name_de().to_string()
+                        tr(Phase::Preview.name_de()).to_string()
                     };
                     (p.accent, msg)
                 } else {
-                    (p.ok, format!("Fertig in {}", theme::duration_text(st.last_render_ms as f64)))
+                    (p.ok, trf!("Fertig in {}", theme::duration_text(st.last_render_ms as f64)))
                 };
                 let (r, painter) = ui.allocate_painter(Vec2::new(10.0, 10.0), egui::Sense::hover());
                 painter.circle_filled(r.rect.center(), 4.0, dot);
-                ui.label(small(text)).on_hover_text("Rechenzustand der aktuellen Ansicht");
+                ui.label(small(text)).on_hover_text(tr("Rechenzustand der aktuellen Ansicht"));
                 ui.label(weak(format!("Zoom {}", theme::zoom_label(self.loc.zoom_log10()))))
-                    .on_hover_text("Vergrößerung gegenüber der Gesamtansicht (e12 = 10¹², eine Billion)");
+                    .on_hover_text(tr("Vergrößerung gegenüber der Gesamtansicht (e12 = 10¹², eine Billion)"));
                 let auto = if !self.settings.auto_iterations {
                     ""
                 } else if self.autoiter.is_pinned_at(self.loc.zoom_log10()) {
-                    " (wie gespeichert)"
+                    tr(" (wie gespeichert)")
                 } else {
                     " (auto)"
                 };
-                ui.label(weak(format!("Iterationen {}{auto}", theme::thousands(self.loc.max_iter)))).on_hover_text(
+                ui.label(weak(trf!("Iterationen {}{}", theme::thousands(self.loc.max_iter), auto))).on_hover_text(tr(
                     "Höchstzahl der Rechenschritte je Bildpunkt. Mehr = feinere Details am Rand, aber langsamer.",
-                );
+                ));
                 if self.loc.rotation_deg.abs() > 1e-9 {
-                    ui.label(weak(format!("Drehung {:.0}°", self.loc.rotation_deg)));
+                    ui.label(weak(trf!("Drehung {}°", fz_i18n::dec(self.loc.rotation_deg, 0))));
                 }
                 if width > 860.0
                     && let Some(info) = &self.canvas.hover_info
@@ -332,18 +336,18 @@ impl App {
                     let nt = if st.number_type.is_empty() { String::new() } else { format!(" · {}", st.number_type) };
                     // P5: Innenerkennung und Threads des Referenzorbits
                     let inner = match st.interior {
-                        Some(f) if f > 0.0 => format!(" · Innen erkannt {:.0} %", 100.0 * f),
-                        Some(_) => " · Innenerkennung".to_string(),
+                        Some(f) if f > 0.0 => trf!(" · Innen erkannt {} %", fz_i18n::dec(100.0 * f as f64, 0)),
+                        Some(_) => tr(" · Innenerkennung").to_string(),
                         None => String::new(),
                     };
                     if width > 1100.0 {
                         let threads = if st.reference_threads > 0 {
-                            format!("\nReferenzorbit: {} Threads", st.reference_threads)
+                            trf!("\nReferenzorbit: {} Threads", st.reference_threads)
                         } else {
                             String::new()
                         };
                         ui.label(weak(format!("{}{nt}{inner}", st.backend)))
-                            .on_hover_text(format!("Rechenweg und Zahlentyp{threads}"));
+                            .on_hover_text(trf!("Rechenweg und Zahlentyp{}", threads));
                     }
                     if let crate::export::Phase::Rendering(r) = &self.export.phase {
                         ui.add(
@@ -352,7 +356,7 @@ impl App {
                                 .desired_height(12.0)
                                 .corner_radius(4),
                         );
-                        ui.label(small(format!("{} Bild wird gespeichert", icon::DOWNLOAD_SIMPLE)));
+                        ui.label(small(format!("{} {}", icon::DOWNLOAD_SIMPLE, tr("Bild wird gespeichert"))));
                     }
                     if let Some(vp) = self.video.running() {
                         ui.add(
@@ -361,12 +365,12 @@ impl App {
                                 .desired_height(12.0)
                                 .corner_radius(4),
                         );
-                        let eta = vp.eta_s.map(|s| format!(", noch {}", theme::duration_text(s * 1000.0))).unwrap_or_default();
+                        let eta = vp.eta_s.map(|s| trf!(", noch {}", theme::duration_text(s * 1000.0))).unwrap_or_default();
                         let r = ui.add(
                             egui::Button::new(small(format!("{} Video {:.0} %{eta}", icon::FILM_STRIP, vp.fraction * 100.0)))
                                 .frame_when_inactive(false),
                         );
-                        if r.on_hover_text("Video wird erstellt – klicken für Details").clicked() {
+                        if r.on_hover_text(tr("Video wird erstellt – klicken für Details")).clicked() {
                             self.dialog = Dialog::Video;
                         }
                     }

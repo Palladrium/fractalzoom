@@ -34,20 +34,21 @@ impl Plan {
         fps: u32,
         smooth: bool,
     ) -> Result<Plan, String> {
+        use fz_i18n::tr;
         if !(z_start.is_finite() && z_end.is_finite()) {
-            return Err("Ungültiger Zoom.".into());
+            return Err(tr("Ungültiger Zoom.").into());
         }
         if z_end - z_start < MIN_OCTAVES - 1e-9 {
             return Err(
-                "Start und Ziel liegen zu nah beieinander: Das Ziel muss mindestens doppelt so stark vergrößert sein."
+                tr("Start und Ziel liegen zu nah beieinander: Das Ziel muss mindestens doppelt so stark vergrößert sein.")
                     .into(),
             );
         }
         if !(duration_s.is_finite() && (0.5..=3600.0).contains(&duration_s)) {
-            return Err("Die Länge muss zwischen 0,5 s und 60 min liegen.".into());
+            return Err(tr("Die Länge muss zwischen 0,5 s und 60 min liegen.").into());
         }
         if !(1..=240).contains(&fps) {
-            return Err("Die Bildrate muss zwischen 1 und 240 liegen.".into());
+            return Err(tr("Die Bildrate muss zwischen 1 und 240 liegen.").into());
         }
         let frames = ((duration_s * fps as f64).round() as u32).max(2);
         let octaves = z_end - z_start;

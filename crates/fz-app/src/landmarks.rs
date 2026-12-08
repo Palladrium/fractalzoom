@@ -5,8 +5,10 @@
 //!
 //! | Feld | Typ | Bedeutung |
 //! |---|---|---|
-//! | `name` | Text | Name (deutsch) |
+//! | `name` | Text | Name (deutsch); zugleich Schlüssel für die Automatik (`{"do": "landmark", "name": …}`) |
 //! | `description` | Text | ein Satz (deutsch, eigene Worte) |
+//! | `name_en` | optional, Text | Name auf Englisch (fehlt er, gilt `name`) |
+//! | `description_en` | optional, Text | Beschreibung auf Englisch (fehlt sie, gilt `description`) |
 //! | `formula` | Text | Formel-Schlüssel wie in Dateien (`snake_case`, z. B. `mandelbrot`, `burning_ship`) |
 //! | `re`, `im` | Text | Mitte als Dezimalzahl, beliebig viele Stellen |
 //! | `zoom` | Text | Zoom `Z` als Dezimalzahl, auch mit Exponent (`"4.9e123"`); Bildhöhe `4/Z`, `zoom_log2 = log2 Z` |
@@ -15,7 +17,7 @@
 //! | `params` | optional, 4 Zahlen | Formelparameter |
 //! | `rotation_deg` | optional, Zahl | Drehung |
 //! | `gradient` | optional, Text | Name einer Farbvorlage (`fz_color::presets`) |
-//! | `source` | Text | Quelle (z. B. Forum, Galerie) |
+//! | `source` | Text | Quelle (z. B. Forum, Galerie); deutsche Angaben übersetzt `tr` beim Anzeigen |
 //! | `url` | Text oder `null` | Link zur Quelle |
 //!
 //! Der Lader ist robust: Ein fehlerhafter Eintrag wird übersprungen und im Protokoll gemeldet, die
@@ -35,6 +37,10 @@ struct Record {
     name: String,
     #[serde(default)]
     description: String,
+    #[serde(default)]
+    name_en: Option<String>,
+    #[serde(default)]
+    description_en: Option<String>,
     formula: String,
     re: String,
     im: String,
@@ -60,9 +66,13 @@ struct Record {
 /// Ein Ort, geprüft und einsatzbereit.
 #[derive(Clone, Debug)]
 pub struct Landmark {
+    /// Name (deutsch, Schlüssel der Automatik); zum Anzeigen [`Landmark::display_name`].
     pub name: String,
-    /// Ein Satz für Laien.
+    /// Ein Satz für Laien (deutsch); zum Anzeigen [`Landmark::display_description`].
     pub description: String,
+    /// Englischer Name und englische Beschreibung (leer = wie deutsch).
+    pub name_en: String,
+    pub description_en: String,
     pub formula: FormulaId,
     /// Mitte als Dezimaltext (volle Genauigkeit).
     pub re: String,
@@ -80,6 +90,27 @@ pub struct Landmark {
 }
 
 impl Landmark {
+    /// Name in der Sprache der Oberfläche.
+    pub fn display_name(&self) -> &str {
+        match fz_i18n::lang() {
+            fz_i18n::Lang::En if !self.name_en.is_empty() => &self.name_en,
+            _ => &self.name,
+        }
+    }
+
+    /// Beschreibung in der Sprache der Oberfläche.
+    pub fn display_description(&self) -> &str {
+        match fz_i18n::lang() {
+            fz_i18n::Lang::En if !self.description_en.is_empty() => &self.description_en,
+            _ => &self.description,
+        }
+    }
+
+    /// Quellenangabe in der Sprache der Oberfläche (Eigennamen bleiben).
+    pub fn display_source(&self) -> &str {
+        fz_i18n::tr(&self.source)
+    }
+
     /// Fertiger Ort mit den Iterationen aus der Datei.
     pub fn location(&self) -> Location {
         self.location.clone()
@@ -172,6 +203,8 @@ fn build(r: Record) -> Result<Landmark, String> {
     Ok(Landmark {
         name: r.name,
         description: r.description,
+        name_en: r.name_en.map(|s| s.trim().to_string()).unwrap_or_default(),
+        description_en: r.description_en.map(|s| s.trim().to_string()).unwrap_or_default(),
         formula,
         re: r.re,
         im: r.im,
@@ -241,6 +274,20 @@ mod tests {
         assert!(l.iter().any(|p| p.zoom_log2 > 8000.0), "tiefster Ort fehlt");
         let lyap: Vec<_> = l.iter().filter(|p| p.formula == FormulaId::Lyapunov).collect();
         assert!(!lyap.is_empty() && lyap.iter().any(|p| p.location().lyapunov_seq != "AB"));
+    }
+
+    #[test]
+    fn every_shipped_place_is_bilingual() {
+        let (l, _) = parse_places(DATA);
+        let missing: Vec<&str> = l
+            .iter()
+            .filter(|p| p.name_en.is_empty() || p.description_en.is_empty())
+            .map(|p| p.name.as_str())
+            .collect();
+        assert!(missing.is_empty(), "{} Orte ohne name_en/description_en: {missing:?}", missing.len());
+        let sm = l.iter().find(|p| p.name == "San-Marco-Drache").unwrap();
+        fz_i18n::with_lang(fz_i18n::Lang::De, || assert_eq!(sm.display_name(), "San-Marco-Drache"));
+        fz_i18n::with_lang(fz_i18n::Lang::En, || assert_ne!(sm.display_name(), "San-Marco-Drache"));
     }
 
     #[test]

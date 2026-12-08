@@ -24,6 +24,7 @@ use std::path::PathBuf;
 
 use fz_color::Coloring;
 use fz_core::Location;
+use fz_i18n::tr;
 
 pub mod assemble;
 pub mod colors;
@@ -140,25 +141,25 @@ impl VideoSettings {
         (self.width * s, self.height * s)
     }
 
-    /// Prüft Größe, Bildrate und Ziel. Fehlermeldungen auf Deutsch.
+    /// Prüft Größe, Bildrate und Ziel. Fehlermeldungen in der Sprache der Oberfläche.
     pub fn validate(&self) -> Result<Plan, String> {
         if self.width < 64 || self.height < 36 || self.width > 7680 || self.height > 4320 {
-            return Err("Die Videogröße muss zwischen 64 × 36 und 7680 × 4320 liegen.".into());
+            return Err(tr("Die Videogröße muss zwischen 64 × 36 und 7680 × 4320 liegen.").into());
         }
         // H.264 (4:2:0) braucht gerade Kantenlängen; 240p ist 426 × 240, 480p 854 × 480.
         if !self.width.is_multiple_of(2) || !self.height.is_multiple_of(2) {
-            return Err("Breite und Höhe des Videos müssen gerade Zahlen sein.".into());
+            return Err(tr("Breite und Höhe des Videos müssen gerade Zahlen sein.").into());
         }
         if let Some(v) = self.color_animation
             && !(v.is_finite() && v.abs() <= 10.0)
         {
-            return Err("Die Geschwindigkeit der Farbanimation ist ungültig.".into());
+            return Err(tr("Die Geschwindigkeit der Farbanimation ist ungültig.").into());
         }
         if self.output == OutputKind::Ffmpeg && self.ffmpeg_exe.is_none() {
-            return Err("ffmpeg.exe wurde nicht gefunden.".into());
+            return Err(tr("ffmpeg.exe wurde nicht gefunden.").into());
         }
         if self.path.as_os_str().is_empty() {
-            return Err("Kein Ziel angegeben.".into());
+            return Err(tr("Kein Ziel angegeben.").into());
         }
         self.plan()
     }

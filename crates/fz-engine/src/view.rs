@@ -11,12 +11,18 @@ use fz_core::reference::{deepest_pixel, worth_replacing};
 use fz_core::types::flags;
 use fz_core::{IterStats, RawImage};
 use fz_gpu::{ColorizeOptions, KernelKey};
+use fz_i18n::{tr, trf};
 
 use crate::display;
 use crate::refs::{self, DeepView, RefEntry, RefGoal};
 use crate::render::{Path, Unit, UnitSpec, std_f64_ok};
 use crate::worker::{Hint, Worker};
 use crate::{DisplayImage, Phase, ViewRequest, ViewTimings};
+
+/// Fortschritt `[0, 1]` als ganze Prozentzahl für die Statuszeile („45“).
+fn pct(p: f32) -> String {
+    fz_i18n::dec(p as f64 * 100.0, 0)
+}
 
 /// Höchstens so viele Verfeinerungen der Referenz je Ansicht (engine.md §2.2).
 const MAX_REFINE: u32 = 2;
@@ -189,7 +195,7 @@ impl Worker {
             s.view_generation = vgen;
             s.phase = Phase::Preview;
             s.progress = 0.0;
-            s.message = "Vorschau".into();
+            s.message = tr("Vorschau").into();
             s.error = err;
             s.precision_limit = limit;
             s.interior = None;
@@ -235,7 +241,7 @@ impl Worker {
             v.stage = VStage::WaitRef(t.id);
             self.set_status(|s| {
                 s.phase = Phase::Reference;
-                s.message = "Referenzpunkt".into();
+                s.message = tr("Referenzpunkt").into();
             });
             return;
         }
@@ -268,7 +274,7 @@ impl Worker {
         self.set_status(|s| {
             s.phase = Phase::Reference;
             s.progress = 0.0;
-            s.message = "Referenzpunkt 0 %".into();
+            s.message = trf!("Referenzpunkt {} %", 0);
         });
     }
 
@@ -307,7 +313,7 @@ impl Worker {
         if v.path == Path::Deep {
             self.set_status(|s| {
                 s.phase = Phase::Table;
-                s.message = "Sprungtabelle".into();
+                s.message = tr("Sprungtabelle").into();
             });
         }
         v.interior = self.interior_for(v.entry.as_ref(), &v.req.location, v.deep.as_ref());
@@ -355,7 +361,7 @@ impl Worker {
                 let nt = v.number_type.clone();
                 self.set_status(|s| {
                     s.phase = Phase::Preview;
-                    s.message = "Vorschau".into();
+                    s.message = tr("Vorschau").into();
                     s.backend = backend;
                     s.number_type = nt;
                 });
@@ -368,7 +374,7 @@ impl Worker {
                 self.set_status(|s| {
                     s.phase = Phase::Done;
                     s.progress = 1.0;
-                    s.message = format!("Fehler: {e}");
+                    s.message = trf!("Fehler: {}", e);
                 });
                 v.stage = VStage::Done;
             }
@@ -458,13 +464,13 @@ impl Worker {
                 Unit::Gpu(u) => match &gpu {
                     Some(r) if !self.lost => u.slice(r, target).map_err(StepErr::Gpu),
                     _ => Err(StepErr::Gpu(fz_gpu::GpuError::DeviceLost(
-                        "GPU nicht verfügbar".into(),
+                        tr("GPU nicht verfügbar").into(),
                     ))),
                 },
                 Unit::Tiled(t) => match &gpu {
                     Some(r) if !self.lost => t.slice(r, target).map_err(StepErr::Gpu),
                     _ => Err(StepErr::Gpu(fz_gpu::GpuError::DeviceLost(
-                        "GPU nicht verfügbar".into(),
+                        tr("GPU nicht verfügbar").into(),
                     ))),
                 },
                 Unit::Cpu(u) => u
@@ -558,13 +564,13 @@ impl Worker {
             s.phase = phase;
             s.progress = p;
             s.message = match (phase, note) {
-                (Phase::Preview, None) => "Vorschau".into(),
-                (Phase::Preview, Some(n)) => format!("Vorschau ({n})"),
-                (_, None) => format!("Rechne {:.0} %", p * 100.0),
-                (_, Some(n)) => format!("Rechne {:.0} % ({n})", p * 100.0),
+                (Phase::Preview, None) => tr("Vorschau").into(),
+                (Phase::Preview, Some(n)) => trf!("Vorschau ({})", n),
+                (_, None) => trf!("Rechne {} %", pct(p)),
+                (_, Some(n)) => trf!("Rechne {} % ({})", pct(p), n),
             };
             if let Some(rp) = refp {
-                s.message.push_str(&format!(" · Referenzpunkt {:.0} %", rp * 100.0));
+                s.message.push_str(&trf!(" · Referenzpunkt {} %", pct(rp)));
             }
         });
         if info.finished {
@@ -853,9 +859,9 @@ impl Worker {
         }
         let limit = v.path == Path::Standard && !v.on_gpu && !std_f64_ok(&loc, h);
         let msg = if limit {
-            "Fertig – Genauigkeitsgrenze von f64 erreicht".to_string()
+            tr("Fertig – Genauigkeitsgrenze von f64 erreicht").to_string()
         } else {
-            "Fertig".to_string()
+            tr("Fertig").to_string()
         };
         let timings = ViewTimings {
             view_generation: v.vgen,
@@ -914,7 +920,7 @@ impl Worker {
                 _ => 0.0,
             };
             self.set_status(|st| {
-                st.message = format!("Rechne {:.0} % · Referenzpunkt {:.0} %", p * 100.0, rp * 100.0);
+                st.message = trf!("Rechne {} % · Referenzpunkt {} %", pct(p), pct(rp));
             });
         }
     }
@@ -928,7 +934,7 @@ impl Worker {
             self.set_status(|s| {
                 s.phase = Phase::Reference;
                 s.progress = p;
-                s.message = format!("Referenzpunkt {:.0} %", p * 100.0);
+                s.message = trf!("Referenzpunkt {} %", pct(p));
             });
         }
     }

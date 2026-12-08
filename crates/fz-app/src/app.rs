@@ -8,6 +8,7 @@ use eframe::egui;
 use fz_color::Coloring;
 use fz_core::{FormulaId, Location};
 use fz_engine::{ComputePreference, Engine, EngineSettings, EngineStatus, GpuContext, Phase, ViewRequest};
+use fz_i18n::{tr, trf};
 
 use crate::autoiter::{AutoIter, Feedback, ViewIterStats};
 use crate::bookmarks::Bookmark;
@@ -150,6 +151,8 @@ pub struct App {
     pub frame_no: u64,
     pub started: Instant,
     pub style_applied: Option<(crate::settings::ThemeChoice, f32)>,
+    /// Zuletzt angewandte Sprachwahl (Umschalten in den Einstellungen wirkt sofort).
+    pub language_applied: crate::settings::LanguageChoice,
     pub grad_tex_cache: std::collections::HashMap<String, (fz_color::Gradient, egui::TextureHandle)>,
     /// Vorschau der Farbtabelle mit Bändern (Reiter „Farben“): Verlauf, Bänder, Textur.
     pub bands_preview: Option<(fz_color::Gradient, fz_color::Bands, egui::TextureHandle)>,
@@ -244,6 +247,8 @@ impl App {
         paths.ensure();
         let mut toasts = Toasts::default();
         let (settings, warn) = Settings::load(&paths.settings_file());
+        // Sprache: FZ_LANG (Tests) vor der Einstellung vor der Windows-Anzeigesprache
+        fz_i18n::set_lang(fz_i18n::env_lang().unwrap_or_else(|| settings.language.resolve()));
         if let Some(w) = warn {
             toasts.warn(w);
         }
@@ -259,6 +264,7 @@ impl App {
             .unwrap_or_else(|| Location::default_for(FormulaId::Mandelbrot));
         let coloring = settings.last_coloring.clone().unwrap_or_else(app_default_coloring);
         let now = Instant::now();
+        let settings_language = settings.language;
         let mut app = App {
             engine: Some(engine),
             paths: paths.clone(),
@@ -305,6 +311,7 @@ impl App {
             frame_no: 0,
             started: now,
             style_applied: None,
+            language_applied: settings_language,
             grad_tex_cache: Default::default(),
             bands_preview: None,
             color_groups_force: None,
@@ -331,6 +338,10 @@ impl App {
             crate::theme::apply_style(ctx, self.settings.theme);
             ctx.set_zoom_factor(self.settings.ui_scale);
             self.style_applied = Some(want);
+        }
+        if self.settings.language != self.language_applied {
+            fz_i18n::set_lang(self.settings.language.resolve());
+            self.language_applied = self.settings.language;
         }
     }
 
@@ -553,7 +564,7 @@ impl App {
             self.toasts.push_tagged(
                 crate::toast::Kind::Info,
                 TOAST_RING,
-                format!(
+                trf!(
                     "Der Ring markiert c = {}. Die Julia-Menge zu diesem Punkt ist ein eigenes Bild, kein Ausschnitt von hier.",
                     crate::theme::complex_text(c)
                 ),
@@ -580,9 +591,16 @@ impl App {
         let prev = self.submitted.back().map_or(0.0, |(_, l)| l.zoom_log2);
         if self.loc.zoom_log2 >= lim && prev < lim {
             let s = fz_engine::reference_estimate_seconds(&self.loc, h);
-            let t = if s < 120.0 { format!("{s:.0} s") } else if s < 7200.0 { format!("{:.0} min", s / 60.0) } else { format!("{:.1} h", s / 3600.0) };
-            self.toasts.warn(format!(
-                "Sehr tiefer Zoom (über 10^5000): Ein Referenzpunkt kostet hier etwa {t} Rechenzeit, jeder weitere Faktor 10^1000 mehr. Weiterzoomen ist möglich."
+            let t = if s < 120.0 {
+                format!("{s:.0} s")
+            } else if s < 7200.0 {
+                format!("{:.0} min", s / 60.0)
+            } else {
+                format!("{} h", fz_i18n::dec(s / 3600.0, 1))
+            };
+            self.toasts.warn(trf!(
+                "Sehr tiefer Zoom (über 10^5000): Ein Referenzpunkt kostet hier etwa {} Rechenzeit, jeder weitere Faktor 10^1000 mehr. Weiterzoomen ist möglich.",
+                t
             ));
         }
     }
@@ -755,7 +773,7 @@ impl App {
             },
         );
         self.save_bookmarks();
-        self.toasts.success(format!("Fundort „{name}“ gespeichert (mit Farben und Einstellungen)."));
+        self.toasts.success(trf!("Fundort „{}“ gespeichert (mit Farben und Einstellungen).", name));
     }
 
     pub fn bookmark_thumb_path(&self, id: u64) -> PathBuf {
@@ -772,7 +790,7 @@ impl App {
                 crate::settings::sanitize_coloring(&mut c);
                 self.set_coloring(c);
             }
-            Err(e) => self.toasts.error(format!("Fundort defekt: {e}")),
+            Err(e) => self.toasts.error(trf!("Fundort defekt: {}", e)),
         }
     }
 
@@ -797,7 +815,7 @@ impl App {
         self.toasts.push_tagged(
             crate::toast::Kind::Info,
             TOAST_RING,
-            format!(
+            trf!(
                 "Der Ring markiert c = {}. Die Julia-Menge zu diesem Punkt ist ein eigenes Bild, kein Ausschnitt von hier.",
                 crate::theme::complex_text(c)
             ),
@@ -819,9 +837,9 @@ impl App {
                 if let Some(c) = col {
                     self.set_coloring(c);
                 }
-                self.toasts.success(note.unwrap_or_else(|| "Ort aus der Zwischenablage übernommen.".into()));
+                self.toasts.success(note.unwrap_or_else(|| tr("Ort aus der Zwischenablage übernommen.").into()));
             }
-            Err(e) => self.toasts.warn(format!("Die Zwischenablage enthält keinen Ort. ({e})")),
+            Err(e) => self.toasts.warn(trf!("Die Zwischenablage enthält keinen Ort. ({})", e)),
         }
     }
 
@@ -835,7 +853,7 @@ impl App {
                 let name = path.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default();
                 self.toasts.success(match note {
                     Some(n) => format!("{name}: {n}"),
-                    None => format!("Ort geladen: {name}"),
+                    None => trf!("Ort geladen: {}", name),
                 });
             }
             Err(e) => self.toasts.error(e),

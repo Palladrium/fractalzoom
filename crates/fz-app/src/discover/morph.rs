@@ -25,6 +25,7 @@ use eframe::egui::{self, Align2, Pos2, Rect, RichText};
 use fz_core::navigate::{InflectionPreview, TargetKind};
 use fz_core::{Location, RawImage};
 use fz_engine::{JobEvent, JobHandle, MinibrotTarget, NavEvent, NavHandle, TargetRequest};
+use fz_i18n::{dec, tr, trf};
 
 use super::metrics;
 use super::preview::{self, PreviewSource};
@@ -139,14 +140,18 @@ impl App {
             started: Instant::now(),
             history: vec![self.loc.clone()],
         });
-        self.toasts.info("Symmetrie aufbauen: Wähle in jeder Stufe, welche Form verdoppelt wird – die Bilder zeigen das Ergebnis.");
+        self.toasts.info(tr("Symmetrie aufbauen: Wähle in jeder Stufe, welche Form verdoppelt wird – die Bilder zeigen das Ergebnis."));
     }
 
     pub fn close_morph(&mut self) {
         if let Some(m) = self.discover.morph.take()
             && m.stage > 0
         {
-            self.toasts.info(format!("Symmetrie aufbauen beendet nach {} Stufen.", m.stage));
+            self.toasts.info(if m.stage == 1 {
+                tr("Symmetrie aufbauen beendet nach 1 Stufe.").to_string()
+            } else {
+                trf!("Symmetrie aufbauen beendet nach {} Stufen.", m.stage)
+            });
         }
     }
 
@@ -177,9 +182,10 @@ impl App {
         m.history.push(c.location.clone());
         let stage = m.stage;
         let d = fz_core::hp::power_degree(c.location.formula);
-        self.fly_to(c.location, &format!("Symmetrie: Stufe {stage}"));
-        self.toasts.success(format!(
-            "Stufe {stage}: Die Form erscheint jetzt {}-fach um die neue Mitte. Fractalzoom sucht die nächsten Vorschläge …",
+        self.fly_to(c.location, &trf!("Symmetrie: Stufe {}", stage));
+        self.toasts.success(trf!(
+            "Stufe {}: Die Form erscheint jetzt {}-fach um die neue Mitte. Fractalzoom sucht die nächsten Vorschläge …",
+            stage,
             d
         ));
     }
@@ -230,7 +236,7 @@ impl App {
             m.context_job = Some(job);
             m.src = Some(src);
             m.progress = 0.0;
-            m.phase = "Formen in den Armen suchen".into();
+            m.phase = tr("Formen in den Armen suchen").into();
             m.started = Instant::now();
             return;
         }
@@ -284,8 +290,9 @@ impl App {
             if m.candidates.is_empty() {
                 m.auto_left = 0;
                 m.error = Some(match e {
-                    Some(e) if !e.contains("abgebrochen") => format!("{e} Zoome etwas hinein oder heraus und versuche es erneut."),
-                    _ => "Hier findet Fractalzoom keine Form zum Verdoppeln. Zoome etwas hinein oder heraus und versuche es erneut.".into(),
+                    // „abgebrochen“: interne Meldung der Engine bei Abbruch (bleibt deutsch)
+                    Some(e) if !e.contains("abgebrochen") => trf!("{} Zoome etwas hinein oder heraus und versuche es erneut.", e),
+                    _ => tr("Hier findet Fractalzoom keine Form zum Verdoppeln. Zoome etwas hinein oder heraus und versuche es erneut.").into(),
                 });
             }
         }
@@ -324,7 +331,7 @@ impl App {
         let stage = m.stage;
         let searching = m.searching();
         let progress = m.progress;
-        let phase = if m.waiting_view { "Warte auf das fertige Bild …".to_string() } else { m.phase.clone() };
+        let phase = if m.waiting_view { tr("Warte auf das fertige Bild …").to_string() } else { m.phase.clone() };
         let err = m.error.clone();
         let mut auto_n = m.auto_n;
         let auto_left = m.auto_left;
@@ -333,17 +340,17 @@ impl App {
             .iter()
             .enumerate()
             .map(|(i, c)| {
-                let sym = if c.symmetry.1 >= 0.45 && c.symmetry.0 > 2 { format!(" · {}-fach", c.symmetry.0) } else { String::new() };
+                let sym = if c.symmetry.1 >= 0.45 && c.symmetry.0 > 2 { format!(" · {}", trf!("{}-fach", c.symmetry.0)) } else { String::new() };
                 let title = if expert {
-                    format!("{}  Periode {}{sym}", i + 1, theme::thousands(c.target.period as u64))
+                    trf!("{}  Periode {}{}", i + 1, theme::thousands(c.target.period as u64), sym)
                 } else {
-                    format!("{}  Vorschlag{sym}", i + 1)
+                    trf!("{}  Vorschlag{}", i + 1, sym)
                 };
-                let tip = format!(
-                    "Diese Form verdoppeln: Zoom {} · Wert {:.2}{}",
+                let tip = trf!(
+                    "Diese Form verdoppeln: Zoom {} · Wert {}{}",
                     theme::zoom_label(c.location.zoom_log10()),
-                    c.score,
-                    if expert { format!(" · Minibrot der Periode {}", theme::thousands(c.target.period as u64)) } else { String::new() }
+                    dec(c.score as f64, 2),
+                    if expert { trf!(" · Minibrot der Periode {}", theme::thousands(c.target.period as u64)) } else { String::new() }
                 );
                 (c.texture.as_ref().map(|t| t.id()), title, tip)
             })
@@ -370,14 +377,14 @@ impl App {
                 super::ui::panel_frame(p).show(ui, |ui| {
                     ui.set_min_width((cards.len().max(3) as f32 * (card_w + 8.0) + 8.0).min(rect.width() - 64.0));
                     ui.horizontal(|ui| {
-                        ui.label(RichText::new(format!("{}  Symmetrie aufbauen – Stufe {}", icon::SNOWFLAKE, stage + 1)).heading());
+                        ui.label(RichText::new(format!("{}  {}", icon::SNOWFLAKE, trf!("Symmetrie aufbauen – Stufe {}", stage + 1))).heading());
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if theme::icon_button(ui, icon::X, "Beenden (Esc, B)", true).clicked() {
+                            if theme::icon_button(ui, icon::X, tr("Beenden (Esc, B)"), true).clicked() {
                                 close = true;
                             }
                         });
                     });
-                    theme::hint(ui, "Wähle, welche Form verdoppelt wird – jedes Bild zeigt das Ergebnis (aus dem jetzigen Bild berechnet). Klick oder Taste 1–6.");
+                    theme::hint(ui, tr("Wähle, welche Form verdoppelt wird – jedes Bild zeigt das Ergebnis (aus dem jetzigen Bild berechnet). Klick oder Taste 1–6."));
                     ui.add_space(4.0);
                     if let Some(e) = &err {
                         ui.label(RichText::new(e).color(p.text));
@@ -397,19 +404,22 @@ impl App {
                         ui.label(RichText::new(phase).size(12.0).color(p.text_weak));
                     }
                     ui.horizontal(|ui| {
-                        ui.label(RichText::new("Automatisch:").color(p.text_weak));
+                        ui.label(RichText::new(tr("Automatisch:")).color(p.text_weak));
                         for n in 1..=6u32 {
-                            if ui.selectable_label(auto_n == n, n.to_string()).on_hover_text(format!("{n} Stufen")).clicked() {
+                            let tip = if n == 1 { tr("1 Stufe").to_string() } else { trf!("{} Stufen", n) };
+                            if ui.selectable_label(auto_n == n, n.to_string()).on_hover_text(tip).clicked() {
                                 auto_n = n;
                             }
                         }
                         let label = if auto_left > 0 {
-                            format!("{}  läuft (noch {auto_left})", icon::STEPS)
+                            format!("{}  {}", icon::STEPS, trf!("läuft (noch {})", auto_left))
+                        } else if auto_n == 1 {
+                            format!("{}  {}", icon::STEPS, tr("1 Schritt automatisch"))
                         } else {
-                            format!("{}  {auto_n} Schritte automatisch", icon::STEPS)
+                            format!("{}  {}", icon::STEPS, trf!("{} Schritte automatisch", auto_n))
                         };
                         if theme::button(ui, label)
-                            .on_hover_text("Fractalzoom wählt die nächsten Stufen selbst (jeweils den besten Vorschlag). In großer Tiefe kann jede Stufe Sekunden bis Minuten dauern.")
+                            .on_hover_text(tr("Fractalzoom wählt die nächsten Stufen selbst (jeweils den besten Vorschlag). In großer Tiefe kann jede Stufe Sekunden bis Minuten dauern."))
                             .clicked()
                         {
                             auto = true;

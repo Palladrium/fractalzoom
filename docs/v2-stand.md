@@ -17,7 +17,7 @@
 | Farben | Verlaufseditor mit Sprüngen, 25 Vorlagen, **7 Stile** (Kupfer-Relief, Saphir, Neon-Filament, Konturbänder, Höhenlinien, Schwarze Ringe, Seidenstreifen); Relief mit Glanz und Metall, Leuchtfäden, Bänder/Härte/Trennlinien, **Iterationsregeln** und exakter Iterationsmodus mit Pipette, Belichtung/Kontrast/Sättigung/Gamma, Farbglättung, **Stripe-Färbung**, Newton-Schattierung, „Chaos färben“ bei Lyapunov; alles ohne Neuberechnung (außer Streifen), CPU = GPU. |
 | Bilder | PNG 240p–4K (und eigene Größe in der Automatik), 1–4× Kantenglättung in linearem Licht, 8 oder 16 Bit; Ort und Färbung in der Datei. |
 | Videos | Zoomflug **hinein oder heraus**, **Farbanimation** mitgerendert (GPU), **ruhiges Leuchten** (Färbung je Videobild im Maßstab), **Ring-Schlüsselbilder** ab 1080p, Stripe im Video; MP4 (H.264 über Media Foundation), PNG-Folge oder eigenes ffmpeg; 240p–4K, 30/60 Bilder/s; **läuft im Hintergrund** weiter (auch minimiert) mit **Aufgaben-Kasten**. |
-| Oberfläche | Deutsch, dunkel/hell, 90–175 % Skalierung, Hilfe (F1) aus derselben Tabelle wie das Menü, Willkommenshinweis, Fehlerprotokoll, Absturzschutz; Automatik für Tests läuft im Hintergrund (nie im Vordergrund). |
+| Oberfläche | Deutsch und Englisch (folgt der Windows-Anzeigesprache, umschaltbar in den Einstellungen, ohne Neustart; [glossar-ui.md](glossar-ui.md)), dunkel/hell, 90–175 % Skalierung, Hilfe (F1) aus derselben Tabelle wie das Menü, Willkommenshinweis, Fehlerprotokoll, Absturzschutz; Automatik für Tests läuft im Hintergrund (nie im Vordergrund). |
 | Hardware | NVIDIA und AMD (RTX 3060, Radeon-iGPU), Vulkan mit DX12 als Rückfall, CPU-Rückfall; alle logischen Prozessoren (keine feste Obergrenze). |
 
 Bedienung: [benutzung.md](benutzung.md).

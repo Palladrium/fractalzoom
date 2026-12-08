@@ -29,7 +29,8 @@ Alles Wissen des Projekts, auf Deutsch. Einstieg zum Weiterentwickeln: [v2-stand
 | [spec/formeln.md](spec/formeln.md) | Verbindliche Mathematik der Formeln (direkt und Perturbation), Rebasing, Lyapunov, Genauigkeitswahl | 2026-12-04 |
 | [entwurf/faerbung-v2.md](entwurf/faerbung-v2.md) | P8: Färbung V2 (Bildschirmfotos des Reiters „Farben“: [messungen/v2-p8-ui/](messungen/v2-p8-ui/)) – wie der Maths-Town-Look entsteht, Relief/Glanz, Leuchtfäden, Bänder, Farbglättung, Iterationsmodus und -regeln, Videoruhe (Messung), Stile, Bedienelemente, 3D-Höhenfeld (Entwurf), Vergleichsbilder in [entwurf/faerbung-v2/](entwurf/faerbung-v2/) | umgesetzt, 2026-12-05 |
 | [spec/faerbung.md](spec/faerbung.md) | Verbindliche Färberegeln (Oklab-Verlauf, Transfer, Histogramm, Newton, Lyapunov, Supersampling; V2: Nachbarschaft, Bänder, Farbglättung, Iterationsregeln, Relief, Leuchten, Nachbearbeitung, Stripe, Lyapunov-Chaos) | 2026-12-06 |
-| [benutzung.md](benutzung.md) | Benutzerhandbuch (Bedienung, Tastenkürzel, Dateien, Automatik, bekannte Grenzen) | 2026-12-06 |
+| [benutzung.md](benutzung.md) | Benutzerhandbuch (Bedienung, Tastenkürzel, Dateien, Sprache, Automatik, bekannte Grenzen) | 2026-12-08 |
+| [glossar-ui.md](glossar-ui.md) | Zweisprachige Oberfläche: Glossar Deutsch → Englisch, Stil der englischen Texte, Mechanismus (`fz-i18n`); Bildschirmfotos der englischen Oberfläche in [messungen/v2-i18n/](messungen/v2-i18n/) | 2026-12-08 |
 | [messungen/v1-qa.md](messungen/v1-qa.md) | V1-QA: Funktion aller Formeln (GPU ↔ CPU), Leistung, Robustheit, Bedienbarkeit, Fehlerliste | 2026-12-04 |
 | [messungen/v1-bench.md](messungen/v1-bench.md) | `fractalzoom --bench` | 2026-12-04 |
 | [messungen/v2-p1-qa.md](messungen/v2-p1-qa.md) | P1: Oberfläche und Robustheit (Video im Hintergrund, Aufgaben-Kasten, 240p/480p, Menü, Orte) | 2026-12-05 |

@@ -16,6 +16,7 @@ Formatting is not enforced by `rustfmt` (the code uses lines of up to about 120 
 
 - **Dependencies:** only permissive licences that require attribution at most (MIT, Apache-2.0, BSD, ISC, Zlib …). No GPL/LGPL/AGPL/MPL dependencies, no bundled video encoder. If dependencies change, regenerate the notices with `bash tools/licenses/generate-notices.sh` (requires `cargo-about` 0.9.3); the file is also embedded in the program.
 - **Documentation:** larger technical decisions get an ADR in [`docs/entscheidungen/`](docs/entscheidungen/README.md); derivations of core algorithms go to [`docs/herleitung/`](docs/herleitung/) with sources. Docs and code comments are in German; English contributions are fine.
+- **UI texts:** the interface is bilingual. Every user-visible string goes through `fz_i18n::tr("…")` / `trf!("… {} …", x)` with the German text as key, and gets an English entry in `crates/fz-i18n/src/en/`; terms and style are in [`docs/glossar-ui.md`](docs/glossar-ui.md). `cargo test -p fz-i18n` reports missing or orphaned entries.
 - **UI tests:** the program can run scripted UI sessions in the background (`fractalzoom --script <file.json> --out <folder>`, see [`docs/benutzung.md`](docs/benutzung.md) §11 and `crates/fz-app/scripts/`).
 
 ## Clean-room rule (important)

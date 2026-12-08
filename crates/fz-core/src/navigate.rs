@@ -29,6 +29,7 @@
 //! Inflection-Abbildung `c ↦ f + (c − f)²/s − s/4` um `f = c_p − s/2` (bis auf die Konstante
 //! `c_p − s/4` die bekannte Form `f + u²/ρ`).
 
+use fz_i18n::{tr, trf};
 use fz_num::Cx;
 use fz_num::floatexp::{FloatExp, Real};
 
@@ -95,16 +96,16 @@ pub enum TargetKind {
 }
 
 impl TargetKind {
-    /// Kurzer Name für die Oberfläche (ohne Fachbegriffe).
+    /// Kurzer Name für die Oberfläche (ohne Fachbegriffe, in der Sprache der Oberfläche).
     pub fn name_de(self, d: u32) -> String {
         match self {
-            TargetKind::JuliaForm => "Julia-Form".into(),
-            TargetKind::Shape(1) if d == 2 => "Form verdoppeln".into(),
-            TargetKind::Shape(2) if d == 2 => "Form vervierfachen".into(),
-            TargetKind::Shape(3) if d == 2 => "Form verachtfachen".into(),
-            TargetKind::Shape(k) => format!("Form {}-fach", d.pow(k)),
-            TargetKind::Minibrot => "Minibrot".into(),
-            TargetKind::Spiral => "Spiralzentrum".into(),
+            TargetKind::JuliaForm => tr("Julia-Form").into(),
+            TargetKind::Shape(1) if d == 2 => tr("Form verdoppeln").into(),
+            TargetKind::Shape(2) if d == 2 => tr("Form vervierfachen").into(),
+            TargetKind::Shape(3) if d == 2 => tr("Form verachtfachen").into(),
+            TargetKind::Shape(k) => trf!("Form {}-fach", d.pow(k)),
+            TargetKind::Minibrot => tr("Minibrot").into(),
+            TargetKind::Spiral => tr("Spiralzentrum").into(),
         }
     }
 

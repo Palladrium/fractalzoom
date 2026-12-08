@@ -14,6 +14,7 @@ use crossbeam_channel::RecvTimeoutError;
 use fz_color::Coloring;
 use fz_core::Location;
 use fz_engine::{ImageFormat, ImageJob, ImageResult, JobEvent, JobPriority, JobSubmitter};
+use fz_i18n::{tr, trf};
 
 use crate::settings::{ExportSettings, Resolution};
 
@@ -91,7 +92,7 @@ pub fn estimate(res: Resolution, ss: u32, sixteen: bool, view_px: f64, last_view
 pub fn default_file_name(loc: &Location) -> String {
     crate::paths::sanitize_file_name(&format!(
         "Fractalzoom {} {}.png",
-        loc.formula.info().name,
+        tr(loc.formula.info().name),
         crate::win::local_timestamp()
     ))
 }
@@ -158,7 +159,7 @@ impl ExportState {
             .map_err(|e| log::error!("Export-Thread: {e}"))
             .ok();
         if thread.is_none() {
-            self.phase = Phase::Failed("Der Export konnte nicht gestartet werden.".into());
+            self.phase = Phase::Failed(tr("Der Export konnte nicht gestartet werden.").into());
             return;
         }
         self.phase = Phase::Rendering(Box::new(Running {
@@ -179,6 +180,7 @@ impl ExportState {
             && !r.writing
         {
             r.shared.cancel.store(true, Ordering::Relaxed);
+            // „Abgebrochen.“ bleibt deutsch: Kennung, die Oberfläche und Automatik vergleichen (übersetzt erst beim Anzeigen)
             self.phase = Phase::Failed("Abgebrochen.".into());
         }
     }
@@ -194,7 +196,7 @@ impl ExportState {
         let secs = r.started.elapsed().as_secs_f32();
         let res = match r.thread.take().map(|t| t.join()) {
             Some(Ok(res)) => res,
-            _ => Err("Schreiben abgestürzt".into()),
+            _ => Err(tr("Schreiben abgestürzt").into()),
         };
         self.phase = match &res {
             Ok(p) => Phase::Done(p.clone(), secs),
@@ -236,10 +238,10 @@ fn run_export(
                 sh.writing.store(true, Ordering::Relaxed);
                 return write_result(path, *res, loc, col);
             }
-            Ok(JobEvent::Failed(e)) => return Err(format!("Bild konnte nicht berechnet werden: {e}")),
+            Ok(JobEvent::Failed(e)) => return Err(trf!("Bild konnte nicht berechnet werden: {}", e)),
             Ok(JobEvent::Cancelled) => return Err("Abgebrochen.".into()),
             Err(RecvTimeoutError::Timeout) => {}
-            Err(RecvTimeoutError::Disconnected) => return Err("Die Rechen-Engine wurde beendet.".into()),
+            Err(RecvTimeoutError::Disconnected) => return Err(tr("Die Rechen-Engine wurde beendet.").into()),
         }
     }
 }
@@ -259,7 +261,7 @@ fn write_result(path: &std::path::Path, res: ImageResult, loc: &Location, col: &
     } else if let Some(d) = &res.rgba8 {
         crate::pngio::Pixels::Rgba8(d)
     } else {
-        return Err("Die Engine hat kein Bild geliefert.".into());
+        return Err(tr("Die Engine hat kein Bild geliefert.").into());
     };
     crate::pngio::write_png(path, res.width, res.height, pixels, &text)?;
     Ok(path.to_path_buf())

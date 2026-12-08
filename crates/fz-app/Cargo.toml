@@ -11,6 +11,7 @@ name = "fractalzoom"
 path = "src/main.rs"
 
 [dependencies]
+fz-i18n.workspace = true
 fz-core.workspace = true
 fz-color.workspace = true
 fz-gpu.workspace = true

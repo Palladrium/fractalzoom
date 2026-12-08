@@ -325,8 +325,8 @@ impl TwoContext {
         match (self.f64_path, self.scaled, self.detect) {
             (true, _, false) => "f64",
             (true, _, true) => "f64 + Σ",
-            (false, true, false) => "f64 skaliert",
-            (false, true, true) => "f64 skaliert + Σ",
+            (false, true, false) => fz_i18n::tr("f64 skaliert"),
+            (false, true, true) => fz_i18n::tr("f64 skaliert + Σ"),
             (false, false, false) => "floatexp",
             (false, false, true) => "floatexp + Σ",
         }

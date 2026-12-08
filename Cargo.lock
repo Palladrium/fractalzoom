@@ -1194,6 +1194,7 @@ dependencies = [
  "fz-core",
  "fz-engine",
  "fz-gpu",
+ "fz-i18n",
  "fz-video",
  "log",
  "png",
@@ -1210,6 +1211,7 @@ name = "fz-color"
 version = "2.0.0"
 dependencies = [
  "fz-core",
+ "fz-i18n",
  "png",
  "rayon",
  "serde",
@@ -1223,6 +1225,7 @@ dependencies = [
  "bytemuck",
  "dashu-base",
  "dashu-int",
+ "fz-i18n",
  "fz-num",
  "png",
  "rayon",
@@ -1238,6 +1241,7 @@ dependencies = [
  "fz-color",
  "fz-core",
  "fz-gpu",
+ "fz-i18n",
  "fz-num",
  "log",
  "parking_lot",
@@ -1257,12 +1261,21 @@ dependencies = [
  "dashu-int",
  "fz-color",
  "fz-core",
+ "fz-i18n",
  "log",
  "parking_lot",
  "png",
  "pollster",
  "serde_json",
  "wgpu",
+]
+
+[[package]]
+name = "fz-i18n"
+version = "2.0.0"
+dependencies = [
+ "serde_json",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1284,6 +1297,7 @@ dependencies = [
  "fz-core",
  "fz-engine",
  "fz-gpu",
+ "fz-i18n",
  "log",
  "parking_lot",
  "png",

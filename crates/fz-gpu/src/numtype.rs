@@ -85,16 +85,17 @@ impl NumType {
         NumType::ALL.into_iter().find(|t| t.key().eq_ignore_ascii_case(key.trim()))
     }
 
-    /// Anzeigename für die Statuszeile.
+    /// Anzeigename für die Statuszeile (deutscher Schlüssel; anzeigen mit `fz_i18n::tr`).
     pub fn name_de(self) -> &'static str {
+        use fz_i18n::n_;
         match self {
             NumType::F32 => "f32",
-            NumType::F32r => "f32 skaliert",
-            NumType::F32rBla => "f32 + Sprünge",
+            NumType::F32r => n_("f32 skaliert"),
+            NumType::F32rBla => n_("f32 + Sprünge"),
             NumType::Fexp => "floatexp",
-            NumType::FexpBla => "floatexp + Sprünge",
-            NumType::Dfexp => "Double-Float",
-            NumType::DfexpBla => "Double-Float + Sprünge",
+            NumType::FexpBla => n_("floatexp + Sprünge"),
+            NumType::Dfexp => n_("Double-Float"),
+            NumType::DfexpBla => n_("Double-Float + Sprünge"),
         }
     }
 

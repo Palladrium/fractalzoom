@@ -25,6 +25,7 @@ use fz_color::presets::SplitMix;
 use fz_core::Location;
 use fz_core::navigate::TargetKind;
 use fz_engine::{NavEvent, NavHandle, TargetRequest};
+use fz_i18n::{tr, trc, trf};
 
 use super::metrics;
 use crate::app::App;
@@ -180,7 +181,7 @@ impl Autopilot {
             blocked: Vec::new(),
             adventure: 0.4,
             steps: 0,
-            message: "Startet …".into(),
+            message: tr("Startet …").into(),
             no_gain: 0,
             best_recent: 0.0,
             rng: SplitMix::new(seed ^ 0xA070_9170),
@@ -220,7 +221,7 @@ impl App {
         self.discover.gallery.open = false;
         let seed = self.frame_no.wrapping_mul(0x2545_F491) ^ self.started.elapsed().as_nanos() as u64;
         self.discover.autopilot = Some(Autopilot::new(self.loc.clone(), seed));
-        self.toasts.info("Autopilot: Fractalzoom fliegt selbst zu spannenden Stellen. ♥ lenkt, Zurück verwirft, Esc beendet.");
+        self.toasts.info(tr("Autopilot: Fractalzoom fliegt selbst zu spannenden Stellen. ♥ lenkt, Zurück verwirft, Esc beendet."));
     }
 
     /// Autopilot beenden; der Flug bleibt als „letzter Flug“ (für „Als Video speichern“).
@@ -231,9 +232,13 @@ impl App {
             let n = ap.flight.stations.len();
             let dec = ap.flight.depth_dec();
             self.discover.last_flight = Some(ap.flight);
-            self.toasts.info(format!(
-                "Autopilot beendet: {n} Stationen, {:.0} Zehnerpotenzen tief. „Als Video speichern“ macht daraus ein Zoomvideo.",
-                dec.max(0.0)
+            let stations = if n == 1 { tr("1 Station").to_string() } else { trf!("{} Stationen", n) };
+            let powers = dec.max(0.0).round() as u64;
+            let depth = if powers == 1 { tr("1 Zehnerpotenz tief").to_string() } else { trf!("{} Zehnerpotenzen tief", powers) };
+            self.toasts.info(trf!(
+                "Autopilot beendet: {}, {}. „Als Video speichern“ macht daraus ein Zoomvideo.",
+                stations,
+                depth
             ));
         }
     }
@@ -247,9 +252,9 @@ impl App {
                 ap.expected = loc;
                 ap.phase = Phase::Settle { revisit: false };
                 ap.no_gain = 0;
-                ap.message = "weiter".into();
+                ap.message = tr("weiter").into();
             } else {
-                ap.message = "pausiert".into();
+                ap.message = tr("pausiert").into();
             }
         }
     }
@@ -265,7 +270,7 @@ impl App {
         if ap.liked.len() > 8 {
             ap.liked.remove(0);
         }
-        self.toasts.success("Gefällt mir: Der Autopilot sucht jetzt mehr Stellen wie diese. (Speichern: Strg+B)");
+        self.toasts.success(tr("Gefällt mir: Der Autopilot sucht jetzt mehr Stellen wie diese. (Speichern: Strg+B)"));
     }
 
     /// „Zurück“: zur vorigen Station, dieses Ziel sperren.
@@ -274,7 +279,7 @@ impl App {
         let Some(ap) = self.discover.autopilot.as_mut() else { return };
         let n = ap.flight.stations.len();
         if n < 2 {
-            self.toasts.info("Noch keine vorige Station.");
+            self.toasts.info(tr("Noch keine vorige Station."));
             return;
         }
         let cur = ap.flight.stations.pop().expect("n ≥ 2");
@@ -284,7 +289,7 @@ impl App {
         ap.best_recent = prev.score;
         ap.phase = Phase::Settle { revisit: true };
         ap.paused = false;
-        ap.message = "zurück – anderes Ziel".into();
+        ap.message = tr("zurück – anderes Ziel").into();
         let _ = h;
         self.ap_fly_jump(prev.loc);
     }
@@ -310,12 +315,12 @@ impl App {
     pub fn flight_to_video(&mut self) {
         let flight = self.discover.autopilot.as_ref().map(|a| a.flight.clone()).or_else(|| self.discover.last_flight.clone());
         let Some(f) = flight.filter(|f| !f.stations.is_empty()) else {
-            self.toasts.info("Es gibt noch keinen Autopilot-Flug. Starte ihn mit A.");
+            self.toasts.info(tr("Es gibt noch keinen Autopilot-Flug. Starte ihn mit A."));
             return;
         };
         if let Some(ap) = self.discover.autopilot.as_mut() {
             ap.paused = true;
-            ap.message = "pausiert (Video)".into();
+            ap.message = tr("pausiert (Video)").into();
         }
         let [_, h] = self.explore_size();
         let end = f.end().clone();
@@ -330,7 +335,7 @@ impl App {
         self.video.opts.start = crate::video::StartChoice::Custom;
         self.video.opts.start_zoom_log10 = (start * 10.0).floor() / 10.0;
         self.open_video_dialog();
-        self.toasts.info(format!(
+        self.toasts.info(trf!(
             "Der letzte Flug als Zoomvideo: von Zoom {} bis zu seinem Ende. Länge und Größe einstellen, dann erstellen.",
             theme::zoom_label(self.video.opts.start_zoom_log10)
         ));
@@ -352,7 +357,7 @@ impl App {
         let moved = !same_spot(&self.loc, &ap.expected, h);
         if moved {
             ap.paused = true;
-            ap.message = "pausiert – du hast selbst bewegt (Weiter: ▶)".into();
+            ap.message = tr("pausiert – du hast selbst bewegt (Weiter: ▶)").into();
             if let Phase::Planning { .. } = ap.phase {
                 ap.phase = Phase::Settle { revisit: false };
             }
@@ -389,16 +394,16 @@ impl App {
             Next::Planned(res, fb) => {
                 let cur = self.loc.clone();
                 let (to, label) = match res {
-                    Some(NavEvent::Minibrot(t)) => self.ap_struct_choice(&t, &cur).unwrap_or((fb, "Hinein".into())),
+                    Some(NavEvent::Minibrot(t)) => self.ap_struct_choice(&t, &cur).unwrap_or((fb, tr("Hinein").into())),
                     Some(NavEvent::Spiral(t)) => {
                         let ap = self.discover.autopilot.as_mut().expect("Autopilot");
                         let mut l = t.location.clone();
                         l.zoom_log2 += ap.rng.range(1.0, 5.0) as f64;
                         let max_z = fz_core::navigate::zoom_log2_for_half_height(-(t.point.frac_bits as f64) + 40.0);
                         l.zoom_log2 = l.zoom_log2.min(max_z);
-                        (l, "Spirale".to_string())
+                        (l, tr("Spirale").to_string())
                     }
-                    _ => (fb, "Hinein".into()),
+                    _ => (fb, tr("Hinein").into()),
                 };
                 self.ap_begin_flight(to, label);
             }
@@ -448,13 +453,13 @@ impl App {
         let n = ap.flight.stations.len();
         if n > 1 && (empty || precision || ap.no_gain >= NO_GAIN_LIMIT) {
             let why = if precision {
-                "Genauigkeitsgrenze"
+                tr("Genauigkeitsgrenze")
             } else if m.interior > 0.9 {
-                "fast nur Innenfläche"
+                tr("fast nur Innenfläche")
             } else if empty {
-                "leer oder Rauschen"
+                tr("leer oder Rauschen")
             } else {
-                "drei Schritte ohne Gewinn"
+                tr("drei Schritte ohne Gewinn")
             };
             // bester Ort der letzten fünf Stationen (ohne die jetzige)
             let lo = n.saturating_sub(6);
@@ -470,7 +475,7 @@ impl App {
             ap.no_gain = 0;
             ap.best_recent = target.score;
             ap.phase = Phase::Settle { revisit: true };
-            ap.message = format!("zurück ({why})");
+            ap.message = trf!("zurück ({})", why);
             self.ap_fly_jump(target.loc);
             return;
         }
@@ -505,7 +510,7 @@ impl App {
             // nichts Spannendes: zurück, falls möglich
             ap.no_gain = NO_GAIN_LIMIT;
             ap.phase = Phase::Settle { revisit: true };
-            ap.message = "hier ist nichts – zurück".into();
+            ap.message = tr("hier ist nichts – zurück").into();
             if n > 1 {
                 let target = ap.flight.stations[n - 2].clone();
                 let cur = ap.flight.stations.pop().expect("n > 1");
@@ -513,7 +518,7 @@ impl App {
                 self.ap_fly_jump(target.loc);
             } else {
                 ap.paused = true;
-                ap.message = "hier gibt es nichts zu entdecken – zoome heraus oder wähle eine andere Stelle".into();
+                ap.message = tr("hier gibt es nichts zu entdecken – zoome heraus oder wähle eine andere Stelle").into();
             }
             return;
         }
@@ -536,7 +541,7 @@ impl App {
                 c.center_on_pixel(x * w as f64 / sw, y * h as f64 / sh, w, h);
                 c.zoom_log2 += (0.3 * sh / ext.max(1.0)).clamp(2.0, 64.0).log2();
                 if !near_blocked(&ap.blocked, &c) {
-                    self.ap_begin_flight(c, "Zur Insel".into());
+                    self.ap_begin_flight(c, tr("Zur Insel").into());
                     return;
                 }
             }
@@ -549,11 +554,11 @@ impl App {
             let req = if spiral { TargetRequest::SpiralAt { x, y } } else { TargetRequest::MinibrotAt { x, y, radius_frac: 0.06 } };
             let handle = self.engine().find_target(loc.clone(), w, h, req);
             let ap = self.discover.autopilot.as_mut().expect("Autopilot");
-            ap.message = if spiral { "sucht ein Spiralzentrum".into() } else { "sucht eine Form".into() };
+            ap.message = if spiral { tr("sucht ein Spiralzentrum").into() } else { tr("sucht eine Form").into() };
             ap.phase = Phase::Planning { handle, spiral, started: Instant::now(), fallback: zoom_target };
             return;
         }
-        self.ap_begin_flight(zoom_target, format!("Hinein ×{factor:.0}"));
+        self.ap_begin_flight(zoom_target, trf!("Hinein ×{}", fz_i18n::dec(factor, 0)));
     }
 
     /// Ziel zu einem gefundenen Minibrot: Julia-Form, Formstufe oder Minibrot (nicht zu tief).
@@ -598,7 +603,7 @@ impl App {
         if fz_engine::reference_estimate_seconds(&to, h) > MAX_REF_SECONDS {
             ap.blocked.push(to);
             ap.phase = Phase::Settle { revisit: true };
-            ap.message = "Ziel wäre sehr teuer – anderes Ziel".into();
+            ap.message = tr("Ziel wäre sehr teuer – anderes Ziel").into();
             return;
         }
         let dz = (to.zoom_log2 - from.zoom_log2).abs();
@@ -665,7 +670,7 @@ impl App {
                     .show(ui, |ui| {
                         ui.horizontal(|ui| {
                             ui.label(RichText::new(icon::AIRPLANE_IN_FLIGHT).size(20.0).color(p.accent));
-                            ui.label(RichText::new("Autopilot").strong());
+                            ui.label(RichText::new(tr("Autopilot")).strong());
                             ui.label(
                                 RichText::new(format!(
                                     "Station {steps} · Zoom {} · {msg}",
@@ -675,39 +680,46 @@ impl App {
                             );
                         });
                         ui.horizontal(|ui| {
-                            let like_txt = if liked > 0 { format!("{}  Gefällt mir ({liked})", icon::HEART) } else { format!("{}  Gefällt mir", icon::HEART) };
-                            if theme::button(ui, like_txt).on_hover_text("Diese Stelle gefällt mir – der Autopilot sucht mehr Stellen wie diese (L)").clicked() {
+                            let like_txt = if liked > 0 {
+                                format!("{}  {} ({liked})", icon::HEART, tr("Gefällt mir"))
+                            } else {
+                                format!("{}  {}", icon::HEART, tr("Gefällt mir"))
+                            };
+                            if theme::button(ui, like_txt).on_hover_text(tr("Diese Stelle gefällt mir – der Autopilot sucht mehr Stellen wie diese (L)")).clicked() {
                                 like = true;
                             }
-                            if theme::button(ui, format!("{}  Zurück", icon::ARROW_BEND_UP_LEFT))
-                                .on_hover_text("Nicht hierhin: zurück zur vorigen Station, dieses Ziel meiden (Rücktaste)")
+                            if theme::button(ui, format!("{}  {}", icon::ARROW_BEND_UP_LEFT, tr("Zurück")))
+                                .on_hover_text(tr("Nicht hierhin: zurück zur vorigen Station, dieses Ziel meiden (Rücktaste)"))
                                 .clicked()
                             {
                                 back = true;
                             }
                             let (glyph, text, tip) = if paused {
-                                (icon::PLAY, "Weiter", "Weiterfliegen ab der jetzigen Ansicht (Leertaste)")
+                                (icon::PLAY, trc("autopilot", "Weiter"), tr("Weiterfliegen ab der jetzigen Ansicht (Leertaste)"))
                             } else {
-                                (icon::PAUSE, "Pause", "Anhalten – in Ruhe ansehen (Leertaste)")
+                                (icon::PAUSE, tr("Pause"), tr("Anhalten – in Ruhe ansehen (Leertaste)"))
                             };
                             if theme::button(ui, format!("{glyph}  {text}")).on_hover_text(tip).clicked() {
                                 pause = Some(!paused);
                             }
-                            if theme::button(ui, format!("{}  Als Video speichern", icon::FILM_STRIP))
-                                .on_hover_text("Den bisherigen Flug als Zoomvideo: öffnet den Video-Dialog mit Start und Ende des Flugs")
+                            if theme::button(ui, format!("{}  {}", icon::FILM_STRIP, tr("Als Video speichern")))
+                                .on_hover_text(tr("Den bisherigen Flug als Zoomvideo: öffnet den Video-Dialog mit Start und Ende des Flugs"))
                                 .clicked()
                             {
                                 video = true;
                             }
-                            if theme::button(ui, format!("{}  Beenden", icon::STOP)).on_hover_text("Autopilot beenden (Esc, A)").clicked() {
+                            if theme::button(ui, format!("{}  {}", icon::STOP, trc("anhalten", "Beenden")))
+                                .on_hover_text(tr("Autopilot beenden (Esc, A)"))
+                                .clicked()
+                            {
                                 stop = true;
                             }
                         });
                         ui.horizontal(|ui| {
-                            ui.label(RichText::new("ruhig").size(12.0).color(p.text_weak));
+                            ui.label(RichText::new(tr("ruhig")).size(12.0).color(p.text_weak));
                             ui.add(egui::Slider::new(&mut adventure, 0.0..=1.0).show_value(false))
-                                .on_hover_text("Ruhig: kleine Schritte zu den besten Stellen. Abenteuerlich: größere Schritte, mehr Zufall, öfter Formen und Spiralen.");
-                            ui.label(RichText::new("abenteuerlich").size(12.0).color(p.text_weak));
+                                .on_hover_text(tr("Ruhig: kleine Schritte zu den besten Stellen. Abenteuerlich: größere Schritte, mehr Zufall, öfter Formen und Spiralen."));
+                            ui.label(RichText::new(tr("abenteuerlich")).size(12.0).color(p.text_weak));
                         });
                     });
             });

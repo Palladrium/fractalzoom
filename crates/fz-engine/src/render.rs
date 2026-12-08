@@ -19,6 +19,7 @@ use fz_core::render::{SierpinskiContext, TwoContext, TwoOptions, sierpinski_tile
 // P4-C4: Lyapunov (K9), Pol-Mandelbrot, Magnet-Potenz, Newton-Hybrid
 use fz_core::render::{C4Context, c4_tile};
 use fz_gpu::{FrameJob, GpuError, GpuRenderer, NumType};
+use fz_i18n::{tr, trf};
 
 /// Ab so vielen Iterationen je Pixel nutzt die CPU BLA (K5, Abschnitt 3.3).
 const CPU_BLA_MIN_ITERS: f64 = 3000.0;
@@ -297,11 +298,11 @@ impl Unit {
         match self {
             Unit::Gpu(u) => match r {
                 Some(r) => r.read_raw(&u.job),
-                None => Err(GpuError::DeviceLost("GPU nicht verfügbar".into())),
+                None => Err(GpuError::DeviceLost(tr("GPU nicht verfügbar").into())),
             },
             Unit::Tiled(t) => match r {
                 Some(r) => t.assemble(r).cloned(),
-                None => Err(GpuError::DeviceLost("GPU nicht verfügbar".into())),
+                None => Err(GpuError::DeviceLost(tr("GPU nicht verfügbar").into())),
             },
             Unit::Cpu(u) => Ok(u.out.clone()),
         }
@@ -449,7 +450,7 @@ impl CpuUnit {
                     NumberMode::Mixed => "floatexp",
                 };
                 if ctx.uses_bla() {
-                    format!("{base} + Sprünge")
+                    trf!("{} + Sprünge", base)
                 } else {
                     base.to_string()
                 }
@@ -684,7 +685,7 @@ impl crate::worker::Worker {
             want_de: spec.want_de,
         };
         if spec.path == Path::Deep && (spec.entry.is_none() || spec.deep.is_none()) {
-            return Err("Deep-Weg ohne Referenz".into());
+            return Err(tr("Deep-Weg ohne Referenz").into());
         }
         // P4-C4: gedrehte Betragsformeln (φ ≠ 0) rechnen tief nur auf der CPU (eigener Referenzsatz)
         let gpu_deep_ok = spec.deep.is_some_and(|d| fz_gpu::supports_deep_plan(&d.plan)) && !fz_core::rotfold::active(loc);
@@ -818,7 +819,7 @@ impl crate::worker::Worker {
                                 let t = TiledGpu::new(units, bands, w, h);
                                 let number_type = t
                                     .ty()
-                                    .map_or("f32".to_string(), |t| t.name_de().to_string())
+                                    .map_or("f32".to_string(), |t| tr(t.name_de()).to_string())
                                     + spec.deep.map_or("", |d| d.label());
                                 return Ok(MakeResult::Made(Made {
                                     unit: Unit::Tiled(t),
@@ -839,7 +840,7 @@ impl crate::worker::Worker {
                             Ok(job) => {
                                 let ty = job.number_type();
                                 let number_type = ty
-                                    .map_or("f32".to_string(), |t| t.name_de().to_string())
+                                    .map_or("f32".to_string(), |t| tr(t.name_de()).to_string())
                                     + spec.deep.map_or("", |d| d.label());
                                 return Ok(MakeResult::Made(Made {
                                     unit: Unit::Gpu(GpuUnit::new(job, ty)),
@@ -862,10 +863,10 @@ impl crate::worker::Worker {
                         return Ok(MakeResult::WaitKernel(key));
                     }
                     pending = Some(key);
-                    note = Some("GPU-Kernel wird übersetzt, vorerst CPU".to_string());
+                    note = Some(tr("GPU-Kernel wird übersetzt, vorerst CPU").to_string());
                 }
                 KState::Failed(e) => {
-                    note = Some(format!("GPU-Kernel nicht verfügbar: {e}"));
+                    note = Some(trf!("GPU-Kernel nicht verfügbar: {}", e));
                 }
             }
         }
@@ -991,7 +992,7 @@ impl crate::worker::Worker {
         };
         let mut number_type = u.number_type() + spec.deep.map_or("", |d| d.label());
         if spec.path == Path::Standard && !std_f64_ok(loc, h) {
-            number_type.push_str(" (Grenze)");
+            number_type.push_str(tr(" (Grenze)"));
         }
         Ok(MakeResult::Made(Made {
             unit: Unit::Cpu(u),

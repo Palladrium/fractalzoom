@@ -15,6 +15,7 @@ use std::path::Path;
 
 use fz_color::Coloring;
 use fz_core::{Location, LocationDto};
+use fz_i18n::{tr, trf};
 use serde::{Deserialize, Serialize};
 
 pub const FORMAT: &str = "fractalzoom-ort";
@@ -40,7 +41,7 @@ pub fn parse(text: &str) -> Result<(Location, Option<Coloring>), String> {
 pub fn parse_with_note(text: &str) -> Result<(Location, Option<Coloring>, Option<String>), String> {
     let text = text.trim().trim_start_matches('\u{feff}');
     if text.is_empty() {
-        return Err("Kein Text".into());
+        return Err(tr("Kein Text").into());
     }
     if looks_like_kfr(text) {
         let (loc, note) = parse_kfr(text)?;
@@ -107,9 +108,9 @@ pub fn kfr_zoom_log2(s: &str) -> Option<f64> {
 pub fn parse_kfr(text: &str) -> Result<(Location, String), String> {
     let pairs = kfr_pairs(text);
     let get = |k: &str| pairs.iter().find(|(kk, _)| kk == k).map(|(_, v)| v.as_str());
-    let re = get("re").ok_or("KF-Ort ohne „Re“")?;
-    let im = get("im").ok_or("KF-Ort ohne „Im“")?;
-    let zoom = get("zoom").and_then(kfr_zoom_log2).ok_or("KF-Ort: „Zoom“ ist keine Zahl")?;
+    let re = get("re").ok_or_else(|| tr("KF-Ort ohne „Re“"))?;
+    let im = get("im").ok_or_else(|| tr("KF-Ort ohne „Im“"))?;
+    let zoom = get("zoom").and_then(kfr_zoom_log2).ok_or_else(|| tr("KF-Ort: „Zoom“ ist keine Zahl"))?;
     let ftype = get("fractaltype").and_then(|v| v.parse::<i64>().ok()).unwrap_or(0);
     let power = get("power").and_then(|v| v.parse::<i64>().ok()).unwrap_or(2);
     let mut notes = Vec::new();
@@ -122,7 +123,7 @@ pub fn parse_kfr(text: &str) -> Result<(Location, String), String> {
         (1, 3) => (F::BurningShip3, true),
         (1, _) => (F::BurningShip, true),
         _ => {
-            notes.push(format!("Fraktaltyp {ftype} (Potenz {power}) aus KF ist unbekannt – als Mandelbrot geöffnet"));
+            notes.push(trf!("Fraktaltyp {} (Potenz {}) aus KF ist unbekannt – als Mandelbrot geöffnet", ftype, power));
             (F::Mandelbrot, false)
         }
     };
@@ -134,7 +135,7 @@ pub fn parse_kfr(text: &str) -> Result<(Location, String), String> {
     } else {
         im.to_string()
     };
-    let mut loc = Location::from_decimal(formula, re, &im_s, zoom).map_err(|e| format!("KF-Ort nicht lesbar: {e}"))?;
+    let mut loc = Location::from_decimal(formula, re, &im_s, zoom).map_err(|e| trf!("KF-Ort nicht lesbar: {}", e))?;
     if let Some(n) = get("iterations").and_then(|v| v.parse::<f64>().ok()).filter(|n| n.is_finite() && *n >= 1.0) {
         loc.max_iter = (n as u64).clamp(16, 1_000_000_000);
     }
@@ -142,11 +143,11 @@ pub fn parse_kfr(text: &str) -> Result<(Location, String), String> {
         .iter()
         .any(|k| get(k).and_then(|v| v.split([',', ' ']).next()?.trim().parse::<f64>().ok()).is_some_and(|x| x.abs() > 1e-9));
     if skewed {
-        notes.push("Drehung und Scherung aus KF werden nicht übernommen".into());
+        notes.push(tr("Drehung und Scherung aus KF werden nicht übernommen").into());
     }
-    let mut note = format!(
+    let mut note = trf!(
         "Ort aus Kalles Fraktaler übernommen ({}, Zoom {}, {} Iterationen)",
-        formula.info().name,
+        tr(formula.info().name),
         crate::theme::zoom_label(loc.zoom_log10()),
         crate::theme::thousands(loc.max_iter)
     );
@@ -162,19 +163,19 @@ pub fn parse_kfr(text: &str) -> Result<(Location, String), String> {
 fn json_error_de(e: &serde_json::Error) -> &'static str {
     use serde_json::error::Category;
     match e.classify() {
-        Category::Eof => "Kein Fractalzoom-Ort: Der Inhalt ist unvollständig.",
-        Category::Syntax => "Kein Fractalzoom-Ort: Der Inhalt hat nicht das erwartete Format.",
-        Category::Data => "Kein Fractalzoom-Ort: Angaben fehlen oder sind ungültig (z. B. unbekanntes Fraktal).",
-        Category::Io => "Kein Fractalzoom-Ort: Der Inhalt konnte nicht gelesen werden.",
+        Category::Eof => tr("Kein Fractalzoom-Ort: Der Inhalt ist unvollständig."),
+        Category::Syntax => tr("Kein Fractalzoom-Ort: Der Inhalt hat nicht das erwartete Format."),
+        Category::Data => tr("Kein Fractalzoom-Ort: Angaben fehlen oder sind ungültig (z. B. unbekanntes Fraktal)."),
+        Category::Io => tr("Kein Fractalzoom-Ort: Der Inhalt konnte nicht gelesen werden."),
     }
 }
 
 /// Laienverständliche Meldung zu einem Dateifehler.
 fn io_error_de(e: &std::io::Error) -> String {
     match e.kind() {
-        std::io::ErrorKind::NotFound => "Die Datei wurde nicht gefunden.".into(),
-        std::io::ErrorKind::PermissionDenied => "Kein Zugriff auf die Datei.".into(),
-        _ => format!("Die Datei ist nicht lesbar ({e})."),
+        std::io::ErrorKind::NotFound => tr("Die Datei wurde nicht gefunden.").into(),
+        std::io::ErrorKind::PermissionDenied => tr("Kein Zugriff auf die Datei.").into(),
+        _ => trf!("Die Datei ist nicht lesbar ({}).", e),
     }
 }
 
@@ -194,7 +195,7 @@ pub fn to_text(loc: &Location, coloring: Option<&Coloring>) -> String {
 
 pub fn save(path: &Path, loc: &Location, coloring: &Coloring) -> Result<(), String> {
     crate::paths::atomic_write(path, to_text(loc, Some(coloring)).as_bytes())
-        .map_err(|e| format!("Speichern fehlgeschlagen: {e}"))
+        .map_err(|e| trf!("Speichern fehlgeschlagen: {}", e))
 }
 
 /// Lädt `.fzl` (oder JSON) bzw. die Metadaten eines mit Fractalzoom gespeicherten PNG.
@@ -207,7 +208,7 @@ pub fn load(path: &Path) -> Result<(Location, Option<Coloring>), String> {
 /// Wie [`load`], dazu ein Hinweis (KFR-Orte).
 pub fn load_with_note(path: &Path) -> Result<(Location, Option<Coloring>, Option<String>), String> {
     let name = path.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default();
-    load_inner(path).map_err(|e| format!("„{name}“: {e}"))
+    load_inner(path).map_err(|e| trf!("„{}“: {}", name, e))
 }
 
 fn load_inner(path: &Path) -> Result<(Location, Option<Coloring>, Option<String>), String> {
@@ -215,9 +216,9 @@ fn load_inner(path: &Path) -> Result<(Location, Option<Coloring>, Option<String>
     let is_png = path.extension().is_some_and(|e| e.eq_ignore_ascii_case("png"));
     if is_png {
         let chunks = crate::pngio::read_text_chunks(path);
-        let loc = chunks.iter().find(|(k, _)| k == PNG_KEY_LOCATION).ok_or(
-            "Das Bild enthält keinen Fractalzoom-Ort. Nur mit Fractalzoom gespeicherte Bilder lassen sich öffnen.",
-        )?;
+        let loc = chunks.iter().find(|(k, _)| k == PNG_KEY_LOCATION).ok_or_else(|| {
+            tr("Das Bild enthält keinen Fractalzoom-Ort. Nur mit Fractalzoom gespeicherte Bilder lassen sich öffnen.")
+        })?;
         let (loc, _) = parse(&loc.1)?;
         let col = chunks
             .iter()
@@ -230,11 +231,11 @@ fn load_inner(path: &Path) -> Result<(Location, Option<Coloring>, Option<String>
         return Ok((loc, col, None));
     }
     if meta.len() > 50_000_000 {
-        return Err("Die Datei ist zu groß für eine Ortsdatei.".into());
+        return Err(tr("Die Datei ist zu groß für eine Ortsdatei.").into());
     }
     let bytes = std::fs::read(path).map_err(|e| io_error_de(&e))?;
     let text = String::from_utf8(bytes).map_err(|_| {
-        "Fractalzoom öffnet nur Ortsdateien (.fzl, .kfr) und mit Fractalzoom gespeicherte PNG-Bilder.".to_string()
+        tr("Fractalzoom öffnet nur Ortsdateien (.fzl, .kfr) und mit Fractalzoom gespeicherte PNG-Bilder.").to_string()
     })?;
     parse_with_note(&text)
 }

@@ -189,7 +189,7 @@ impl Worker {
         v.on_gpu = true;
         v.interior = interior;
         v.probe_done = true;
-        v.number_type = format!("{} · parallel zur Referenz", t.name_de());
+        v.number_type = fz_i18n::trf!("{} · parallel zur Referenz", fz_i18n::tr(t.name_de()));
         v.t_render.get_or_insert_with(Instant::now);
         v.unit_shown = false;
         let (backend, nt) = (self.backend_gpu(), v.number_type.clone());

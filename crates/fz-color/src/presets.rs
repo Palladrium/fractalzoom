@@ -2,9 +2,12 @@
 //!
 //! Alle Vorlagen sind für die **zyklische** Verwendung gedacht: Der letzte Farbpunkt läuft weich in den
 //! ersten über (siehe [`crate::Gradient`]), damit beim mehrfachen Durchlaufen keine Naht entsteht.
-//! Die Namen sind Anzeigenamen (deutsch).
+//! Die Namen sind deutsch und zugleich Schlüssel (gespeicherte Färbungen, Lesezeichen, Skripte,
+//! [`by_name`]); die Oberfläche übersetzt sie erst beim Anzeigen (`fz_i18n::tr`), ebenso Namen und
+//! Beschreibungen der Stile.
 
 use crate::{Bands, ColorStop, Coloring, Glow, Gradient, IterCycle, IterRule, Post, Relief, RuleKind, Transfer, oklab};
+use fz_i18n::n_;
 
 fn g(name: &str, stops: &[(f32, [u8; 3])]) -> Gradient {
     Gradient { name: name.to_string(), stops: stops.iter().map(|&(pos, color)| ColorStop { pos, color }).collect() }
@@ -13,7 +16,7 @@ fn g(name: &str, stops: &[(f32, [u8; 3])]) -> Gradient {
 /// Standardverlauf: Nachtblau – Weiß – Gold – Dunkelbraun.
 pub fn default_gradient() -> Gradient {
     g(
-        "Nachtgold",
+        n_("Nachtgold"),
         &[
             (0.0, [0, 7, 100]),
             (0.16, [32, 107, 203]),
@@ -29,7 +32,7 @@ pub fn all() -> Vec<Gradient> {
     vec![
         default_gradient(),
         g(
-            "Feuer",
+            n_("Feuer"),
             &[
                 (0.0, [8, 0, 0]),
                 (0.2, [128, 10, 4]),
@@ -41,7 +44,7 @@ pub fn all() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Eis",
+            n_("Eis"),
             &[
                 (0.0, [4, 12, 38]),
                 (0.22, [30, 72, 140]),
@@ -52,7 +55,7 @@ pub fn all() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Ozean",
+            n_("Ozean"),
             &[
                 (0.0, [2, 22, 42]),
                 (0.2, [0, 82, 112]),
@@ -64,7 +67,7 @@ pub fn all() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Sonnenuntergang",
+            n_("Sonnenuntergang"),
             &[
                 (0.0, [36, 10, 64]),
                 (0.18, [120, 24, 110]),
@@ -76,7 +79,7 @@ pub fn all() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Wald",
+            n_("Wald"),
             &[
                 (0.0, [8, 24, 12]),
                 (0.2, [32, 82, 34]),
@@ -88,7 +91,7 @@ pub fn all() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Neon",
+            n_("Neon"),
             &[
                 (0.0, [6, 0, 20]),
                 (0.15, [255, 0, 170]),
@@ -100,7 +103,7 @@ pub fn all() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Pastell",
+            n_("Pastell"),
             &[
                 (0.0, [250, 200, 214]),
                 (0.2, [214, 196, 246]),
@@ -109,9 +112,9 @@ pub fn all() -> Vec<Gradient> {
                 (0.8, [252, 226, 184]),
             ],
         ),
-        g("Graustufen", &[(0.0, [8, 8, 8]), (0.5, [246, 246, 246])]),
+        g(n_("Graustufen"), &[(0.0, [8, 8, 8]), (0.5, [246, 246, 246])]),
         g(
-            "Polarlicht",
+            n_("Polarlicht"),
             &[
                 (0.0, [4, 8, 28]),
                 (0.2, [12, 64, 90]),
@@ -123,7 +126,7 @@ pub fn all() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Lava",
+            n_("Lava"),
             &[
                 (0.0, [10, 4, 4]),
                 (0.3, [70, 10, 8]),
@@ -135,7 +138,7 @@ pub fn all() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Kupfer",
+            n_("Kupfer"),
             &[
                 (0.0, [24, 12, 8]),
                 (0.22, [110, 52, 26]),
@@ -146,7 +149,7 @@ pub fn all() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Regenbogen",
+            n_("Regenbogen"),
             &[
                 (0.0, [230, 40, 60]),
                 (0.16, [250, 150, 30]),
@@ -157,7 +160,7 @@ pub fn all() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Mitternacht",
+            n_("Mitternacht"),
             &[
                 (0.0, [0, 0, 8]),
                 (0.25, [16, 30, 110]),
@@ -168,7 +171,7 @@ pub fn all() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Wüste",
+            n_("Wüste"),
             &[
                 (0.0, [60, 26, 14]),
                 (0.2, [170, 80, 40]),
@@ -180,7 +183,7 @@ pub fn all() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Kirschblüte",
+            n_("Kirschblüte"),
             &[
                 (0.0, [255, 248, 246]),
                 (0.2, [250, 186, 206]),
@@ -191,7 +194,7 @@ pub fn all() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Gift",
+            n_("Gift"),
             &[
                 (0.0, [4, 12, 4]),
                 (0.22, [30, 80, 10]),
@@ -202,7 +205,7 @@ pub fn all() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Sepia",
+            n_("Sepia"),
             &[
                 (0.0, [28, 20, 14]),
                 (0.25, [100, 72, 46]),
@@ -212,7 +215,7 @@ pub fn all() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Galaxie",
+            n_("Galaxie"),
             &[
                 (0.0, [6, 2, 20]),
                 (0.2, [50, 16, 100]),
@@ -224,7 +227,7 @@ pub fn all() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Tropen",
+            n_("Tropen"),
             &[
                 (0.0, [0, 60, 70]),
                 (0.18, [0, 170, 150]),
@@ -246,7 +249,7 @@ pub fn by_name(name: &str) -> Option<Gradient> {
 pub fn v2_gradients() -> Vec<Gradient> {
     vec![
         g(
-            "Kupferblech",
+            n_("Kupferblech"),
             &[
                 (0.0, [22, 9, 5]),
                 (0.17, [96, 40, 20]),
@@ -258,7 +261,7 @@ pub fn v2_gradients() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Saphir",
+            n_("Saphir"),
             &[
                 (0.0, [2, 5, 26]),
                 (0.18, [8, 26, 104]),
@@ -270,11 +273,11 @@ pub fn v2_gradients() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Neonfaden",
+            n_("Neonfaden"),
             &[(0.0, [255, 36, 196]), (0.33, [36, 196, 255]), (0.66, [176, 255, 56])],
         ),
         g(
-            "Pastellkontur",
+            n_("Pastellkontur"),
             &[
                 (0.0, [250, 178, 150]),
                 (0.2, [140, 190, 250]),
@@ -284,7 +287,7 @@ pub fn v2_gradients() -> Vec<Gradient> {
             ],
         ),
         g(
-            "Glut",
+            n_("Glut"),
             &[
                 (0.0, [6, 2, 2]),
                 (0.25, [120, 16, 6]),
@@ -318,8 +321,8 @@ pub fn looks() -> Vec<Look> {
     vec![
         Look {
             key: "kupfer-relief",
-            name: "Kupfer-Relief",
-            description: "Getriebenes Kupfer: Relief mit Licht von links oben und metallischem Glanz.",
+            name: n_("Kupfer-Relief"),
+            description: n_("Getriebenes Kupfer: Relief mit Licht von links oben und metallischem Glanz."),
             coloring: Coloring {
                 gradient: v2g("Kupferblech"),
                 transfer: Transfer::Log,
@@ -331,8 +334,8 @@ pub fn looks() -> Vec<Look> {
         },
         Look {
             key: "saphir",
-            name: "Saphir",
-            description: "Tiefblau mit hellen Glanzlichtern, wie geschliffener Edelstein.",
+            name: n_("Saphir"),
+            description: n_("Tiefblau mit hellen Glanzlichtern, wie geschliffener Edelstein."),
             coloring: Coloring {
                 gradient: v2g("Saphir"),
                 transfer: Transfer::Histogram,
@@ -344,8 +347,8 @@ pub fn looks() -> Vec<Look> {
         },
         Look {
             key: "streifen-seide",
-            name: "Seidenstreifen",
-            description: "Feine Streifen um das Fraktal (Stripe Average), wie gefaltete Seide – auch in großer Tiefe.",
+            name: n_("Seidenstreifen"),
+            description: n_("Feine Streifen um das Fraktal (Stripe Average), wie gefaltete Seide – auch in großer Tiefe."),
             coloring: Coloring {
                 gradient: v2g("Saphir"),
                 transfer: Transfer::Log,
@@ -357,8 +360,8 @@ pub fn looks() -> Vec<Look> {
         },
         Look {
             key: "neon-filament",
-            name: "Neon-Filament",
-            description: "Leuchtende Fäden auf Schwarz: nur die Nähe zum Fraktal leuchtet.",
+            name: n_("Neon-Filament"),
+            description: n_("Leuchtende Fäden auf Schwarz: nur die Nähe zum Fraktal leuchtet."),
             coloring: Coloring {
                 gradient: v2g("Neonfaden"),
                 transfer: Transfer::Log,
@@ -370,8 +373,8 @@ pub fn looks() -> Vec<Look> {
         },
         Look {
             key: "konturbaender",
-            name: "Konturbänder",
-            description: "Harte Farbbänder mit schwarzen Trennlinien und leichtem Relief.",
+            name: n_("Konturbänder"),
+            description: n_("Harte Farbbänder mit schwarzen Trennlinien und leichtem Relief."),
             coloring: Coloring {
                 gradient: v2g("Pastellkontur"),
                 transfer: Transfer::Histogram,
@@ -383,8 +386,8 @@ pub fn looks() -> Vec<Look> {
         },
         Look {
             key: "hoehenlinien",
-            name: "Höhenlinien",
-            description: "Eine feine schwarze Linie bei jeder ganzen Iteration, wie auf einer Landkarte.",
+            name: n_("Höhenlinien"),
+            description: n_("Eine feine schwarze Linie bei jeder ganzen Iteration, wie auf einer Landkarte."),
             coloring: Coloring {
                 gradient: v2g("Glut"),
                 transfer: Transfer::Log,
@@ -396,8 +399,8 @@ pub fn looks() -> Vec<Look> {
         },
         Look {
             key: "schwarze-ringe",
-            name: "Schwarze Ringe",
-            description: "Exakter Iterationsmodus (48 Iterationen je Farbdurchlauf), jede 6. Iteration schwarz.",
+            name: n_("Schwarze Ringe"),
+            description: n_("Exakter Iterationsmodus (48 Iterationen je Farbdurchlauf), jede 6. Iteration schwarz."),
             coloring: Coloring {
                 gradient: v2g("Glut"),
                 cycle: IterCycle { enabled: true, period: 48.0, start: 0.0 },
@@ -468,7 +471,7 @@ pub fn random(seed: u64) -> Gradient {
         stops.push(ColorStop { pos: pos.clamp(0.0, 0.999), color: oklch_to_srgb8(l, c, h) });
     }
     stops.sort_by(|a, b| a.pos.total_cmp(&b.pos));
-    Gradient { name: "Zufall".to_string(), stops }
+    Gradient { name: n_("Zufall").to_string(), stops }
 }
 
 #[cfg(test)]
@@ -526,6 +529,22 @@ mod tests {
             assert_eq!(by_name(&g.name).unwrap(), g);
             assert!(all().iter().all(|a| a.name != g.name), "Name doppelt: {}", g.name);
         }
+    }
+
+    /// Alle Namen, die die Oberfläche mit `tr` anzeigt, haben einen englischen Eintrag
+    /// (`fz-i18n/src/en/colors.rs`).
+    #[test]
+    fn names_have_english() {
+        let mut names: Vec<String> = all().into_iter().chain(v2_gradients()).map(|g| g.name).collect();
+        names.push(random(1).name);
+        for l in looks() {
+            names.push(l.name.to_string());
+            names.push(l.description.to_string());
+        }
+        names.extend(crate::RuleKind::ALL.iter().map(|k| k.name_de().to_string()));
+        names.extend(crate::Transfer::ALL.iter().map(|t| t.name_de().to_string()));
+        let missing: Vec<&String> = names.iter().filter(|n| fz_i18n::english(n).is_none()).collect();
+        assert!(missing.is_empty(), "ohne englischen Text: {missing:?}");
     }
 
     #[test]

@@ -15,6 +15,8 @@
 
 use std::sync::atomic::AtomicBool;
 
+use fz_i18n::{tr, trf};
+
 use crate::formula::FormulaId;
 use crate::frame::{Cancelled, FrameSpec, Progress, is_cancelled};
 use crate::hp::{self, RefPoint};
@@ -54,11 +56,11 @@ pub struct Feature {
 }
 
 impl Feature {
-    /// Kurzbeschreibung für Laien.
+    /// Kurzbeschreibung für Laien (in der Sprache der Oberfläche).
     pub fn title_de(&self) -> String {
         match self.kind {
-            FeatureKind::Minibrot => "Minibrot".into(),
-            FeatureKind::Spiral => "Spiralzentrum".into(),
+            FeatureKind::Minibrot => tr("Minibrot").into(),
+            FeatureKind::Spiral => tr("Spiralzentrum").into(),
         }
     }
 }
@@ -172,7 +174,7 @@ pub fn find_features(
     let max_iter = opts.max_iter.max(1000);
 
     // ---- 1. Minibrots -------------------------------------------------------------------------
-    phase("Minibrots suchen");
+    phase(tr("Minibrots suchen"));
     let (gx, gy) = (opts.grid.0.max(1), opts.grid.1.max(1));
     let cell_hd = {
         let (cw, ch) = (w as f64 / gx as f64, h as f64 / gy as f64);
@@ -214,7 +216,7 @@ pub fn find_features(
         if minis.len() >= opts.max_minibrots {
             break;
         }
-        phase(&format!("Minibrot der Periode {} prüfen", thousands(*p)));
+        phase(&trf!("Minibrot der Periode {} prüfen", thousands(*p)));
         let est = nucleus::estimate_seconds(formula, *p as u64, bits) * 12.0;
         if est > opts.newton_budget_s && !minis.is_empty() {
             tick(2.0);
@@ -265,7 +267,7 @@ pub fn find_features(
 
     // ---- 2. Spiralen ------------------------------------------------------------------------
     if opts.spirals {
-        phase("Spiralen suchen");
+        phase(tr("Spiralen suchen"));
         // Mitte und Raster wie bei den Minibrots: Jede sichtbare Spirale hat eine Domäne, die eine Zelle
         // überdeckt. Je Messpunkt (Welle 2): die drei **frühesten** Domänen mit Newton-Abstand im Bild
         // (große Spiralen des äußeren Musters, `DomainScan::early`) und die zwei stärksten Minima
@@ -327,7 +329,7 @@ pub fn find_features(
                 continue;
             }
             newtons += 1;
-            phase(&format!("Spirale prüfen ({}/{})", newtons, opts.max_spiral_newtons));
+            phase(&trf!("Spirale prüfen ({}/{})", newtons, opts.max_spiral_newtons));
             let mopts = MisiOptions { bits, max_steps: 24, ..Default::default() };
             let m = match misiurewicz::newton(formula, pt, hh.preperiod, hh.period, &mopts, cancel, &|_| {}) {
                 Ok(m) => m,
@@ -473,17 +475,9 @@ pub fn spiral_periods(small: u32, partials: &[u32]) -> Vec<u32> {
     ps
 }
 
-/// Zahl mit Tausenderpunkten (Meldungen).
+/// Zahl mit Tausendertrennzeichen der Sprache (Meldungen).
 pub fn thousands(n: u32) -> String {
-    let s = n.to_string();
-    let mut out = String::new();
-    for (i, ch) in s.chars().enumerate() {
-        if i > 0 && (s.len() - i).is_multiple_of(3) {
-            out.push('.');
-        }
-        out.push(ch);
-    }
-    out
+    fz_i18n::thousands(n as u64)
 }
 
 /// Ort für ein Spiralzentrum: Mitte auf dem Punkt, Zoom wie angegeben.

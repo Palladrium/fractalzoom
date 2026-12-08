@@ -8,6 +8,7 @@
 use std::path::PathBuf;
 
 use eframe::egui::{self, Align2, Color32, CornerRadius, Margin, RichText, Stroke};
+use fz_i18n::{tr, trc, trf};
 use fz_video::{OutputKind, VideoPhase, VideoProgress};
 
 use crate::app::{App, Dialog};
@@ -74,21 +75,21 @@ impl TaskBoard {
 /// Text zu einem laufenden Video: (Phase, Prozenttext).
 pub fn video_phase_text(p: &VideoProgress) -> String {
     match p.phase {
-        VideoPhase::Starting => "Vorbereitung".to_string(),
+        VideoPhase::Starting => tr("Vorbereitung").to_string(),
         VideoPhase::Colors => {
-            format!("Farbvorschau {}/{}", theme::thousands(p.prepass_done as u64), theme::thousands(p.keyframes_total as u64))
+            trf!("Farbvorschau {}/{}", theme::thousands(p.prepass_done as u64), theme::thousands(p.keyframes_total as u64))
         }
-        VideoPhase::Rendering => format!(
+        VideoPhase::Rendering => trf!(
             "Schlüsselbild {}/{} · Videobild {}/{}",
             theme::thousands((p.keyframes_done + 1).min(p.keyframes_total) as u64),
             theme::thousands(p.keyframes_total as u64),
             theme::thousands(p.frames_done as u64),
             theme::thousands(p.frames_total as u64)
         ),
-        VideoPhase::Finishing => "Video abschließen".to_string(),
-        VideoPhase::Done => "Fertig".to_string(),
-        VideoPhase::Failed => "Fehler".to_string(),
-        VideoPhase::Cancelled => "Abgebrochen".to_string(),
+        VideoPhase::Finishing => tr("Video abschließen").to_string(),
+        VideoPhase::Done => tr("Fertig").to_string(),
+        VideoPhase::Failed => tr("Fehler").to_string(),
+        VideoPhase::Cancelled => tr("Abgebrochen").to_string(),
     }
 }
 
@@ -96,7 +97,7 @@ pub fn video_phase_text(p: &VideoProgress) -> String {
 fn eta_text(eta_s: Option<f64>) -> String {
     eta_s
         .filter(|s| s.is_finite() && *s >= 0.0)
-        .map(|s| format!(" · noch ca. {}", theme::duration_text(s * 1000.0)))
+        .map(|s| trf!(" · noch ca. {}", theme::duration_text(s * 1000.0)))
         .unwrap_or_default()
 }
 
@@ -130,7 +131,7 @@ impl App {
             let unknown = matches!(p.phase, VideoPhase::Starting | VideoPhase::Finishing);
             v.push(RunningView {
                 kind: TaskKind::Video,
-                title: if job.settings.reverse { "Zoomvideo (heraus)".into() } else { "Zoomvideo".into() },
+                title: if job.settings.reverse { tr("Zoomvideo (heraus)").into() } else { tr("Zoomvideo").into() },
                 subtitle: name,
                 fraction: p.fraction,
                 bar_text: format!("{:.0} %{}", p.fraction * 100.0, eta_text(p.eta_s)),
@@ -142,13 +143,13 @@ impl App {
         if let crate::export::Phase::Rendering(r) = &self.export.phase {
             let name = r.path.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default();
             let (text, phase) = if r.writing {
-                ("Datei wird geschrieben".to_string(), "Speichern".to_string())
+                (tr("Datei wird geschrieben").to_string(), trc("aufgabe", "Speichern").to_string())
             } else {
-                (format!("{:.0} %{}", r.progress * 100.0, eta_text(r.eta_s())), format!("{} × {} Bildpunkte", r.size[0], r.size[1]))
+                (format!("{:.0} %{}", r.progress * 100.0, eta_text(r.eta_s())), trf!("{} × {} Bildpunkte", r.size[0], r.size[1]))
             };
             v.push(RunningView {
                 kind: TaskKind::Image,
-                title: "Bild speichern".into(),
+                title: tr("Bild speichern").into(),
                 subtitle: name,
                 fraction: r.progress,
                 bar_text: text,
@@ -162,8 +163,8 @@ impl App {
             let eta = (s.progress > 0.03).then(|| el * (1.0 - s.progress as f64) / s.progress as f64);
             v.push(RunningView {
                 kind: TaskKind::Minibrot,
-                title: "Minibrot-Suche".into(),
-                subtitle: format!("nahe Zoom {}", theme::zoom_label(s.from_zoom_log10)),
+                title: tr("Minibrot-Suche").into(),
+                subtitle: trf!("nahe Zoom {}", theme::zoom_label(s.from_zoom_log10)),
                 fraction: s.progress,
                 bar_text: format!("{:.0} %{}", s.progress * 100.0, eta_text(eta)),
                 phase: s.phase_text(),
@@ -178,11 +179,11 @@ impl App {
             let eta = (s.progress > 0.05).then(|| el * (1.0 - s.progress as f64) / s.progress as f64);
             v.push(RunningView {
                 kind: TaskKind::Structure,
-                title: "Was ist hier?".into(),
-                subtitle: format!("{} gefunden", s.features.len()),
+                title: tr("Was ist hier?").into(),
+                subtitle: trf!("{} gefunden", s.features.len()),
                 fraction: s.progress,
                 bar_text: format!("{:.0} %{}", s.progress * 100.0, eta_text(eta)),
-                phase: if s.phase.is_empty() { "Suche startet".into() } else { s.phase.clone() },
+                phase: if s.phase.is_empty() { tr("Suche startet").into() } else { s.phase.clone() },
                 unknown: false,
                 details: false,
             });
@@ -191,9 +192,9 @@ impl App {
             let el = j.started.elapsed().as_secs_f64();
             let eta = (j.progress > 0.05).then(|| el * (1.0 - j.progress as f64) / j.progress as f64);
             let title = match j.purpose {
-                crate::discover::TargetPurpose::Double => "Form verdoppeln",
-                crate::discover::TargetPurpose::Spiral => "Spiralzentrum suchen",
-                crate::discover::TargetPurpose::Chooser => "Minibrot-Ziele",
+                crate::discover::TargetPurpose::Double => tr("Form verdoppeln"),
+                crate::discover::TargetPurpose::Spiral => tr("Spiralzentrum suchen"),
+                crate::discover::TargetPurpose::Chooser => tr("Minibrot-Ziele"),
             };
             v.push(RunningView {
                 kind: TaskKind::Target,
@@ -201,7 +202,7 @@ impl App {
                 subtitle: String::new(),
                 fraction: j.progress,
                 bar_text: format!("{:.0} %{}", j.progress * 100.0, eta_text(eta)),
-                phase: if j.phase.is_empty() { "Suche startet".into() } else { j.phase.clone() },
+                phase: if j.phase.is_empty() { tr("Suche startet").into() } else { j.phase.clone() },
                 unknown: false,
                 details: false,
             });
@@ -214,10 +215,10 @@ impl App {
             let left = (st.budget.seconds - st.elapsed_s).max(0.0);
             v.push(RunningView {
                 kind: TaskKind::Gallery,
-                title: "Vielfalt-Galerie".into(),
-                subtitle: format!("{n} Stellen gefunden"),
+                title: tr("Vielfalt-Galerie").into(),
+                subtitle: if n == 1 { tr("1 Stelle gefunden").into() } else { trf!("{} Stellen gefunden", n) },
                 fraction: st.fraction(),
-                bar_text: format!("{} von {} Bildern{}", st.evaluations, st.budget.evaluations, eta_text(Some(left))),
+                bar_text: trf!("{} von {} Bildern{}", st.evaluations, st.budget.evaluations, eta_text(Some(left))),
                 phase: st.phase.clone(),
                 unknown: false,
                 details: true,
@@ -270,7 +271,7 @@ impl App {
                             if t.details && theme::button(ui, format!("{}  Details", icon::INFO)).clicked() {
                                 click = Some(Click::Details(t.kind));
                             }
-                            if theme::button(ui, format!("{}  Abbrechen", icon::STOP)).clicked() {
+                            if theme::button(ui, format!("{}  {}", icon::STOP, tr("Abbrechen"))).clicked() {
                                 click = Some(Click::Cancel(t.kind));
                             }
                         });
@@ -283,7 +284,7 @@ impl App {
                             ui.label(RichText::new(icon::CHECK_CIRCLE).size(18.0).color(p.ok));
                             ui.label(RichText::new(&f.title).strong());
                             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                if theme::icon_button(ui, icon::X, "Schließen", true).clicked() {
+                                if theme::icon_button(ui, icon::X, tr("Schließen"), true).clicked() {
                                     click = Some(Click::Dismiss(f.id));
                                 }
                             });
@@ -296,10 +297,10 @@ impl App {
                         }
                         ui.horizontal(|ui| {
                             let glyph = if f.kind == TaskKind::Video && !f.path.is_dir() { icon::PLAY } else { icon::IMAGE };
-                            if theme::primary_button(ui, format!("{glyph}  Öffnen")).clicked() {
+                            if theme::primary_button(ui, format!("{glyph}  {}", tr("Öffnen"))).clicked() {
                                 click = Some(Click::Open(f.path.clone()));
                             }
-                            if theme::button(ui, format!("{}  Ordner zeigen", icon::FOLDER_OPEN)).clicked() {
+                            if theme::button(ui, format!("{}  {}", icon::FOLDER_OPEN, tr("Ordner zeigen"))).clicked() {
                                 click = Some(Click::Reveal(f.path.clone()));
                             }
                         });
@@ -341,8 +342,8 @@ impl App {
 
     /// Fertiges Video in die Liste der fertigen Aufträge.
     pub fn task_video_finished(&mut self, o: &fz_video::VideoOutput) {
-        let title = if o.kind == OutputKind::PngSequence { "PNG-Bildfolge fertig" } else { "Video fertig" };
-        let detail = format!(
+        let title = if o.kind == OutputKind::PngSequence { tr("PNG-Bildfolge fertig") } else { tr("Video fertig") };
+        let detail = trf!(
             "{} Bilder · {} · {}",
             theme::thousands(o.frames as u64),
             theme::duration_text(o.timings.total_s * 1000.0),
@@ -353,8 +354,8 @@ impl App {
 
     /// Gespeichertes Bild in die Liste der fertigen Aufträge.
     pub fn task_image_finished(&mut self, path: PathBuf, secs: f32) {
-        let detail = format!("gespeichert in {}", theme::duration_text(secs as f64 * 1000.0));
-        self.tasks.push_finished(TaskKind::Image, "Bild gespeichert".into(), path, detail);
+        let detail = trf!("gespeichert in {}", theme::duration_text(secs as f64 * 1000.0));
+        self.tasks.push_finished(TaskKind::Image, tr("Bild gespeichert").into(), path, detail);
     }
 }
 

@@ -1,0 +1,200 @@
+//! Englische Texte – Seitenleiste (Reiter Fraktale, Orte, Ansicht) und Bildfläche (Hinweise im Bild, Willkommenshinweis).
+//!
+//! Eintrag: (deutscher Schlüssel, englischer Text). Glossar: `docs/glossar-ui.md`.
+
+/// Texte für `tr`, `trf!` und `n_`.
+pub(crate) const T: &[(&str, &str)] = &[
+    // --- ui_side.rs: Reiter ---
+    ("Fraktale", "Fractals"),
+    ("Fraktalart wählen", "Choose fractal type"),
+    ("Farben", "Colours"),
+    ("Farbverlauf und Färbung", "Gradient and colouring"),
+    ("Meine Fundorte, Sehenswürdigkeiten, Koordinaten", "My places, landmarks, coordinates"),
+    ("Ansicht", "View"),
+    ("Auflösung, Iterationen, Drehung", "Resolution, iterations, rotation"),
+    // --- ui_side.rs: Fraktale ---
+    ("unendlich tief zoombar", "infinitely deep zoom"),
+    ("Dieses Fraktal kann beliebig weit vergrößert werden.", "This fractal can be magnified without limit."),
+    ("Julia-Modus", "Julia mode"),
+    (
+        "Zu jedem Punkt eines Fraktals gehört eine eigene „Julia-Menge“. Schalte um, um sie zu sehen (J).",
+        "Every point of a fractal has its own “Julia set”. Switch on to see it (J).",
+    ),
+    ("Ziehe an den Zahlen, um die Julia-Menge fließend zu verändern.", "Drag the numbers to change the Julia set smoothly."),
+    ("Zurück zur Übersicht", "Back to overview"),
+    (
+        "Julia-Modus verlassen und den Parameterpunkt im Fraktal zeigen",
+        "Leave Julia mode and show the parameter point in the fractal",
+    ),
+    (
+        "Tipp: Alt + Klick ins Bild zeigt die Julia-Menge zu genau diesem Punkt.",
+        "Tip: Alt + click in the image shows the Julia set for exactly that point.",
+    ),
+    ("Standardwerte", "Defaults"),
+    ("Form", "Shape"),
+    ("Folge", "Sequence"),
+    ("z. B. AABAB", "e.g. AABAB"),
+    (
+        "Aus A und B: Die Folge bestimmt, wie sich die beiden Raten abwechseln.",
+        "Made of A and B: the sequence sets how the two rates alternate.",
+    ),
+    // --- ui_side.rs: Orte ---
+    ("Diesen Ort merken", "Bookmark this place"),
+    (
+        "Speichert Ort, Iterationen, Julia-Parameter, Drehung, Formelregler und alle Farben unter „Meine Fundorte“ (Strg+B)",
+        "Saves location, iterations, Julia parameter, rotation, formula sliders and all colours to “My places” (Ctrl+B)",
+    ),
+    ("Realteil", "Real part"),
+    ("Imaginärteil", "Imaginary part"),
+    ("Iterationen", "Iterations"),
+    ("Julia zu c", "Julia for c"),
+    ("Kopieren", "Copy"),
+    ("Ort als Text in die Zwischenablage (Strg+C)", "Copy the location as text to the clipboard (Ctrl+C)"),
+    ("Einfügen", "Paste"),
+    ("Ort aus der Zwischenablage übernehmen (Strg+V)", "Take the location from the clipboard (Ctrl+V)"),
+    ("Speichern…", "Save…"),
+    ("Ort als Datei (.fzl) speichern (Strg+Umschalt+S)", "Save the location as a file (.fzl) (Ctrl+Shift+S)"),
+    ("Öffnen…", "Open…"),
+    (
+        "Ortsdatei (.fzl) oder mit Fractalzoom gespeichertes PNG öffnen (Strg+O)",
+        "Open a location file (.fzl) or a PNG saved with Fractalzoom (Ctrl+O)",
+    ),
+    ("Alle Fraktale", "All fractals"),
+    (
+        "Aus: nur Orte des aktuellen Fraktals. An: Orte aller Fraktale, nach Fraktal geordnet.",
+        "Off: only places of the current fractal. On: places of all fractals, grouped by fractal.",
+    ),
+    ("Gezeigt werden Orte von „{}“.", "Showing places of “{}”."),
+    ("Meine Fundorte ({})", "My places ({})"),
+    ("Meine Fundorte ({} von {})", "My places ({} of {})"),
+    (
+        "Noch keine eigenen Fundorte. Gefällt dir eine Stelle, klicke auf „Diesen Ort merken“.",
+        "No places of your own yet. If you like a spot, click “Bookmark this place”.",
+    ),
+    (
+        "Für dieses Fraktal hast du noch keinen Fundort gespeichert. „Alle Fraktale“ zeigt alle.",
+        "You haven't saved a place for this fractal yet. “All fractals” shows them all.",
+    ),
+    ("Sehenswürdigkeiten ({})", "Landmarks ({})"),
+    (
+        "Für dieses Fraktal gibt es noch keine Sehenswürdigkeiten. „Alle Fraktale“ zeigt alle.",
+        "There are no landmarks for this fractal yet. “All fractals” shows them all.",
+    ),
+    ("Berühmte Stellen zum Losstarten. Ein Klick fliegt hin.", "Famous spots to get you started. A click flies there."),
+    ("Quelle: {}", "Source: {}"),
+    ("Ort mit vollen Koordinaten in die Zwischenablage kopiert.", "Location copied to the clipboard with full coordinates."),
+    ("Fundort gelöscht.", "Place deleted."),
+    ("Hierhin springen", "Jump here"),
+    ("{} · Zoom {} · {} Iter.", "{} · Zoom {} · {} iter."),
+    ("Julia-Menge zu c = {}", "Julia set for c = {}"),
+    (
+        "Eine Julia-Menge gehört zu einem Punkt c des Fraktals: Jeder Punkt hat seine eigene. Sie ist kein Ausschnitt des Apfelmännchens, sondern ein eigenes Bild.",
+        "A Julia set belongs to a point c of the fractal: every point has its own. It is not a section of the Mandelbrot set but a picture of its own.",
+    ),
+    ("Realteil: {}\nImaginärteil: {}", "Real part: {}\nImaginary part: {}"),
+    ("c im {} zeigen", "Show c in {}"),
+    (
+        "Springt in die Übersicht des Fraktals und markiert den Punkt c, zu dem diese Julia-Menge gehört",
+        "Jumps to the overview of the fractal and marks the point c this Julia set belongs to",
+    ),
+    (
+        "Ort mit vollen Koordinaten kopieren (mit Strg+V wieder einfügen)",
+        "Copy the location with full coordinates (paste it again with Ctrl+V)",
+    ),
+    ("Fundort löschen", "Delete place"),
+    ("Umbenennen", "Rename"),
+    // --- ui_side.rs: Ansicht ---
+    ("Auflösung beim Erkunden", "Exploring resolution"),
+    (
+        "Kleinere Auflösung = flüssigeres Erkunden. Für fertige Bilder in hoher Qualität nimm „Bild speichern“.",
+        "Lower resolution = smoother exploring. For finished high-quality images use “Save image”.",
+    ),
+    ("Iterationen (Detailtiefe)", "Iterations (level of detail)"),
+    ("Automatisch anpassen", "Adjust automatically"),
+    (
+        "Erhöht die Rechenschritte beim Hineinzoomen und wenn Ränder abgeschnitten wirken.",
+        "Raises the iterations when zooming in and when edges look cut off.",
+    ),
+    ("Höchstzahl", "Maximum"),
+    ("Mehr Details", "More detail"),
+    ("Doppelt so viele Rechenschritte", "Twice as many iterations"),
+    ("Schneller", "Faster"),
+    ("Halb so viele Rechenschritte", "Half as many iterations"),
+    (
+        "Mehr Rechenschritte zeigen feinere Strukturen am Rand, brauchen aber länger.",
+        "More iterations show finer structures at the edge but take longer.",
+    ),
+    ("Drehung", "Rotation"),
+    ("Drehung zurücksetzen", "Reset rotation"),
+    ("Tasten Q und W drehen in 15°-Schritten.", "Keys Q and W rotate in 15° steps."),
+    ("Bedienung", "Controls"),
+    (
+        "Mausrad: zoomen · Ziehen: verschieben · Doppelklick: 4× hinein · Rechtsklick: hinaus · Umschalt + Ziehen: Rahmen aufziehen · F1: alle Kürzel",
+        "Mouse wheel: zoom · Drag: pan · Double-click: 4× in · Right-click: out · Shift + drag: drag a box · F1: all shortcuts",
+    ),
+    // --- ui_canvas.rs ---
+    ("Wird berechnet …", "Computing …"),
+    ("Vorschau", "Preview"),
+    ("Lösung {} nach {} Schritten", "Root {} after {} steps"),
+    ("innen", "interior"),
+    ("Schon im Julia-Modus – „J“ führt zurück zur Übersicht.", "Already in Julia mode – “J” takes you back to the overview."),
+    ("Dieses Fraktal hat keinen Julia-Modus.", "This fractal has no Julia mode."),
+    ("Willkommen bei Fractalzoom!", "Welcome to Fractalzoom!"),
+    (
+        "Entdecke unendlich detailreiche Formen – einfach mit der Maus:",
+        "Discover infinitely detailed shapes – simply with the mouse:",
+    ),
+    ("Mausrad", "Mouse wheel"),
+    ("hinein- und herauszoomen (an der Mausposition)", "zoom in and out (at the mouse position)"),
+    ("Ziehen", "Drag"),
+    ("Bild verschieben", "pan the image"),
+    ("Doppelklick", "Double-click"),
+    ("4× hineinzoomen, dort zentriert", "zoom in 4×, centred there"),
+    ("Rechtsklick", "Right-click"),
+    ("herauszoomen", "zoom out"),
+    ("Entdecken (E)", "Explore (E)"),
+    ("Vorschläge für spannende Stellen", "suggestions for exciting spots"),
+    ("Seitenleiste", "Side panel"),
+    ("andere Fraktale, Farben und berühmte Orte", "other fractals, colours and famous places"),
+    ("die Stelle in bis zu 4K sichern (oben rechts, auch als Video)", "save the spot in up to 4K (top right, also as a video)"),
+    ("alle Tastenkürzel und Tipps", "all keyboard shortcuts and tips"),
+    ("Los geht's", "Let's go"),
+    ("Hilfe öffnen", "Open help"),
+    (
+        "Grenze der Rechengenauigkeit: Tiefer kann Fractalzoom diese Julia-Menge noch nicht berechnen.",
+        "Precision limit: Fractalzoom can't compute this Julia set any deeper yet.",
+    ),
+    (
+        "Grenze der Rechengenauigkeit: Tiefer kann Fractalzoom dieses Fraktal noch nicht berechnen.",
+        "Precision limit: Fractalzoom can't compute this fractal any deeper yet.",
+    ),
+    (
+        "Ab hier reichen die Nachkommastellen der Rechnung nicht mehr aus: Das Bild zeigt keine echten Details mehr, sondern Rechenrauschen (körnige Flächen). Zoome heraus, um wieder ein scharfes Bild zu sehen. Mandelbrot, Multibrot, Tricorn und Burning Ship (auch im Julia-Modus), Kehrwert-Mandelbrot und Lambda lassen sich dagegen fast beliebig tief erkunden.",
+        "From here on, the decimal places of the computation are no longer enough: the image no longer shows real detail, only numerical noise (grainy areas). Zoom out to see a sharp image again. Mandelbrot, Multibrot, Tricorn and Burning Ship (also in Julia mode), Inverse Mandelbrot and Lambda, by contrast, can be explored almost arbitrarily deep.",
+    ),
+    ("Herauszoomen", "Zoom out"),
+    ("Zurück zu einer Tiefe, die noch genau gerechnet wird", "Back to a depth that is still computed accurately"),
+    ("Vorschläge", "Suggestions"),
+    ("Vorschläge in der Nähe", "Suggestions nearby"),
+    ("Vorschaubilder zeigen", "Show thumbnails"),
+    ("Leiste einklappen (die Rahmen im Bild bleiben sichtbar)", "Collapse the bar (the boxes in the image stay visible)"),
+    ("Andere Vorschläge", "Other suggestions"),
+    ("Suche Minibrot … {} %", "Finding minibrot … {} %"),
+    ("Zum nächsten Minibrot", "To the nearest minibrot"),
+    ("Suche abbrechen", "Cancel search"),
+    (
+        "Sucht das nächste Minibrot nahe der Bildmitte und fliegt hin (Taste M)",
+        "Finds the nearest minibrot near the image centre and flies there (key M)",
+    ),
+    (
+        "Klicke auf ein Bild, um dorthin zu fliegen. Die Rahmen im Bild zeigen, wo es liegt.",
+        "Click a picture to fly there. The boxes in the image show where it is.",
+    ),
+    ("Referenz {} %", "Reference {} %"),
+    ("Sprungtabelle", "Skip table"),
+    ("Pixel {} %", "Pixels {} %"),
+];
+
+/// Texte für `trc` (Kontext, deutscher Schlüssel, englischer Text).
+pub(crate) const C: &[(&str, &str, &str)] = &[
+];

@@ -11,6 +11,7 @@ use crate::formula::FormulaId;
 use crate::types::{CFexp, Fexp, frexp};
 use dashu_base::BitTest;
 use dashu_int::{IBig, UBig};
+use fz_i18n::{tr, trf};
 use serde::{Deserialize, Serialize};
 
 /// Größter erlaubter Zoom als log2: 2^20 ≈ 10^315.652 (V2, ADR 005). Das ist eine **weiche** Grenze:
@@ -280,7 +281,7 @@ impl Location {
     /// Aus der Datei-/Austauschform. Prüft Wertebereiche.
     pub fn from_dto(d: &LocationDto) -> Result<Location, String> {
         if !d.zoom_log2.is_finite() {
-            return Err("Zoom ist keine endliche Zahl".into());
+            return Err(tr("Zoom ist keine endliche Zahl").into());
         }
         let mut loc = Location::from_decimal(d.formula, &d.center_re, &d.center_im, d.zoom_log2)?;
         loc.rotation_deg = if d.rotation_deg.is_finite() { d.rotation_deg.rem_euclid(360.0) } else { 0.0 };
@@ -382,14 +383,14 @@ pub fn needed_decimal_digits(zoom_log2: f64) -> usize {
 pub fn parse_decimal_fixed(s: &str, bits: u32) -> Result<IBig, String> {
     let s = s.trim();
     if s.is_empty() {
-        return Err("leere Zahl".into());
+        return Err(tr("leere Zahl").into());
     }
     let (neg, s) = match s.strip_prefix('-') {
         Some(r) => (true, r),
         None => (false, s.strip_prefix('+').unwrap_or(s)),
     };
     let (mant, exp10) = match s.find(['e', 'E']) {
-        Some(i) => (&s[..i], s[i + 1..].parse::<i64>().map_err(|_| format!("ungültiger Exponent in {s:?}"))?),
+        Some(i) => (&s[..i], s[i + 1..].parse::<i64>().map_err(|_| trf!("ungültiger Exponent in {}", format!("{s:?}")))?),
         None => (s, 0),
     };
     let (ip, fp) = match mant.find('.') {
@@ -397,13 +398,13 @@ pub fn parse_decimal_fixed(s: &str, bits: u32) -> Result<IBig, String> {
         None => (mant, ""),
     };
     if ip.is_empty() && fp.is_empty() {
-        return Err(format!("keine Ziffern in {s:?}"));
+        return Err(trf!("keine Ziffern in {}", format!("{s:?}")));
     }
     if !ip.chars().chain(fp.chars()).all(|c| c.is_ascii_digit()) {
-        return Err(format!("ungültige Zahl {s:?}"));
+        return Err(trf!("ungültige Zahl {}", format!("{s:?}")));
     }
     if exp10.abs() > MAX_DECIMAL_EXPONENT {
-        return Err("Exponent zu groß".into());
+        return Err(tr("Exponent zu groß").into());
     }
     let digits = format!("{ip}{fp}");
     let digits = digits.trim_start_matches('0');

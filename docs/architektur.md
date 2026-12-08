@@ -30,6 +30,7 @@ fz-num (Bignum)      fz-color (Färbung, Referenz für den Färbe-Shader)
 | `fz-engine` | die einzige Schnittstelle für die Oberfläche ([`lib.rs`](../crates/fz-engine/src/lib.rs)): Rechenthread, Referenzen, Kernel im Hintergrund, Bildaufträge, Leistungstest (Umsetzung: [engine.md §8](spec/engine.md)) |
 | `fz-video` | Zoomvideos: Schlüsselbild-Plan, gemeinsame Farben, Zusammensetzen, Encoder (PNG, Media Foundation, ffmpeg.exe), [ADR 003](entscheidungen/003-video-schluesselbilder.md) |
 | `fz-app` | Oberfläche |
+| `fz-i18n` | Sprache der Oberfläche (Deutsch/Englisch): `tr`/`trf!`/`n_` mit dem deutschen Text als Schlüssel, englische Tabellen je Bereich, Zahlenformat, Erkennung der Windows-Anzeigesprache (seit 2.0.0; Glossar [glossar-ui.md](glossar-ui.md)) |
 
 ## 2. Verträge (nur in Absprache ändern)
 
@@ -60,7 +61,7 @@ Die echte Engine ersetzt nur die Implementierung (`stub.rs`), nicht die API.
 - **Seitenverhältnis:** Alle Ansichten und Exporte sind **16:9** (720p, 1080p, 1440p, 4K; seit V2 auch 240p = 426 × 240 und 480p = 854 × 480, gerade Breiten für H.264, Seitenverhältnis bis auf 0,1 % genau). Die Oberfläche zeigt das Bild eingepasst (Letterbox) und skaliert. Was man sieht, ist genau das, was gerendert wird.
 - **Anzeigebild:** `Rgba8Unorm` mit sRGB-kodierten Werten. Es gehört der Engine und wird von der Oberfläche bei egui-wgpu registriert.
 - **Sprache:**
-  - Oberfläche: Deutsch.
+  - Oberfläche: Deutsch und Englisch (`fz-i18n`, seit 2.0.0). Neue Texte immer mit `tr`/`trf!` und Eintrag in `crates/fz-i18n/src/en/`; Schlüssel in Dateien und Skripten bleiben sprachunabhängig.
   - Bezeichner im Code: Englisch.
   - Kommentare: Deutsch oder Englisch.
 

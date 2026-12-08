@@ -7,6 +7,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use eframe::egui::{self, RichText};
+use fz_i18n::{tr, trf};
 use fz_video::{ColorMode, OutputKind, Quality, VideoJob, VideoOutput, VideoPhase, VideoSettings};
 
 use crate::app::{App, Dialog};
@@ -145,7 +146,7 @@ fn known_videos_dir() -> Option<PathBuf> {
 pub fn default_file_name(loc: &fz_core::Location) -> String {
     crate::paths::sanitize_file_name(&format!(
         "Fractalzoom {} {}",
-        loc.formula.info().name,
+        tr(loc.formula.info().name),
         crate::win::local_timestamp()
     ))
 }
@@ -245,7 +246,7 @@ impl App {
     /// Startet das Video. Fehler (ungültige Einstellungen) als Text.
     pub fn start_video(&mut self, path: PathBuf) -> Result<(), String> {
         if self.video.job.is_some() {
-            return Err("Es läuft bereits ein Video.".into());
+            return Err(tr("Es läuft bereits ein Video.").into());
         }
         let s = self.video_settings(path);
         // Der Video-Thread reicht seine Bildaufträge selbst ein: läuft auch bei minimiertem Fenster weiter.
@@ -279,13 +280,12 @@ impl App {
                     for w in &o.warnings {
                         self.toasts.warn(w.clone());
                     }
-                    let what = if o.kind == OutputKind::PngSequence {
-                        "PNG-Bildfolge"
+                    let text = if o.kind == OutputKind::PngSequence {
+                        trf!("PNG-Bildfolge gespeichert: {}", o.path.display())
                     } else {
-                        "Video"
+                        trf!("Video gespeichert: {}", o.path.display())
                     };
-                    self.toasts
-                        .success(format!("{what} gespeichert: {}", o.path.display()));
+                    self.toasts.success(text);
                     let o = o.clone();
                     self.task_video_finished(&o);
                     let t = &o.timings;
@@ -332,17 +332,17 @@ impl App {
             ui.set_width(600.0);
             ui.horizontal(|ui| {
                 ui.label(RichText::new(icon::FILM_STRIP).size(22.0).color(p.accent));
-                ui.label(RichText::new("Zoomvideo erstellen").heading());
+                ui.label(RichText::new(tr("Zoomvideo erstellen")).heading());
             });
             // Läuft ein Video, zeigt der Dialog dessen Einstellungen (nicht die der aktuellen Ansicht).
             let running: Option<VideoSettings> = self.video.job.as_ref().map(|j| j.settings.clone());
             let intro = match &running {
-                Some(s) => format!(
+                Some(s) => trf!(
                     "Dieses Video wird gerade erstellt: {}, Ziel-Zoom {}. Du kannst weiter erkunden – es läuft im Hintergrund weiter.",
-                    s.end.formula.info().name,
+                    tr(s.end.formula.info().name),
                     theme::zoom_label(s.end.zoom_log10())
                 ),
-                None => "Fährt von weit draußen bis genau zu dieser Stelle hinein (oder heraus). Die Farben bleiben während der ganzen Fahrt ruhig.".to_string(),
+                None => tr("Fährt von weit draußen bis genau zu dieser Stelle hinein (oder heraus). Die Farben bleiben während der ganzen Fahrt ruhig.").to_string(),
             };
             theme::hint(ui, &intro);
             ui.add_space(8.0);
@@ -359,14 +359,14 @@ impl App {
             egui::ScrollArea::vertical().max_height(max_h).auto_shrink([false, true]).show(ui, |ui| {
             ui.add_enabled_ui(!busy, |ui| {
                 egui::Grid::new("video-grid").num_columns(2).spacing([14.0, 10.0]).show(ui, |ui| {
-                    ui.label("Start");
+                    ui.label(tr("Start"));
                     ui.vertical(|ui| {
                         theme::segmented(
                             ui,
                             &mut o.start,
                             &[
-                                (StartChoice::Overview, "Gesamtansicht", "Beginnt mit dem ganzen Fraktal"),
-                                (StartChoice::Custom, "Eigener Zoom", "Beginnt bei einer Vergrößerung deiner Wahl"),
+                                (StartChoice::Overview, tr("Gesamtansicht"), tr("Beginnt mit dem ganzen Fraktal")),
+                                (StartChoice::Custom, tr("Eigener Zoom"), tr("Beginnt bei einer Vergrößerung deiner Wahl")),
                             ],
                         );
                         let from = if let Some(f) = run_start_l10 {
@@ -385,26 +385,30 @@ impl App {
                         } else {
                             ov_l10
                         };
-                        let ziel = if running.is_some() { "Ziel = Ort beim Start des Videos" } else { "Ziel = aktuelle Ansicht" };
+                        let ziel = if running.is_some() {
+                            tr("Ziel = Ort beim Start des Videos")
+                        } else {
+                            tr("Ziel = aktuelle Ansicht")
+                        };
                         theme::hint(
                             ui,
-                            &format!("von Zoom {} bis {} ({ziel})", theme::zoom_label(from), theme::zoom_label(end_l10)),
+                            &trf!("von Zoom {} bis {} ({})", theme::zoom_label(from), theme::zoom_label(end_l10), ziel),
                         );
                     });
                     ui.end_row();
 
-                    ui.label("Richtung");
+                    ui.label(tr("Richtung"));
                     theme::segmented(
                         ui,
                         &mut o.reverse,
                         &[
-                            (false, "Hineinzoomen", "Von der Übersicht bis zum Ziel hinein"),
-                            (true, "Herauszoomen", "Vom Ziel aus heraus bis zur Übersicht (dieselben Bilder rückwärts)"),
+                            (false, tr("Hineinzoomen"), tr("Von der Übersicht bis zum Ziel hinein")),
+                            (true, tr("Herauszoomen"), tr("Vom Ziel aus heraus bis zur Übersicht (dieselben Bilder rückwärts)")),
                         ],
                     );
                     ui.end_row();
 
-                    ui.label("Länge");
+                    ui.label(tr("Länge"));
                     ui.vertical(|ui| {
                         ui.horizontal(|ui| {
                             ui.add(
@@ -422,42 +426,46 @@ impl App {
                                 }
                             }
                         });
-                        theme::toggle_switch(ui, &mut o.smooth, "Sanft anfahren und abbremsen");
+                        theme::toggle_switch(ui, &mut o.smooth, tr("Sanft anfahren und abbremsen"));
                     });
                     ui.end_row();
 
-                    ui.label("Farbanimation");
+                    ui.label(tr("Farbanimation"));
                     ui.vertical(|ui| {
-                        theme::toggle_switch(ui, &mut o.animate_colors, "Farben laufen lassen (mitrendern)")
-                            .on_hover_text("Die Farben wandern während des Videos durch den Verlauf – wie „Farben laufen lassen“ im Reiter „Farben“.");
+                        theme::toggle_switch(ui, &mut o.animate_colors, tr("Farben laufen lassen (mitrendern)"))
+                            .on_hover_text(tr("Die Farben wandern während des Videos durch den Verlauf – wie „Farben laufen lassen“ im Reiter „Farben“."));
                         if o.animate_colors {
                             ui.horizontal(|ui| {
-                                ui.label(RichText::new("Tempo").color(p.text_weak));
+                                ui.label(RichText::new(tr("Tempo")).color(p.text_weak));
                                 ui.add(
                                     egui::Slider::new(&mut o.anim_speed, 0.005..=0.5)
                                         .logarithmic(true)
-                                        .custom_formatter(|v, _| format!("{:.3} je Sekunde", v).replace('.', ","))
+                                        .custom_formatter(|v, _| trf!("{} je Sekunde", fz_i18n::dec(v, 3)))
+                                        // Komma und Punkt als Dezimaltrennzeichen
                                         .custom_parser(|s| s.split_whitespace().next()?.replace(',', ".").parse().ok()),
                                 )
-                                .on_hover_text("Wie weit sich die Farben je Sekunde Video verschieben (1 = einmal durch den ganzen Verlauf).");
+                                .on_hover_text(tr("Wie weit sich die Farben je Sekunde Video verschieben (1 = einmal durch den ganzen Verlauf)."));
                             });
-                            theme::hint(ui, "Jedes Videobild wird neu gefärbt (auf der Grafikkarte, im CPU-Modus deutlich langsamer).");
+                            theme::hint(ui, tr("Jedes Videobild wird neu gefärbt (auf der Grafikkarte, im CPU-Modus deutlich langsamer)."));
                         }
                         if fz_video::colors::scale_dependent(&self.coloring) {
-                            theme::hint(ui, "Leuchten, Kanten und Relief werden für jedes Videobild im passenden Maßstab gefärbt – sie bleiben im Video ruhig.");
+                            theme::hint(ui, tr("Leuchten, Kanten und Relief werden für jedes Videobild im passenden Maßstab gefärbt – sie bleiben im Video ruhig."));
                         }
                     });
                     ui.end_row();
 
-                    ui.label("Bildrate");
+                    ui.label(tr("Bildrate"));
                     theme::segmented(
                         ui,
                         &mut o.fps,
-                        &[(30, "30 Bilder/s", "Üblich, kleinere Datei"), (60, "60 Bilder/s", "Flüssiger, doppelte Arbeit")],
+                        &[
+                            (30, tr("30 Bilder/s"), tr("Üblich, kleinere Datei")),
+                            (60, tr("60 Bilder/s"), tr("Flüssiger, doppelte Arbeit")),
+                        ],
                     );
                     ui.end_row();
 
-                    ui.label("Auflösung");
+                    ui.label(tr("Auflösung"));
                     ui.vertical(|ui| {
                         let opts: Vec<(Resolution, &str, &str)> =
                             Resolution::ALL.iter().map(|r| (*r, r.label(), r.long_label())).collect();
@@ -465,54 +473,59 @@ impl App {
                     });
                     ui.end_row();
 
-                    ui.label("Format");
+                    ui.label(tr("Format"));
                     ui.vertical(|ui| {
                         let mut formats = vec![
-                            (OutputKind::Mp4, "MP4 (H.264)", "Video-Datei über Windows Media Foundation – spielt überall"),
-                            (OutputKind::PngSequence, "PNG-Bildfolge", "Ein verlustfreies Bild pro Videobild, zum Weiterverarbeiten"),
+                            (OutputKind::Mp4, "MP4 (H.264)", tr("Video-Datei über Windows Media Foundation – spielt überall")),
+                            (OutputKind::PngSequence, tr("PNG-Bildfolge"), tr("Ein verlustfreies Bild pro Videobild, zum Weiterverarbeiten")),
                         ];
                         if ffmpeg.is_some() {
-                            formats.push((OutputKind::Ffmpeg, "MP4 über ffmpeg", "Nutzt dein installiertes ffmpeg.exe"));
+                            formats.push((OutputKind::Ffmpeg, tr("MP4 über ffmpeg"), tr("Nutzt dein installiertes ffmpeg.exe")));
                         }
                         theme::segmented(ui, &mut o.output, &formats);
                         if o.output != OutputKind::PngSequence {
                             ui.horizontal(|ui| {
-                                ui.label(RichText::new("Qualität").color(p.text_weak));
+                                ui.label(RichText::new(tr("Qualität")).color(p.text_weak));
                                 let [w, h] = o.resolution.size();
                                 let mb = |q| format!("{:.0} Mbit/s", fz_video::encode::bitrate(w, h, o.fps, q) as f64 / 1e6);
                                 let (g, v, m) = (mb(Quality::Good), mb(Quality::VeryGood), mb(Quality::Max));
+                                // Anzeige übersetzt; die Kennungen der Automatik (`gut`, `sehr gut`, `maximal`) bleiben
                                 theme::segmented(
                                     ui,
                                     &mut o.quality,
-                                    &[(Quality::Good, "gut", g.as_str()), (Quality::VeryGood, "sehr gut", v.as_str()), (Quality::Max, "maximal", m.as_str())],
+                                    &[
+                                        (Quality::Good, tr("gut"), g.as_str()),
+                                        (Quality::VeryGood, tr("sehr gut"), v.as_str()),
+                                        (Quality::Max, tr("maximal"), m.as_str()),
+                                    ],
                                 );
                             });
                         }
                         if o.output == OutputKind::Ffmpeg {
                             ui.horizontal(|ui| {
-                                ui.label(RichText::new("Zusätzliche Optionen").color(p.text_weak))
-                                    .on_hover_text("Für Fortgeschrittene, z. B. „-c:v libx265 -preset slow“. Leer = ffmpeg wählt den Encoder.");
-                                ui.add(egui::TextEdit::singleline(&mut o.ffmpeg_args).desired_width(260.0).hint_text("z. B. -preset slow"));
+                                ui.label(RichText::new(tr("Zusätzliche Optionen")).color(p.text_weak))
+                                    .on_hover_text(tr("Für Fortgeschrittene, z. B. „-c:v libx265 -preset slow“. Leer = ffmpeg wählt den Encoder."));
+                                ui.add(egui::TextEdit::singleline(&mut o.ffmpeg_args).desired_width(260.0).hint_text(tr("z. B. -preset slow")));
                             });
                         }
                     });
                     ui.end_row();
 
-                    ui.label("Farben");
+                    ui.label(tr("Farben"));
                     ui.vertical(|ui| {
                         theme::segmented(
                             ui,
                             &mut o.color_mode,
                             &[
-                                (ColorMode::Uniform, "Gleichmäßig", "Jede Tiefe etwa so farbig wie die aktuelle Ansicht; Farben bleiben ruhig (empfohlen)"),
-                                (ColorMode::AsView, "Wie in der Ansicht", "Genau die Verteilung der Ansicht mit festem Startwert; tiefe Stellen können eintönig werden"),
+                                (ColorMode::Uniform, fz_i18n::trc("video", "Gleichmäßig"), tr("Jede Tiefe etwa so farbig wie die aktuelle Ansicht; Farben bleiben ruhig (empfohlen)")),
+                                (ColorMode::AsView, tr("Wie in der Ansicht"), tr("Genau die Verteilung der Ansicht mit festem Startwert; tiefe Stellen können eintönig werden")),
                             ],
                         );
-                        theme::hint(ui, "Verlauf, Phase und Innenfarbe kommen aus dem Reiter „Farben“.");
+                        theme::hint(ui, tr("Verlauf, Phase und Innenfarbe kommen aus dem Reiter „Farben“."));
                     });
                     ui.end_row();
 
-                    ui.label("Dateiname");
+                    ui.label(tr("Dateiname"));
                     match &running {
                         // Laufendes Video: sein Ziel (nicht der Vorschlag für das nächste)
                         Some(r) => {
@@ -524,7 +537,7 @@ impl App {
                         }
                     }
                     ui.end_row();
-                    ui.label("Ordner");
+                    ui.label(tr("Ordner"));
                     ui.horizontal(|ui| {
                         let s = folder.display().to_string();
                         let short = if s.chars().count() > 48 {
@@ -533,9 +546,9 @@ impl App {
                             s.clone()
                         };
                         ui.label(RichText::new(short).color(p.text_weak)).on_hover_text(&s);
-                        if ui.button("Ändern…").clicked() {
+                        if ui.button(tr("Ändern…")).clicked() {
                             let _ = std::fs::create_dir_all(&folder);
-                            if let Some(d) = rfd::FileDialog::new().set_title("Ordner für Videos wählen").set_directory(&folder).pick_folder() {
+                            if let Some(d) = rfd::FileDialog::new().set_title(tr("Ordner für Videos wählen")).set_directory(&folder).pick_folder() {
                                 new_folder = Some(d);
                             }
                         }
@@ -560,31 +573,38 @@ impl App {
                 match &est {
                     Ok(e) => {
                         ui.horizontal_wrapped(|ui| {
-                            ui.label(format!("{} {} Videobilder", icon::FILM_STRIP, theme::thousands(e.frames as u64)));
+                            ui.label(format!(
+                                "{} {}",
+                                icon::FILM_STRIP,
+                                trf!("{} Videobilder", theme::thousands(e.frames as u64))
+                            ));
                             ui.label(RichText::new("·").color(p.text_weak));
                             ui.label(format!(
-                                "{} {} Schlüsselbilder à {} × {}",
+                                "{} {}",
                                 icon::GRID_FOUR,
-                                e.keyframes,
-                                e.keyframe_size.0,
-                                e.keyframe_size.1
+                                trf!(
+                                    "{} Schlüsselbilder à {} × {}",
+                                    theme::thousands(e.keyframes as u64),
+                                    e.keyframe_size.0,
+                                    e.keyframe_size.1
+                                )
                             ))
-                            .on_hover_text("Je Verdopplung des Zooms wird ein Bild in doppelter Auflösung gerechnet; die Videobilder entstehen daraus.");
+                            .on_hover_text(tr("Je Verdopplung des Zooms wird ein Bild in doppelter Auflösung gerechnet; die Videobilder entstehen daraus."));
                             ui.label(RichText::new("·").color(p.text_weak));
                             if running.is_none() {
                                 let t = e
                                     .seconds
-                                    .map(|s| format!("ca. {}", theme::duration_text(s * 1000.0)))
-                                    .unwrap_or_else(|| "Dauer unbekannt".into());
+                                    .map(|s| trf!("ca. {}", theme::duration_text(s * 1000.0)))
+                                    .unwrap_or_else(|| tr("Dauer unbekannt").into());
                                 ui.label(format!("{} {t}", icon::TIMER))
-                                    .on_hover_text("Grobe Schätzung aus der Rechenzeit der aktuellen Ansicht.");
+                                    .on_hover_text(tr("Grobe Schätzung aus der Rechenzeit der aktuellen Ansicht."));
                                 ui.label(RichText::new("·").color(p.text_weak));
                             }
-                            ui.label(format!("{} ca. {}", icon::HARD_DRIVES, theme::bytes_text(e.bytes)));
+                            ui.label(format!("{} {}", icon::HARD_DRIVES, trf!("ca. {}", theme::bytes_text(e.bytes))));
                         });
                         let speed = e.octaves_per_second * std::f64::consts::LOG10_2;
                         let speed_text = if speed > 0.0 {
-                            format!("Tempo: Faktor 10 alle {:.1} s", 1.0 / speed).replace('.', ",")
+                            trf!("Tempo: Faktor 10 alle {} s", fz_i18n::dec(1.0 / speed, 1))
                         } else {
                             String::new()
                         };
@@ -592,8 +612,9 @@ impl App {
                         if e.octaves_per_second > 4.0 && running.is_none() {
                             ui.label(
                                 RichText::new(format!(
-                                    "{} Sehr schneller Zoom – wähle eine längere Dauer, damit man den Flug verfolgen kann.",
-                                    icon::WARNING
+                                    "{} {}",
+                                    icon::WARNING,
+                                    tr("Sehr schneller Zoom – wähle eine längere Dauer, damit man den Flug verfolgen kann.")
                                 ))
                                 .color(p.warn),
                             );
@@ -604,10 +625,13 @@ impl App {
                         {
                             ui.label(
                                 RichText::new(format!(
-                                    "{} Das braucht viel Arbeitsspeicher (ca. {}, frei: {}). Wähle eine kleinere Auflösung.",
+                                    "{} {}",
                                     icon::WARNING,
-                                    theme::bytes_text(e.ram_bytes),
-                                    theme::bytes_text(avail as f64)
+                                    trf!(
+                                        "Das braucht viel Arbeitsspeicher (ca. {}, frei: {}). Wähle eine kleinere Auflösung.",
+                                        theme::bytes_text(e.ram_bytes),
+                                        theme::bytes_text(avail as f64)
+                                    )
                                 ))
                                 .color(p.warn),
                             );
@@ -624,8 +648,8 @@ impl App {
             let progress = self.video.job.as_ref().map(|j| j.progress()).or_else(|| self.video.last_progress.clone());
             if busy {
                 let pr = progress.clone().unwrap_or_default();
-                let phase = pr.phase.name_de();
-                let rest = pr.eta_s.map(|s| format!(" · noch ca. {}", theme::duration_text(s * 1000.0))).unwrap_or_default();
+                let phase = tr(pr.phase.name_de());
+                let rest = pr.eta_s.map(|s| trf!(" · noch ca. {}", theme::duration_text(s * 1000.0))).unwrap_or_default();
                 theme::big_progress(
                     ui,
                     pr.fraction,
@@ -633,10 +657,10 @@ impl App {
                     pr.phase == VideoPhase::Starting || pr.phase == VideoPhase::Finishing,
                 );
                 let detail = match pr.phase {
-                    VideoPhase::Rendering => format!(
-                        "{} (dieses Bild {:.0} %)",
+                    VideoPhase::Rendering => trf!(
+                        "{} (dieses Bild {} %)",
                         crate::tasks::video_phase_text(&pr),
-                        pr.keyframe_progress * 100.0
+                        fz_i18n::dec(pr.keyframe_progress as f64 * 100.0, 0)
                     ),
                     _ => crate::tasks::video_phase_text(&pr),
                 };
@@ -650,28 +674,26 @@ impl App {
                     ui.label(RichText::new(format!("{} {w}", icon::WARNING)).color(p.warn));
                 }
                 ui.horizontal(|ui| {
-                    if theme::button(ui, format!("{}  Abbrechen", icon::STOP)).clicked() {
+                    if theme::button(ui, format!("{}  {}", icon::STOP, tr("Abbrechen"))).clicked() {
                         cancel = true;
                     }
-                    if theme::button(ui, "Im Hintergrund weiter").clicked() {
+                    if theme::button(ui, tr("Im Hintergrund weiter")).clicked() {
                         close = true;
                     }
-                    theme::hint(ui, "Du kannst währenddessen weiter erkunden – das Video bremst die Ansicht nicht aus.");
+                    theme::hint(ui, tr("Du kannst währenddessen weiter erkunden – das Video bremst die Ansicht nicht aus."));
                 });
             } else {
                 match &self.video.result {
                     Some(Ok(out)) => {
                         let out = out.clone();
-                        let what = if out.kind == OutputKind::PngSequence { "PNG-Bildfolge" } else { "Video" };
-                        ui.label(
-                            RichText::new(format!(
-                                "{}  {what} gespeichert in {} ({})",
-                                icon::CHECK_CIRCLE,
-                                theme::duration_text(out.timings.total_s * 1000.0),
-                                theme::bytes_text(out.bytes as f64)
-                            ))
-                            .color(p.ok),
-                        );
+                        let took = theme::duration_text(out.timings.total_s * 1000.0);
+                        let size = theme::bytes_text(out.bytes as f64);
+                        let saved = if out.kind == OutputKind::PngSequence {
+                            trf!("PNG-Bildfolge gespeichert in {} ({})", took, size)
+                        } else {
+                            trf!("Video gespeichert in {} ({})", took, size)
+                        };
+                        ui.label(RichText::new(format!("{}  {saved}", icon::CHECK_CIRCLE)).color(p.ok));
                         ui.label(RichText::new(out.path.display().to_string()).size(12.5).color(p.text_weak));
                         if !out.encoder.is_empty() {
                             theme::hint(ui, &out.encoder);
@@ -680,34 +702,35 @@ impl App {
                             ui.label(RichText::new(format!("{} {w}", icon::WARNING)).color(p.warn));
                         }
                         ui.horizontal(|ui| {
-                            if theme::primary_button(ui, format!("{}  Ordner öffnen", icon::FOLDER_OPEN)).clicked() {
+                            if theme::primary_button(ui, format!("{}  {}", icon::FOLDER_OPEN, tr("Ordner öffnen"))).clicked() {
                                 crate::paths::reveal_in_explorer(&out.path);
                             }
                             if out.kind != OutputKind::PngSequence
-                                && theme::button(ui, format!("{}  Abspielen", icon::PLAY)).clicked()
+                                && theme::button(ui, format!("{}  {}", icon::PLAY, tr("Abspielen"))).clicked()
                                 && let Err(e) = std::process::Command::new("explorer").arg(&out.path).spawn()
                             {
                                 log::warn!("Abspielen: {e}");
                             }
-                            if theme::button(ui, "Noch ein Video").clicked() {
+                            if theme::button(ui, tr("Noch ein Video")).clicked() {
                                 self.video.result = None;
                                 self.video.opts.file_name = default_file_name(&self.loc);
                             }
-                            if theme::button(ui, "Schließen").clicked() {
+                            if theme::button(ui, tr("Schließen")).clicked() {
                                 close = true;
                             }
                         });
                     }
                     Some(Err(e)) => {
                         let e = e.clone();
+                        // Kennung des Abbruchs aus fz-video (`CANCELLED`, nicht übersetzt)
                         let cancelled = e == "Abgebrochen.";
-                        let text = if cancelled { "Abgebrochen – angefangene Dateien wurden gelöscht.".to_string() } else { e };
+                        let text = if cancelled { tr("Abgebrochen – angefangene Dateien wurden gelöscht.").to_string() } else { e };
                         ui.label(RichText::new(format!("{}  {text}", icon::WARNING)).color(if cancelled { p.text_weak } else { p.error }));
                         ui.horizontal(|ui| {
-                            if theme::primary_button(ui, "Erneut versuchen").clicked() {
+                            if theme::primary_button(ui, tr("Erneut versuchen")).clicked() {
                                 start = true;
                             }
-                            if theme::button(ui, "Schließen").clicked() {
+                            if theme::button(ui, tr("Schließen")).clicked() {
                                 close = true;
                             }
                         });
@@ -716,13 +739,13 @@ impl App {
                         ui.horizontal(|ui| {
                             let ok = est.is_ok();
                             if ui
-                                .add_enabled_ui(ok, |ui| theme::primary_button(ui, format!("{}  Video erstellen", icon::FILM_STRIP)))
+                                .add_enabled_ui(ok, |ui| theme::primary_button(ui, format!("{}  {}", icon::FILM_STRIP, tr("Video erstellen"))))
                                 .inner
                                 .clicked()
                             {
                                 start = true;
                             }
-                            if theme::button(ui, "Abbrechen").clicked() {
+                            if theme::button(ui, tr("Abbrechen")).clicked() {
                                 close = true;
                             }
                         });

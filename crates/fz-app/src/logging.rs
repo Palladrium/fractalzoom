@@ -158,10 +158,12 @@ pub fn init(dir: &Path, interactive: bool) {
         if interactive && name == "main" {
             let log_path = LOGGER.get().map(|l| l.path.display().to_string()).unwrap_or_default();
             crate::win::error_box(
-                "Fractalzoom – unerwarteter Fehler",
-                &format!(
-                    "Fractalzoom muss leider beendet werden.\n\nFehler: {msg}\n\nEinzelheiten stehen in:\n{log_path}\n\n\
-                     deine Fundorte und die zuletzt gespeicherten Einstellungen bleiben erhalten."
+                fz_i18n::tr("Fractalzoom – unerwarteter Fehler"),
+                &fz_i18n::trf!(
+                    "Fractalzoom muss leider beendet werden.\n\nFehler: {}\n\nEinzelheiten stehen in:\n{}\n\n\
+                     Deine Fundorte und die zuletzt gespeicherten Einstellungen bleiben erhalten.",
+                    msg,
+                    log_path
                 ),
             );
         }

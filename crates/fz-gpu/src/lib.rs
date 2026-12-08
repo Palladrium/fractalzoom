@@ -177,21 +177,27 @@ impl GpuError {
     }
 }
 
+/// Sprache der Oberfläche: Die Meldung erscheint in der Statuszeile („GPU: …“) und in Fehlermeldungen;
+/// die Einzelheiten (`s`) sind technisch und bleiben, wie sie erzeugt wurden.
 impl std::fmt::Display for GpuError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            GpuError::DeviceLost(s) => write!(f, "GPU-Gerät verloren: {s}"),
-            GpuError::Compile(s) => write!(f, "Shader-Fehler: {s}"),
-            GpuError::Unsupported(s) => write!(f, "nicht unterstützt: {s}"),
-            GpuError::Invalid(s) => write!(f, "ungültige Eingabe: {s}"),
-            GpuError::OutOfMemory(s) => write!(f, "GPU-Speicher reicht nicht: {s}"),
-            GpuError::SubmitTooLong { ms, budget } => {
-                write!(f, "GPU-Submit dauerte {ms:.0} ms (Budget {budget}), Auftrag abgebrochen")
-            }
-            GpuError::SelfTest(s) => write!(f, "GPU-Selbsttest: {s}"),
-            GpuError::Wgpu(s) => write!(f, "wgpu: {s}"),
-            GpuError::Busy(s) => write!(f, "GPU vorübergehend nicht bereit: {s}"),
-        }
+        use fz_i18n::trf;
+        let text = match self {
+            GpuError::DeviceLost(s) => trf!("GPU-Gerät verloren: {}", s),
+            GpuError::Compile(s) => trf!("Shader-Fehler: {}", s),
+            GpuError::Unsupported(s) => trf!("nicht unterstützt: {}", s),
+            GpuError::Invalid(s) => trf!("ungültige Eingabe: {}", s),
+            GpuError::OutOfMemory(s) => trf!("GPU-Speicher reicht nicht: {}", s),
+            GpuError::SubmitTooLong { ms, budget } => trf!(
+                "GPU-Submit dauerte {} ms (Budget {}), Auftrag abgebrochen",
+                fz_i18n::dec(*ms, 0),
+                budget
+            ),
+            GpuError::SelfTest(s) => trf!("GPU-Selbsttest: {}", s),
+            GpuError::Wgpu(s) => return write!(f, "wgpu: {s}"),
+            GpuError::Busy(s) => trf!("GPU vorübergehend nicht bereit: {}", s),
+        };
+        f.write_str(&text)
     }
 }
 

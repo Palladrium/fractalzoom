@@ -40,6 +40,7 @@ use fz_engine::{
     Engine, ImageFormat, ImageJob, ImageJobOptions, ImageResult, JobEvent, JobHandle, JobPriority,
     JobSubmitter,
 };
+use fz_i18n::{n_, tr, trf};
 use parking_lot::Mutex;
 
 use crate::assemble::{Keyframe, Tables, compose, outer_crop, outer_ratio};
@@ -137,15 +138,16 @@ pub enum VideoPhase {
 }
 
 impl VideoPhase {
+    /// Name der Phase (deutscher Schlüssel; anzeigen mit `fz_i18n::tr`).
     pub fn name_de(self) -> &'static str {
         match self {
-            VideoPhase::Starting => "Vorbereitung",
-            VideoPhase::Colors => "Farben festlegen",
-            VideoPhase::Rendering => "Schlüsselbilder und Videobilder",
-            VideoPhase::Finishing => "Video abschließen",
-            VideoPhase::Done => "Fertig",
-            VideoPhase::Failed => "Fehler",
-            VideoPhase::Cancelled => "Abgebrochen",
+            VideoPhase::Starting => n_("Vorbereitung"),
+            VideoPhase::Colors => n_("Farben festlegen"),
+            VideoPhase::Rendering => n_("Schlüsselbilder und Videobilder"),
+            VideoPhase::Finishing => n_("Video abschließen"),
+            VideoPhase::Done => n_("Fertig"),
+            VideoPhase::Failed => n_("Fehler"),
+            VideoPhase::Cancelled => n_("Abgebrochen"),
         }
     }
     pub fn is_running(self) -> bool {
@@ -294,7 +296,7 @@ impl VideoJob {
                             .cloned()
                             .or_else(|| p.downcast_ref::<&str>().map(|s| s.to_string()))
                             .unwrap_or_default();
-                        Err(format!("Interner Fehler beim Video: {msg}"))
+                        Err(trf!("Interner Fehler beim Video: {}", msg))
                     }
                 };
                 {
@@ -312,7 +314,7 @@ impl VideoJob {
                 }
                 *sh.result.lock() = Some(res);
             })
-            .map_err(|e| format!("Video-Thread: {e}"))?;
+            .map_err(|e| trf!("Video-Thread: {}", e))?;
         Ok(VideoJob {
             shared,
             requests: req_rx,
@@ -395,7 +397,8 @@ impl Drop for VideoJob {
 /// Schlüsselbild in einem Stück (`fz-engine` `jobs.rs`, `SINGLE_MAX_PX`).
 pub const RING_MIN_PX: u64 = 4_194_304;
 
-/// Fehlertext bei Abbruch durch den Nutzer.
+/// Fehlertext bei Abbruch durch den Nutzer. Kennung, die verglichen wird: nicht übersetzt (die
+/// Oberfläche zeigt dafür einen eigenen Text).
 pub const CANCELLED: &str = "Abgebrochen.";
 
 // ------------------------------------------------------------------------------------------------
@@ -600,27 +603,40 @@ impl Runner {
     fn output_spec(&self) -> OutputSpec {
         let (re, im) = self.s.end.center_decimal();
         let dir = if self.s.reverse {
-            "herauszoomen (Ziel → Start)"
+            tr("herauszoomen (Ziel → Start)")
         } else {
-            "hineinzoomen (Start → Ziel)"
+            tr("hineinzoomen (Start → Ziel)")
         };
-        let info = format!(
-            "Fractalzoom {} – Zoomvideo als PNG-Bildfolge\r\n\r\n\
-             Bilder: {} (bild_00001.png …), {} Bilder/s, {} × {} Pixel, sRGB\r\n\
-             Fraktal: {}, Ziel-Zoom 2^{:.3}, Start-Zoom 2^{:.3}, Richtung: {dir}\r\n\
-             Mitte: {re} {im}\r\n\r\n\
-             Zu einem Video zusammenfügen, z. B. mit ffmpeg:\r\n\
-             ffmpeg -framerate {} -i bild_%05d.png -c:v libx264 -pix_fmt yuv420p -crf 18 video.mp4\r\n",
-            env!("CARGO_PKG_VERSION"),
-            self.plan.frames,
-            self.s.fps,
-            self.s.width,
-            self.s.height,
-            self.s.end.formula.info().name,
-            self.plan.z_end,
-            self.plan.z_start,
-            self.s.fps,
-        );
+        // Inhalt von `LIESMICH.txt` bzw. `README.txt` (Sprache der Oberfläche, Windows-Zeilenenden)
+        let lines = [
+            trf!(
+                "Fractalzoom {} – Zoomvideo als PNG-Bildfolge",
+                env!("CARGO_PKG_VERSION")
+            ),
+            String::new(),
+            trf!(
+                "Bilder: {} (bild_00001.png …), {} Bilder/s, {} × {} Pixel, sRGB",
+                self.plan.frames,
+                self.s.fps,
+                self.s.width,
+                self.s.height
+            ),
+            trf!(
+                "Fraktal: {}, Ziel-Zoom 2^{}, Start-Zoom 2^{}, Richtung: {}",
+                tr(self.s.end.formula.info().name),
+                format!("{:.3}", self.plan.z_end),
+                format!("{:.3}", self.plan.z_start),
+                dir
+            ),
+            trf!("Mitte: {} {}", re, im),
+            String::new(),
+            tr("Zu einem Video zusammenfügen, z. B. mit ffmpeg:").to_string(),
+            format!(
+                "ffmpeg -framerate {} -i bild_%05d.png -c:v libx264 -pix_fmt yuv420p -crf 18 video.mp4",
+                self.s.fps
+            ),
+        ];
+        let info = lines.join("\r\n") + "\r\n";
         OutputSpec {
             kind: self.s.output,
             path: self.s.path.clone(),
@@ -633,6 +649,7 @@ impl Runner {
             ffmpeg_args: self.s.ffmpeg_extra_args.clone(),
             threads: self.s.threads,
             info,
+            info_file: crate::encode::readme_name(),
         }
     }
 
@@ -728,7 +745,7 @@ impl Runner {
             opts,
             reply: rtx,
         })
-        .map_err(|_| Stop::Failed("Der Video-Auftrag wurde getrennt.".into()))?;
+        .map_err(|_| Stop::Failed(tr("Der Video-Auftrag wurde getrennt.").into()))?;
         loop {
             self.check()?;
             match rx.recv_timeout(Duration::from_millis(50)) {
@@ -737,7 +754,7 @@ impl Runner {
                 Err(RecvTimeoutError::Disconnected) => {
                     self.check()?;
                     return Err(Stop::Failed(
-                        "Die Engine hat den Bildauftrag nicht angenommen.".into(),
+                        tr("Die Engine hat den Bildauftrag nicht angenommen.").into(),
                     ));
                 }
             }
@@ -763,19 +780,21 @@ impl Runner {
                     t.done = true;
                     let what = match keyframe {
                         Some(i) => {
-                            format!("Schlüsselbild {} von {}", i + 1, self.plan.keyframe_count())
+                            trf!("Schlüsselbild {} von {}", i + 1, self.plan.keyframe_count())
                         }
-                        None => "Farbvorschau".into(),
+                        None => tr("Farbvorschau").into(),
                     };
-                    return Err(Stop::Failed(format!(
-                        "{what} konnte nicht berechnet werden: {e}"
+                    return Err(Stop::Failed(trf!(
+                        "{} konnte nicht berechnet werden: {}",
+                        what,
+                        e
                     )));
                 }
                 Ok(JobEvent::Cancelled) => {
                     t.done = true;
                     self.check()?;
                     return Err(Stop::Failed(
-                        "Die Engine hat die Berechnung abgebrochen.".into(),
+                        tr("Die Engine hat die Berechnung abgebrochen.").into(),
                     ));
                 }
                 Err(RecvTimeoutError::Timeout) => {
@@ -786,7 +805,7 @@ impl Runner {
                 }
                 Err(RecvTimeoutError::Disconnected) => {
                     t.done = true;
-                    return Err(Stop::Failed("Die Engine wurde beendet.".into()));
+                    return Err(Stop::Failed(tr("Die Engine wurde beendet.").into()));
                 }
             }
         }
@@ -858,7 +877,7 @@ impl Runner {
             )
         } else {
             self.warnings.push(
-                "Die Engine liefert keine Rohdaten. Die Schlüsselbilder werden einzeln gefärbt; die Farben können springen."
+                tr("Die Engine liefert keine Rohdaten. Die Schlüsselbilder werden einzeln gefärbt; die Farben können springen.")
                     .into(),
             );
             None
@@ -932,7 +951,7 @@ impl Runner {
             );
         }
         let wrong_size = || {
-            Stop::Failed(format!(
+            Stop::Failed(trf!(
                 "Die Engine hat für Schlüsselbild {} kein passendes Bild geliefert ({} × {} erwartet).",
                 idx + 1,
                 kw,
@@ -1092,7 +1111,7 @@ impl Runner {
             _ => None,
         };
         let Some((ro, go, ao)) = raw_of(j) else {
-            return Err(Stop::Failed("Schlüsselbild fehlt (intern).".into()));
+            return Err(Stop::Failed(tr("Schlüsselbild fehlt (intern).").into()));
         };
         let inner = if j + 1 < k { raw_of(j + 1) } else { None };
         let full = [0, 0, kw, kh];
@@ -1173,7 +1192,7 @@ impl Runner {
         let animated = self.s.color_animation.is_some_and(|v| v != 0.0) && colors.is_some();
         if self.s.color_animation.is_some_and(|v| v != 0.0) && colors.is_none() {
             self.warnings
-                .push("Die Farbanimation ist ohne Rohdaten der Engine nicht möglich.".into());
+                .push(tr("Die Farbanimation ist ohne Rohdaten der Engine nicht möglich.").into());
         }
         // Leuchten, Kanten und Relief (Ausgleich < 1) je Videobild im richtigen Maßstab färben
         let calm = self.s.calm_effects && colors.as_ref().is_some_and(|c| c.scale_dependent());
@@ -1300,7 +1319,7 @@ impl Runner {
             } else {
                 let outer = match kv.store[j].as_ref() {
                     Some(Stored::Colored(kf)) => kf,
-                    _ => return Err(Stop::Failed("Schlüsselbild fehlt (intern).".into())),
+                    _ => return Err(Stop::Failed(tr("Schlüsselbild fehlt (intern).").into())),
                 };
                 let inner = if j + 1 < k {
                     match kv.store[j + 1].as_ref() {

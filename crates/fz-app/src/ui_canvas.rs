@@ -6,6 +6,7 @@ use eframe::egui::{
 };
 use fz_core::types::flags;
 use fz_engine::Phase;
+use fz_i18n::{tr, trf};
 
 use crate::app::App;
 use crate::theme::{self, icon};
@@ -89,7 +90,7 @@ impl App {
             painter.text(
                 rect.center(),
                 Align2::CENTER_CENTER,
-                "Wird berechnet …",
+                tr("Wird berechnet …"),
                 egui::FontId::proportional(16.0),
                 p.text_weak,
             );
@@ -106,7 +107,7 @@ impl App {
     fn paint_view_progress(&self, ui: &egui::Ui, rect: Rect) {
         let p = theme::pal(ui);
         let current = self.status.view_generation == self.current_gen && !self.view_dirty;
-        let (frac, label) = if current { view_progress_label(&self.status) } else { (0.0, "Vorschau".to_string()) };
+        let (frac, label) = if current { view_progress_label(&self.status) } else { (0.0, tr("Vorschau").to_string()) };
         let painter = ui.painter().with_clip_rect(rect);
         let bar = Rect::from_min_size(rect.min, Vec2::new(rect.width(), 8.0));
         painter.rect_filled(bar, CornerRadius::ZERO, Color32::from_black_alpha(150));
@@ -245,11 +246,11 @@ impl App {
                 let (px, py) = to_px(pos);
                 // c in voller Präzision (ADR 005): an tiefen Orten zählt jede Stelle
                 let c = self.enter_julia_at(px, py);
-                self.toasts.info(format!("Julia-Menge zu c = {:.6} {:+.6}i", c.0, c.1));
+                self.toasts.info(trf!("Julia-Menge zu c = {}", theme::complex_text(c)));
             } else if self.loc.julia.is_some() {
-                self.toasts.info("Schon im Julia-Modus – „J“ führt zurück zur Übersicht.");
+                self.toasts.info(tr("Schon im Julia-Modus – „J“ führt zurück zur Übersicht."));
             } else {
-                self.toasts.info("Dieses Fraktal hat keinen Julia-Modus.");
+                self.toasts.info(tr("Dieses Fraktal hat keinen Julia-Modus."));
             }
         }
         if (resp.secondary_clicked() || resp.clicked_by(PointerButton::Middle))
@@ -279,12 +280,12 @@ impl App {
                 let v = if raw.flags & flags::LYAPUNOV != 0 {
                     format!("λ = {:.3}", raw.de)
                 } else if raw.flags & flags::CONVERGED != 0 {
-                    format!("Lösung {} nach {} Schritten", flags::root_index(raw.flags) + 1, raw.n)
+                    trf!("Lösung {} nach {} Schritten", flags::root_index(raw.flags) + 1, raw.n)
                 } else if raw.flags & flags::ESCAPED != 0 {
                     // glatte Iterationszahl ν = n + frac (für Iterationsregeln und den Iterationsmodus)
                     format!("Iteration {}", crate::ui_colors::iter_text(raw.n as f64 + raw.frac as f64))
                 } else if raw.flags & flags::INTERIOR != 0 {
-                    "innen".to_string()
+                    tr("innen").to_string()
                 } else {
                     String::new()
                 };
@@ -311,21 +312,21 @@ impl App {
                         ui.horizontal(|ui| {
                             ui.label(RichText::new(icon::HAND_WAVING).size(26.0).color(p.accent));
                             ui.vertical(|ui| {
-                                ui.label(RichText::new("Willkommen bei Fractalzoom!").heading());
-                                ui.label("Entdecke unendlich detailreiche Formen – einfach mit der Maus:");
+                                ui.label(RichText::new(tr("Willkommen bei Fractalzoom!")).heading());
+                                ui.label(tr("Entdecke unendlich detailreiche Formen – einfach mit der Maus:"));
                             });
                         });
                         ui.add_space(4.0);
                         egui::Grid::new("hinweis").num_columns(2).spacing([16.0, 4.0]).show(ui, |ui| {
                             for (k, t) in [
-                                ("Mausrad", "hinein- und herauszoomen (an der Mausposition)"),
-                                ("Ziehen", "Bild verschieben"),
-                                ("Doppelklick", "4× hineinzoomen, dort zentriert"),
-                                ("Rechtsklick", "herauszoomen"),
-                                ("Entdecken (E)", "Vorschläge für spannende Stellen"),
-                                ("Seitenleiste", "andere Fraktale, Farben und berühmte Orte"),
-                                ("Bild speichern", "die Stelle in bis zu 4K sichern (oben rechts, auch als Video)"),
-                                ("F1", "alle Tastenkürzel und Tipps"),
+                                (tr("Mausrad"), tr("hinein- und herauszoomen (an der Mausposition)")),
+                                (tr("Ziehen"), tr("Bild verschieben")),
+                                (tr("Doppelklick"), tr("4× hineinzoomen, dort zentriert")),
+                                (tr("Rechtsklick"), tr("herauszoomen")),
+                                (tr("Entdecken (E)"), tr("Vorschläge für spannende Stellen")),
+                                (tr("Seitenleiste"), tr("andere Fraktale, Farben und berühmte Orte")),
+                                (tr("Bild speichern"), tr("die Stelle in bis zu 4K sichern (oben rechts, auch als Video)")),
+                                ("F1", tr("alle Tastenkürzel und Tipps")),
                             ] {
                                 ui.label(RichText::new(k).strong().color(p.accent));
                                 ui.label(t);
@@ -334,10 +335,10 @@ impl App {
                         });
                         ui.add_space(6.0);
                         ui.horizontal(|ui| {
-                            if theme::primary_button(ui, "Los geht's").clicked() {
+                            if theme::primary_button(ui, tr("Los geht's")).clicked() {
                                 self.settings.show_start_hint = false;
                             }
-                            if theme::button(ui, "Hilfe öffnen").clicked() {
+                            if theme::button(ui, tr("Hilfe öffnen")).clicked() {
                                 self.settings.show_start_hint = false;
                                 self.dialog = crate::app::Dialog::Help;
                             }
@@ -391,8 +392,11 @@ impl App {
 
     /// Unaufdringlicher Hinweis oben in der Bildmitte: Hier ist die Rechengenauigkeit erschöpft.
     fn precision_hint(&mut self, ctx: &egui::Context, rect: Rect) {
-        let julia = self.loc.julia.is_some();
-        let what = if julia { "diese Julia-Menge" } else { "dieses Fraktal" };
+        let text = if self.loc.julia.is_some() {
+            tr("Grenze der Rechengenauigkeit: Tiefer kann Fractalzoom diese Julia-Menge noch nicht berechnen.")
+        } else {
+            tr("Grenze der Rechengenauigkeit: Tiefer kann Fractalzoom dieses Fraktal noch nicht berechnen.")
+        };
         let mut zoom_out = false;
         egui::Area::new(egui::Id::unique("genauigkeitsgrenze"))
             .order(egui::Order::Foreground)
@@ -409,22 +413,16 @@ impl App {
                         ui.set_max_width((rect.width() - 60.0).max(240.0));
                         ui.horizontal_wrapped(|ui| {
                             ui.label(RichText::new(icon::WARNING).size(16.0).color(Color32::from_rgb(245, 180, 70)));
-                            ui.label(
-                                RichText::new(format!(
-                                    "Grenze der Rechengenauigkeit: Tiefer kann Fractalzoom {what} noch nicht berechnen."
-                                ))
-                                .color(Color32::WHITE),
-                            )
-                            .on_hover_text(
+                            ui.label(RichText::new(text).color(Color32::WHITE)).on_hover_text(tr(
                                 "Ab hier reichen die Nachkommastellen der Rechnung nicht mehr aus: Das Bild zeigt keine \
                                  echten Details mehr, sondern Rechenrauschen (körnige Flächen). Zoome heraus, um wieder \
                                  ein scharfes Bild zu sehen. Mandelbrot, Multibrot, Tricorn und Burning Ship (auch im \
                                  Julia-Modus), Kehrwert-Mandelbrot und Lambda lassen sich dagegen fast beliebig tief \
                                  erkunden.",
-                            );
+                            ));
                             if ui
-                                .add(egui::Button::new(RichText::new("Herauszoomen").color(Color32::WHITE)).small())
-                                .on_hover_text("Zurück zu einer Tiefe, die noch genau gerechnet wird")
+                                .add(egui::Button::new(RichText::new(tr("Herauszoomen")).color(Color32::WHITE)).small())
+                                .on_hover_text(tr("Zurück zu einer Tiefe, die noch genau gerechnet wird"))
                                 .clicked()
                             {
                                 zoom_out = true;
@@ -469,35 +467,43 @@ impl App {
                         ui.set_max_width(card_w * items.len().max(1) as f32);
                     }
                     ui.horizontal(|ui| {
-                        let title = if narrow { format!("{}  Vorschläge", icon::SPARKLE) } else { format!("{}  Vorschläge in der Nähe", icon::SPARKLE) };
+                        let title = if narrow {
+                            format!("{}  {}", icon::SPARKLE, tr("Vorschläge"))
+                        } else {
+                            format!("{}  {}", icon::SPARKLE, tr("Vorschläge in der Nähe"))
+                        };
                         ui.label(RichText::new(title).heading());
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if theme::icon_button(ui, icon::X, "Schließen (Esc)", true).clicked() {
+                            if theme::icon_button(ui, icon::X, tr("Schließen (Esc)"), true).clicked() {
                                 close = true;
                             }
                             let (glyph, tip) = if collapsed {
-                                (icon::CARET_UP, "Vorschaubilder zeigen")
+                                (icon::CARET_UP, tr("Vorschaubilder zeigen"))
                             } else {
-                                (icon::CARET_DOWN, "Leiste einklappen (die Rahmen im Bild bleiben sichtbar)")
+                                (icon::CARET_DOWN, tr("Leiste einklappen (die Rahmen im Bild bleiben sichtbar)"))
                             };
                             if theme::icon_button(ui, glyph, tip, true).clicked() {
                                 toggle = true;
                             }
-                            let again_label = if narrow { icon::ARROWS_CLOCKWISE.to_string() } else { format!("{}  Andere Vorschläge", icon::ARROWS_CLOCKWISE) };
-                            if theme::button(ui, again_label).on_hover_text("Andere Vorschläge").clicked() {
+                            let again_label = if narrow { icon::ARROWS_CLOCKWISE.to_string() } else { format!("{}  {}", icon::ARROWS_CLOCKWISE, tr("Andere Vorschläge")) };
+                            if theme::button(ui, again_label).on_hover_text(tr("Andere Vorschläge")).clicked() {
                                 again = true;
                             }
                             if crate::discover::minibrot_possible(&self.loc) {
                                 let label = match &self.minibrot {
                                     Some(s) if narrow => format!("{}  {:.0} %", icon::CROSSHAIR, s.progress * 100.0),
-                                    Some(s) => format!("{}  Suche Minibrot … {:.0} %", icon::CROSSHAIR, s.progress * 100.0),
+                                    Some(s) => format!(
+                                        "{}  {}",
+                                        icon::CROSSHAIR,
+                                        trf!("Suche Minibrot … {} %", fz_i18n::dec(s.progress as f64 * 100.0, 0))
+                                    ),
                                     None if narrow => icon::CROSSHAIR.to_string(),
-                                    None => format!("{}  Zum nächsten Minibrot", icon::CROSSHAIR),
+                                    None => format!("{}  {}", icon::CROSSHAIR, tr("Zum nächsten Minibrot")),
                                 };
                                 let tip = if self.minibrot.is_some() {
-                                    "Suche abbrechen"
+                                    tr("Suche abbrechen")
                                 } else {
-                                    "Sucht das nächste Minibrot nahe der Bildmitte und fliegt hin (Taste M)"
+                                    tr("Sucht das nächste Minibrot nahe der Bildmitte und fliegt hin (Taste M)")
                                 };
                                 if theme::button(ui, label).on_hover_text(tip).clicked() {
                                     minibrot = true;
@@ -511,7 +517,7 @@ impl App {
                     if !narrow {
                         theme::hint(
                             ui,
-                            "Klicke auf ein Bild, um dorthin zu fliegen. Die Rahmen im Bild zeigen, wo es liegt.",
+                            tr("Klicke auf ein Bild, um dorthin zu fliegen. Die Rahmen im Bild zeigen, wo es liegt."),
                         );
                     }
                     ui.add_space(4.0);
@@ -597,11 +603,11 @@ impl App {
 pub fn view_progress_label(st: &fz_engine::EngineStatus) -> (f32, String) {
     let pct = |f: f32| (f.clamp(0.0, 1.0) * 100.0).floor() as u32;
     match st.phase {
-        Phase::Reference => (st.progress, format!("Referenz {} %", pct(st.progress))),
-        Phase::Table => (0.0, "Sprungtabelle".to_string()),
-        Phase::Preview => (0.03, "Vorschau".to_string()),
-        Phase::Pixels => (st.progress, format!("Pixel {} %", pct(st.progress))),
-        Phase::Idle | Phase::Done => (1.0, "Fertig".to_string()),
+        Phase::Reference => (st.progress, trf!("Referenz {} %", pct(st.progress))),
+        Phase::Table => (0.0, tr("Sprungtabelle").to_string()),
+        Phase::Preview => (0.03, tr("Vorschau").to_string()),
+        Phase::Pixels => (st.progress, trf!("Pixel {} %", pct(st.progress))),
+        Phase::Idle | Phase::Done => (1.0, tr("Fertig").to_string()),
     }
 }
 
@@ -637,6 +643,10 @@ mod tests {
         assert_eq!(view_progress_label(&st(Phase::Table, 0.0)).1, "Sprungtabelle");
         let (f, _) = view_progress_label(&st(Phase::Pixels, 0.5));
         assert!((f - 0.5).abs() < 1e-6);
+        fz_i18n::with_lang(fz_i18n::Lang::En, || {
+            assert_eq!(view_progress_label(&st(Phase::Pixels, 0.72)).1, "Pixels 72 %");
+            assert_eq!(view_progress_label(&st(Phase::Reference, 0.354)).1, "Reference 35 %");
+        });
     }
 
     #[test]

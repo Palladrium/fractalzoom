@@ -375,7 +375,7 @@ impl GpuRenderer {
                     // Eigene Staging-Puffer (MAP_READ, nie doppelt gemappt): Scheitert das Mappen,
                     // ist das Gerät unbrauchbar. Nach `Device::destroy` kommt der Device-Lost-Rückruf
                     // in wgpu 30 nicht, die Engine würde sonst endlos neu versuchen.
-                    let why = "map_async fehlgeschlagen (Gerät zerstört oder verloren)";
+                    let why = fz_i18n::tr("map_async fehlgeschlagen (Gerät zerstört oder verloren)");
                     self.mark_lost(why);
                     return Err(GpuError::DeviceLost(why.into()));
                 }
@@ -392,10 +392,7 @@ impl GpuRenderer {
             probes += 1;
             let now = Instant::now();
             if now >= deadline {
-                return Err(GpuError::Busy(format!(
-                    "Auslesen nach {} ms nicht fertig",
-                    timeout.as_millis()
-                )));
+                return Err(GpuError::Busy(fz_i18n::trf!("Auslesen nach {} ms nicht fertig", timeout.as_millis())));
             }
             let _ = dev.poll(wgpu::PollType::Poll);
             std::thread::sleep(pause.min(deadline - now));

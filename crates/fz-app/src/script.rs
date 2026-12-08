@@ -312,6 +312,9 @@ pub enum Action {
         /// „Tiefzoom: Schnell“
         #[serde(default)]
         fast_deep_zoom: Option<bool>,
+        /// Sprache der Oberfläche: `auto`, `de`, `en` (wirkt sofort)
+        #[serde(default)]
+        language: Option<String>,
     },
     /// Reiter „Farben“: alle einklappbaren Gruppen öffnen (`true`) oder schließen.
     ColorGroups {

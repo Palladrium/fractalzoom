@@ -60,7 +60,7 @@ impl Resolution {
     }
     pub fn long_label(self) -> &'static str {
         match self {
-            Resolution::R240 => "240p (426 × 240): sehr klein, am schnellsten",
+            Resolution::R240 => fz_i18n::tr("240p (426 × 240): sehr klein, am schnellsten"),
             Resolution::R480 => "480p (SD, 854 × 480)",
             Resolution::R720 => "720p (HD, 1280 × 720)",
             Resolution::R1080 => "1080p (Full HD, 1920 × 1080)",
@@ -127,6 +127,38 @@ pub enum InteriorChoice {
     Off,
 }
 
+/// Sprache der Oberfläche. „Automatisch“ folgt der Windows-Anzeigesprache (Deutsch für `de-*`, sonst
+/// Englisch); `FZ_LANG=de|en` geht beim Start vor (für Tests).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum LanguageChoice {
+    #[default]
+    Auto,
+    De,
+    En,
+}
+
+impl LanguageChoice {
+    /// Die Sprache, die diese Wahl bedeutet (bei „Automatisch“: `FZ_LANG` bzw. Windows).
+    pub fn resolve(self) -> fz_i18n::Lang {
+        match self {
+            LanguageChoice::Auto => fz_i18n::auto_lang(),
+            LanguageChoice::De => fz_i18n::Lang::De,
+            LanguageChoice::En => fz_i18n::Lang::En,
+        }
+    }
+
+    /// Aus der Automatik (`auto`, `de`, `en`).
+    pub fn from_code(s: &str) -> Option<LanguageChoice> {
+        match s.trim().to_ascii_lowercase().as_str() {
+            "auto" | "automatisch" => Some(LanguageChoice::Auto),
+            other => fz_i18n::Lang::from_code(other).map(|l| match l {
+                fz_i18n::Lang::De => LanguageChoice::De,
+                fz_i18n::Lang::En => LanguageChoice::En,
+            }),
+        }
+    }
+}
+
 /// Alles, was zwischen zwei Starts erhalten bleibt.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -165,6 +197,8 @@ pub struct Settings {
     /// Expertenmodus: Fachangaben (Periode, Präperiode, Multiplikator, Atom-Domäne) in den
     /// Entdecken-Werkzeugen zeigen (Entscheidung P7: standardmäßig aus).
     pub expert_mode: bool,
+    /// Sprache der Oberfläche (Automatisch, Deutsch, English).
+    pub language: LanguageChoice,
 }
 
 impl Default for Settings {
@@ -190,6 +224,7 @@ impl Default for Settings {
             places_all_formulas: false,
             interest_map: false,
             expert_mode: false,
+            language: LanguageChoice::Auto,
         }
     }
 }
@@ -222,7 +257,7 @@ impl Settings {
         let bytes = match std::fs::read(path) {
             Ok(b) => b,
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => return (Settings::default(), None),
-            Err(e) => return (Settings::default(), Some(format!("Einstellungen nicht lesbar: {e}"))),
+            Err(e) => return (Settings::default(), Some(fz_i18n::trf!("Einstellungen nicht lesbar: {}", e))),
         };
         match serde_json::from_slice::<Settings>(&bytes) {
             Ok(mut s) => {
@@ -235,7 +270,7 @@ impl Settings {
                 log::warn!("Einstellungen beschädigt ({e}), beiseitegelegt als {}", bak.display());
                 (
                     Settings::default(),
-                    Some("Die Einstellungen waren beschädigt und wurden auf Standardwerte zurückgesetzt.".into()),
+                    Some(fz_i18n::tr("Die Einstellungen waren beschädigt und wurden auf Standardwerte zurückgesetzt.").into()),
                 )
             }
         }
@@ -243,7 +278,7 @@ impl Settings {
 
     pub fn save(&self, path: &Path) -> Result<(), String> {
         let json = serde_json::to_vec_pretty(self).map_err(|e| e.to_string())?;
-        crate::paths::atomic_write(path, &json).map_err(|e| format!("Einstellungen nicht gespeichert: {e}"))
+        crate::paths::atomic_write(path, &json).map_err(|e| fz_i18n::trf!("Einstellungen nicht gespeichert: {}", e))
     }
 }
 

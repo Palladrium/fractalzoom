@@ -1,0 +1,13 @@
+[package]
+name = "fz-i18n"
+description = "Fractalzoom: Sprache der Oberfläche (Deutsch/Englisch), Texttabellen, Zahlenformat"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

@@ -40,6 +40,7 @@ use fz_core::nucleus_pert::{self as np, PertNewtonOptions, PertNucleus, PertRef}
 use fz_core::reference::{self, OrbitOptions, PeriodStop, RefKind, Reference};
 use fz_core::structure::{self, FinderOptions};
 use fz_core::{CFexp, Fexp, Location, RefPoint};
+use fz_i18n::{tr, trf};
 use parking_lot::Mutex;
 use rayon::prelude::*;
 
@@ -105,7 +106,7 @@ pub(crate) fn spawn_minibrot(location: Location, width: u32, height: u32) -> Min
                 Err(e) => MinibrotEvent::Failed(e),
             }
         },
-        || MinibrotEvent::Failed("interner Fehler".into()),
+        || MinibrotEvent::Failed(tr("interner Fehler").into()),
     );
     MinibrotHandle { events: rx, cancel }
 }
@@ -261,13 +262,13 @@ impl<'a> Ctx<'a> {
         self.measured(r.seconds, r.orbit.z.len(), pt.frac_bits);
         // Kurze Orbits ohne BLA und ohne Pool (ein Pool-Auftrag wartet unter Last länger, als er dauert)
         let pref = if PertRef::worth_bla(&r) { pool().install(|| PertRef::new(r, dc_max)) } else { PertRef::new(r, None) };
-        pref.ok_or_else(|| Miss { stop: true, msg: "Für diese Formel gibt es keine Kernsuche.".into() })
+        pref.ok_or_else(|| Miss { stop: true, msg: tr("Für diese Formel gibt es keine Kernsuche.").into() })
     }
 
     /// Erste Phase: Newton per Perturbation ab `start` (Versatz zum Bezugspunkt). `later_s`: Zeit
     /// der Phasen danach (für die Restzeit). Prüft den Abstand nicht.
     fn approach(&self, pref: &PertRef, start: CFexp, p: u32, max_dist_log2: f64, later_s: f64) -> Result<PertNucleus, Miss> {
-        self.rep.phase(format!("Kern der Periode {} annähern", structure::thousands(p)));
+        self.rep.phase(trf!("Kern der Periode {} annähern", structure::thousands(p)));
         let t = Instant::now();
         let hp = 2.0 * self.hp_seconds(p as u64, pref.point().frac_bits);
         // Erst ab dem dritten Newton-Schritt melden (die Phase dauert meist Millisekunden; vorher wäre die
@@ -281,7 +282,7 @@ impl<'a> Ctx<'a> {
         let opts = PertNewtonOptions { max_dist_log2: Some(max_dist_log2), ..Default::default() };
         pref.newton(np::fe(start), p, &opts, self.cancel, &on_step).map_err(|e| match e {
             NucleusError::Cancelled => Miss::cancelled(),
-            e => Miss { stop: false, msg: format!("Newton fand keinen Kern (Periode {p}): {e:?}") },
+            e => Miss { stop: false, msg: trf!("Newton fand keinen Kern (Periode {}): {}", p, format!("{e:?}")) },
         })
     }
 
@@ -333,7 +334,7 @@ impl<'a> Ctx<'a> {
                 let key = st.eval * 1000 + expected;
                 if g.phase_sent != key {
                     g.phase_sent = key;
-                    self.rep.phase(format!(
+                    self.rep.phase(trf!(
                         "Kern der Periode {} genau berechnen ({} von {})",
                         structure::thousands(p),
                         st.eval + 1,
@@ -359,11 +360,11 @@ impl<'a> Ctx<'a> {
         let rf = nucleus::refine_from(f, &c0, p, self.loc, first, &opts, self.cancel, &on_status)
             .map_err(|e| match e {
                 NucleusError::Cancelled => Miss::cancelled(),
-                e => Miss { stop: false, msg: format!("Kern der Periode {p} nicht gefunden: {e:?}") },
+                e => Miss { stop: false, msg: trf!("Kern der Periode {} nicht gefunden: {}", p, format!("{e:?}")) },
             })?;
         // Kern muss in der Nähe liegen (Newton kann zu einem anderen Kern gleicher Periode laufen)
         if dist_log2(&rf.nucleus.point, &start_pt) > max_dist_log2 {
-            return Err(Miss { stop: false, msg: format!("Kern der Periode {p} liegt zu weit weg.") });
+            return Err(Miss { stop: false, msg: trf!("Kern der Periode {} liegt zu weit weg.", p) });
         }
         log::info!(
             "Kernsuche p{p}: Perturbation {} Schritte ({:.2} s), Hochpräzision {} Auswertungen {:?} s, Größe 2^{:.1}",
@@ -390,7 +391,7 @@ impl<'a> Ctx<'a> {
     fn check_dist(&self, pn: &PertNucleus, start: CFexp, max_dist_log2: f64) -> Result<(), Miss> {
         let d = np::abs_log2(pn.offset - np::fe(start));
         if d > max_dist_log2 {
-            return Err(Miss { stop: false, msg: format!("Kern der Periode {} liegt zu weit weg.", pn.period) });
+            return Err(Miss { stop: false, msg: trf!("Kern der Periode {} liegt zu weit weg.", pn.period) });
         }
         Ok(())
     }
@@ -469,7 +470,7 @@ fn precise_base(loc: &Location, h: u32) -> Location {
 
 fn unsupported(loc: &Location) -> Option<String> {
     (!fz_core::hp::is_power_formula(loc.formula) || loc.julia.is_some())
-        .then(|| "Minibrots und Spiralen gibt es nur bei Mandelbrot und Multibrot (ohne Julia-Modus).".to_string())
+        .then(|| tr("Minibrots und Spiralen gibt es nur bei Mandelbrot und Multibrot (ohne Julia-Modus).").to_string())
 }
 
 /// Punkte auf zwei Ringen um die Mitte (Radius 0,25 und 0,5 halbe Diagonalen, je 8 Winkel).
@@ -493,14 +494,14 @@ fn search(loc: &Location, w: u32, h: u32, cancel: &AtomicBool, rep: &dyn Report)
     let max_iter = loc.max_iter.saturating_mul(4).clamp(10_000, 20_000_000);
     let c = Ctx::new(loc, h, hd, cancel, rep);
     let stopped = |e: Miss| if cancel.load(Ordering::Relaxed) { "abgebrochen".to_string() } else { e.msg };
-    let mut last_err = String::from("Kein Minibrot in der Nähe gefunden.");
+    let mut last_err = String::from(tr("Kein Minibrot in der Nähe gefunden."));
     let near = hd.log2_abs() + 1.0;
     let zero = CFexp::ZERO;
 
     // 1) Hochpräzisionsorbit der Mitte: Ball-Periode mit der halben Diagonale (nächstes Minibrot nahe
     //    der Mitte), sonst mit dem ganzen Bild (aus dem gespeicherten Orbit). Er ist zugleich der
     //    Perturbationsbezug für alle Kandidaten (BLA bis 4 halbe Diagonalen).
-    rep.phase("Periode des nächsten Minibrots suchen".into());
+    rep.phase(tr("Periode des nächsten Minibrots suchen").into());
     let pref = c.reference(&center, Stop::Ball(scale(hd, 0.5)), max_iter, Some(scale(hd, 4.0))).map_err(stopped)?;
     let p_center = match pref.reference().ball_period {
         Some(p) => Some(p),
@@ -531,7 +532,7 @@ fn search(loc: &Location, w: u32, h: u32, cancel: &AtomicBool, rep: &dyn Report)
     //    Perioden k·p sind Satelliten-Knospen des aktuellen Minibrots (keine Inseln) und zählen nicht.
     //    Ball-Periode und Newton je Punkt per Perturbation, alle Punkte parallel.
     let p_here = center_pn.as_ref().map(|pn| pn.period);
-    rep.phase("Kleinere Minibrots in der Umgebung suchen".into());
+    rep.phase(tr("Kleinere Minibrots in der Umgebung suchen").into());
     let ring = ring_offsets(hd);
     let t_ring = Instant::now();
     let done = AtomicU32::new(0);
@@ -583,7 +584,7 @@ fn search(loc: &Location, w: u32, h: u32, cancel: &AtomicBool, rep: &dyn Report)
     if !cands.is_empty() && !pref.escaped_early() {
         // Newton per Perturbation für alle Kandidaten parallel, dann Hochpräzision nur für den
         // kleinsten tieferen (wie V1: kleinste Periode zuerst)
-        rep.phase(format!("{} kleinere Minibrots annähern", cands.len()));
+        rep.phase(trf!("{} kleinere Minibrots annähern", cands.len()));
         let opts = PertNewtonOptions { max_dist_log2: Some(near), ..Default::default() };
         let t = Instant::now();
         let hp = 2.0 * c.hp_seconds(cands[0].0 as u64, base.frac_bits);
@@ -612,11 +613,11 @@ fn search(loc: &Location, w: u32, h: u32, cancel: &AtomicBool, rep: &dyn Report)
                     }
                 }
                 Ok(pn) if c.check_dist(&pn, *off, near).is_err() => {
-                    last_err = format!("Kern der Periode {} liegt zu weit weg.", pn.period)
+                    last_err = trf!("Kern der Periode {} liegt zu weit weg.", pn.period)
                 }
                 Ok(_) => {}
                 Err(NucleusError::Cancelled) => return Err("abgebrochen".into()),
-                Err(e) => last_err = format!("Newton fand keinen Kern: {e:?}"),
+                Err(e) => last_err = trf!("Newton fand keinen Kern: {}", format!("{e:?}")),
             }
         }
     } else if !cands.is_empty() {
@@ -725,7 +726,7 @@ pub(crate) fn spawn_structures(location: Location, width: u32, height: u32) -> N
                 Err(_) => NavEvent::Cancelled,
             }
         },
-        || NavEvent::Failed("interner Fehler".into()),
+        || NavEvent::Failed(tr("interner Fehler").into()),
     );
     NavHandle { events: rx, cancel }
 }
@@ -746,7 +747,7 @@ pub(crate) fn spawn_target(location: Location, width: u32, height: u32, req: Tar
                 Err(e) => NavEvent::Failed(e),
             }
         },
-        || NavEvent::Failed("interner Fehler".into()),
+        || NavEvent::Failed(tr("interner Fehler").into()),
     );
     NavHandle { events: rx, cancel }
 }
@@ -783,8 +784,8 @@ fn target(
             let at = point_at(*x, *y);
             let sp = loc.spacing(h);
             let r = Fexp::new(sp.m * radius_frac.max(0.005) * h as f64, sp.e);
-            let mut last = String::from("Hier ist keine Form mit Minibrot zu finden. Klicke näher an eine Verzierung.");
-            rep.phase("Mitte der Form suchen".into());
+            let mut last = String::from(tr("Hier ist keine Form mit Minibrot zu finden. Klicke näher an eine Verzierung."));
+            rep.phase(tr("Mitte der Form suchen").into());
             let pref = c.reference(&at, Stop::Ball(r), max_iter, Some(scale(r, 16.0))).map_err(|e| e.msg)?;
             let mut tried: Vec<(u32, Option<PertNucleus>)> = Vec::new();
             for round in 0..3 {
@@ -831,14 +832,14 @@ fn target(
             Err(last)
         }
         TargetRequest::SpiralAt { x, y } => {
-            rep.phase("Spiralzentrum suchen".into());
+            rep.phase(tr("Spiralzentrum suchen").into());
             let at = point_at(*x, *y);
             // Reserve von 2^200 für den Spiralflug (Newton im Festkomma, mehr Bits kosten wenig)
             let bits = base.frac_bits.max(bits_for_zoom(loc.zoom_log2 + structure::SPIRAL_ZOOM_STEP_LOG2 + 200.0, h) + 40);
             let radius = hd.log2_abs() + 0.5;
             let m = structure::spiral_near(f, &at, radius, 24, max_iter, bits, cancel, &|x| rep.progress(x))
                 .map_err(|_| "abgebrochen".to_string())?
-                .ok_or_else(|| "Hier ist kein Spiralzentrum zu finden. Versuche es an einer anderen Stelle.".to_string())?;
+                .ok_or_else(|| tr("Hier ist kein Spiralzentrum zu finden. Versuche es an einer anderen Stelle.").to_string())?;
             let zoom = loc.zoom_log2 + structure::SPIRAL_ZOOM_STEP_LOG2;
             let mut l = structure::spiral_location(loc, &m.point, zoom, h);
             l.max_iter = loc.max_iter;
@@ -852,7 +853,7 @@ fn target(
         }
         TargetRequest::Nucleus { point, period } => {
             // Bekannter Kern (z. B. Live-Hinweis): Orbit über genau eine Periode am Punkt, dann wie oben
-            rep.phase(format!("Kern der Periode {} berechnen", structure::thousands(*period)));
+            rep.phase(trf!("Kern der Periode {} berechnen", structure::thousands(*period)));
             let pref = c.reference(point, Stop::Exact(*period), *period as u64, None).map_err(|e| e.msg)?;
             let t = c.locate(&pref, zero, *period, f64::INFINITY).map_err(|e| e.msg)?;
             Ok(NavEvent::Minibrot(Box::new(t)))
@@ -883,7 +884,7 @@ fn many_minibrots(
     let r = Fexp::new(sp.m * radius_frac.clamp(0.005, 0.5) * h as f64, sp.e);
     let max_dist = scale(r, 2.0).log2_abs() + 1.5;
     let zero = CFexp::ZERO;
-    c.rep.phase("Minibrots in der Form suchen".into());
+    c.rep.phase(tr("Minibrots in der Form suchen").into());
     let center = RefPoint::center_of(base);
     let pref = c.reference(&center, Stop::Ball(scale(hd, 0.5)), max_iter, Some(scale(hd, 4.0))).map_err(|e| e.msg)?;
     // Perioden je Punkt (bei kurzem Bezug je Punkt ein eigener Hochpräzisionsorbit, wie V1)
@@ -929,9 +930,9 @@ fn many_minibrots(
     cands.sort_by_key(|(p, _)| *p);
     cands.truncate(2 * max_results);
     if cands.is_empty() {
-        return Err("Hier sind keine Minibrots zu finden.".into());
+        return Err(tr("Hier sind keine Minibrots zu finden.").into());
     }
-    c.rep.phase(format!("{} Minibrots annähern", cands.len()));
+    c.rep.phase(trf!("{} Minibrots annähern", cands.len()));
     // Newton per Perturbation (parallel), bei kurzem Bezug je Kandidat eigener Orbit
     let approached: Vec<Option<PertNucleus>> = if pref.escaped_early() {
         cands.iter().map(|_| None).collect()
@@ -956,7 +957,7 @@ fn many_minibrots(
         if c.cancelled() {
             return Err("abgebrochen".into());
         }
-        c.rep.phase(format!("Minibrot {} von {} genau berechnen (Periode {})", i + 1, n, structure::thousands(*p)));
+        c.rep.phase(trf!("Minibrot {} von {} genau berechnen (Periode {})", i + 1, n, structure::thousands(*p)));
         let res = match pn {
             Some(pn) => c.check_dist(&pn, *off, max_dist).and_then(|_| c.finish(&pref, *off, &pn, max_dist, 0.0)),
             None if pref.escaped_early() => {
@@ -981,7 +982,7 @@ fn many_minibrots(
         c.clock.send((i + 1) as f32 / n as f32);
     }
     if found.is_empty() {
-        return Err("Hier sind keine Minibrots zu finden.".into());
+        return Err(tr("Hier sind keine Minibrots zu finden.").into());
     }
     Ok(())
 }

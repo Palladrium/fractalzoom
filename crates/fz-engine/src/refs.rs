@@ -98,7 +98,7 @@ impl DeepView {
             (fz_core::PixelMap::Param, _) => "",
             (fz_core::PixelMap::Julia, false) => " · Julia",
             (fz_core::PixelMap::Julia, true) => " · Lambda-Julia",
-            (fz_core::PixelMap::Inverse, _) => " · Kehrwert",
+            (fz_core::PixelMap::Inverse, _) => fz_i18n::tr(" · Kehrwert"),
             (fz_core::PixelMap::Lambda, _) => " · Lambda",
         }
     }
@@ -611,7 +611,7 @@ pub(crate) fn spawn_with(
             let res = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 compute_with(&loc, w, h, &goal, 1.0, critical.as_ref(), &cancel, &p, stream_id)
             }))
-            .unwrap_or_else(|_| Err("Referenzrechnung abgestürzt".into()));
+            .unwrap_or_else(|_| Err(fz_i18n::tr("Referenzrechnung abgestürzt").into()));
             done(id, res);
         });
     if let Err(e) = spawned {

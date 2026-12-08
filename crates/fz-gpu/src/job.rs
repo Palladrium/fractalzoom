@@ -467,7 +467,7 @@ impl GpuRenderer {
         }
         let npix64 = tile.w as u64 * tile.h as u64;
         if npix64 > (u32::MAX / 2) as u64 {
-            return Err(GpuError::Unsupported("Kachel zu groß".into()));
+            return Err(GpuError::Unsupported(fz_i18n::tr("Kachel zu groß").into()));
         }
         let npix = npix64 as u32;
         let julia = loc.julia.is_some() && info.julia_capable;
@@ -554,7 +554,11 @@ impl GpuRenderer {
         let state_size = npix as u64 * state_stride;
         let limit = self.ctx.limits.max_storage_buffer_binding_size;
         if state_size > limit || state_size > self.ctx.limits.max_buffer_size {
-            return Err(GpuError::Unsupported(format!("Kachel zu groß für einen Auftrag ({state_size} Byte Zustand > {limit})")));
+            return Err(GpuError::Unsupported(fz_i18n::trf!(
+                "Kachel zu groß für einen Auftrag ({} Byte Zustand > {})",
+                state_size,
+                limit
+            )));
         }
 
         // ---- Parameter -----------------------------------------------------------------------

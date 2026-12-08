@@ -20,6 +20,7 @@ use crossbeam_channel::{Receiver, RecvTimeoutError, Sender, unbounded};
 use fz_color::Coloring;
 use fz_core::{Location, RawImage, RawPixel};
 use fz_gpu::{GpuContext, GpuError, GpuRenderer, KernelKey};
+use fz_i18n::{tr, trf};
 use parking_lot::Mutex;
 
 use crate::compile::Compiler;
@@ -126,7 +127,7 @@ impl EngineImpl {
         let (tx, rx) = unbounded();
         let shared = Arc::new(Shared {
             status: Mutex::new(EngineStatus {
-                message: "Start".into(),
+                message: tr("Start").into(),
                 ..Default::default()
             }),
             display: Mutex::new(None),
@@ -441,8 +442,9 @@ impl Worker {
             }
             Ok(Err(e)) => {
                 log::error!("GPU-Kern nicht nutzbar: {e}");
-                self.gpu_error = Some(format!(
-                    "GPU nicht nutzbar ({e}) – es wird auf der CPU gerechnet."
+                self.gpu_error = Some(trf!(
+                    "GPU nicht nutzbar ({}) – es wird auf der CPU gerechnet.",
+                    e
                 ));
                 if matches!(e, GpuError::DeviceLost(_)) {
                     self.lost = true;
@@ -451,7 +453,7 @@ impl Worker {
             Err(_) => {
                 log::error!("GPU-Kern: Absturz beim Start");
                 self.gpu_error = Some(
-                    "GPU nicht nutzbar (Absturz beim Start) – es wird auf der CPU gerechnet."
+                    tr("GPU nicht nutzbar (Absturz beim Start) – es wird auf der CPU gerechnet.")
                         .into(),
                 );
                 self.lost = true;
@@ -547,7 +549,7 @@ impl Worker {
     }
 
     pub fn backend_cpu(&self) -> String {
-        format!("CPU ({} Threads)", self.settings.cpu_threads.max(1))
+        trf!("CPU ({} Threads)", self.settings.cpu_threads.max(1))
     }
 
     /// Zielzeit pro Submit beim Bedienen (ADR 002: 16 ms, iGPU 8 ms).
@@ -588,9 +590,9 @@ impl Worker {
                 s.job = None;
             }
             self.gpu_error = Some(
-                "Die GPU ist ausgefallen (Treiber-Reset). Es wird auf der CPU weitergerechnet; \
-                 für die GPU bitte Fractalzoom neu starten."
-                    .into(),
+                tr("Die GPU ist ausgefallen (Treiber-Reset). Es wird auf der CPU weitergerechnet; \
+                    für die GPU bitte Fractalzoom neu starten.")
+                .into(),
             );
             let err = self.gpu_error.clone();
             self.set_status(|s| s.error = err);
@@ -620,7 +622,7 @@ impl Worker {
         self.set_status(|s| {
             s.backend = backend;
             s.error = err;
-            s.message = "Bereit".into();
+            s.message = tr("Bereit").into();
         });
         while !self.shutdown {
             let busy = self.view_runnable() || self.jobs_runnable();
@@ -634,7 +636,7 @@ impl Worker {
             }
             let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 if self.gpu.as_ref().is_some_and(|r| r.is_lost()) && !self.lost {
-                    self.on_gpu_error(&GpuError::DeviceLost("Gerät verloren".into()));
+                    self.on_gpu_error(&GpuError::DeviceLost(tr("Gerät verloren").into()));
                     self.restart_view_on_cpu();
                 }
                 self.schedule_step();
@@ -724,12 +726,12 @@ impl Worker {
             s.job = None;
         }
         if gpu_was_on {
-            self.on_gpu_error(&GpuError::DeviceLost("Absturz im GPU-Teil".into()));
+            self.on_gpu_error(&GpuError::DeviceLost(tr("Absturz im GPU-Teil").into()));
         }
         match self.current_view.clone() {
             Some((req, vgen)) if self.panics <= 3 && !self.newer_view_requested(vgen) => self.new_view(req, vgen),
             _ => self.set_status(|s| {
-                s.error = Some("Interner Fehler der Rechen-Engine – bitte die Ansicht ändern oder neu starten.".into());
+                s.error = Some(tr("Interner Fehler der Rechen-Engine – bitte die Ansicht ändern oder neu starten.").into());
                 s.phase = crate::Phase::Done;
                 s.progress = 1.0;
             }),
@@ -939,7 +941,7 @@ impl Worker {
         if self.tasks.iter().any(|t| t.id == id) {
             None
         } else {
-            Some(Err("Referenzrechnung verschwunden".into()))
+            Some(Err(tr("Referenzrechnung verschwunden").into()))
         }
     }
 

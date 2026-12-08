@@ -10,6 +10,7 @@
 //! Nachbearbeitung. Die Schritte ab der LUT stehen in [`shade`] (faerbung.md §3).
 
 use fz_core::types::{IterStats, RawImage, RawPixel, flags};
+use fz_i18n::n_;
 use serde::{Deserialize, Serialize};
 
 pub mod oklab;
@@ -160,12 +161,13 @@ pub enum Transfer {
 
 impl Transfer {
     pub const ALL: [Transfer; 4] = [Transfer::Histogram, Transfer::Log, Transfer::Sqrt, Transfer::Linear];
+    /// Deutscher Name; die Oberfläche übersetzt ihn beim Anzeigen (`fz_i18n::tr`).
     pub fn name_de(self) -> &'static str {
         match self {
-            Transfer::Linear => "Linear",
-            Transfer::Sqrt => "Wurzel",
-            Transfer::Log => "Logarithmisch",
-            Transfer::Histogram => "Automatisch (Histogramm)",
+            Transfer::Linear => n_("Linear"),
+            Transfer::Sqrt => n_("Wurzel"),
+            Transfer::Log => n_("Logarithmisch"),
+            Transfer::Histogram => n_("Automatisch (Histogramm)"),
         }
     }
 }
@@ -226,12 +228,13 @@ pub enum RuleKind {
 
 impl RuleKind {
     pub const ALL: [RuleKind; 4] = [RuleKind::Range, RuleKind::Below, RuleKind::Above, RuleKind::Periodic];
+    /// Deutscher Name; die Oberfläche übersetzt ihn beim Anzeigen (`fz_i18n::tr`).
     pub fn name_de(self) -> &'static str {
         match self {
-            RuleKind::Range => "Bereich (von … bis)",
-            RuleKind::Below => "Unter Iteration",
-            RuleKind::Above => "Ab Iteration",
-            RuleKind::Periodic => "Wiederkehrendes Band",
+            RuleKind::Range => n_("Bereich (von … bis)"),
+            RuleKind::Below => n_("Unter Iteration"),
+            RuleKind::Above => n_("Ab Iteration"),
+            RuleKind::Periodic => n_("Wiederkehrendes Band"),
         }
     }
 }

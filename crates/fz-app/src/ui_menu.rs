@@ -6,6 +6,7 @@
 use eframe::egui::{self, RichText};
 use fz_core::formula::FORMULAS;
 use fz_core::{Category, FormulaId};
+use fz_i18n::{n_, tr, trf};
 
 use crate::app::{App, Dialog};
 use crate::settings::{Resolution, Tab, ThemeChoice};
@@ -100,14 +101,14 @@ impl App {
     /// Der Menüknopf (in der Werkzeugleiste).
     pub fn main_menu_button(&mut self, ui: &mut egui::Ui) {
         let mut act: Option<MenuAction> = None;
-        let button = egui::Button::new(RichText::new(format!("{}  Menü", icon::LIST)))
+        let button = egui::Button::new(RichText::new(format!("{}  {}", icon::LIST, tr("Menü"))))
             .min_size(egui::vec2(0.0, 32.0))
             .corner_radius(egui::CornerRadius::same(theme::RADIUS));
         let r = egui::containers::menu::MenuButton::from_button(button).ui(ui, |ui| {
             ui.set_min_width(300.0);
             self.menu_contents(ui, &mut act);
         });
-        r.0.on_hover_text("Alle Funktionen mit ihren Tastenkürzeln");
+        r.0.on_hover_text(tr("Alle Funktionen mit ihren Tastenkürzeln"));
         if let Some(a) = act {
             let ctx = ui.ctx().clone();
             self.run_menu_action(&ctx, a);
@@ -121,25 +122,31 @@ impl App {
                 *act = Some(a);
             }
         };
-        ui.menu_button(format!("{}  Datei", icon::FILE), |ui| {
-            set(MenuAction::SaveImage, item(ui, icon::DOWNLOAD_SIMPLE, "Bild speichern …", "Strg+S", true));
-            set(MenuAction::Video, item(ui, icon::FILM_STRIP, "Zoomvideo erstellen …", "", true));
+        ui.menu_button(format!("{}  {}", icon::FILE, tr("Datei")), |ui| {
+            set(MenuAction::SaveImage, item(ui, icon::DOWNLOAD_SIMPLE, tr("Bild speichern …"), tr("Strg+S"), true));
+            set(MenuAction::Video, item(ui, icon::FILM_STRIP, tr("Zoomvideo erstellen …"), "", true));
             ui.separator();
-            set(MenuAction::OpenLocation, item(ui, icon::FOLDER_OPEN, "Ort öffnen (auch PNG) …", "Strg+O", true));
-            set(MenuAction::SaveLocation, item(ui, icon::FLOPPY_DISK, "Ort speichern unter …", "Strg+Umschalt+S", true));
-            set(MenuAction::CopyLocation, item(ui, icon::COPY, "Ort kopieren", "Strg+C", true));
-            set(MenuAction::PasteLocation, item(ui, icon::CLIPBOARD_TEXT, "Ort einfügen", "Strg+V", true));
+            set(
+                MenuAction::OpenLocation,
+                item(ui, icon::FOLDER_OPEN, tr("Ort öffnen (auch PNG) …"), tr("Strg+O"), true),
+            );
+            set(
+                MenuAction::SaveLocation,
+                item(ui, icon::FLOPPY_DISK, tr("Ort speichern unter …"), tr("Strg+Umschalt+S"), true),
+            );
+            set(MenuAction::CopyLocation, item(ui, icon::COPY, tr("Ort kopieren"), tr("Strg+C"), true));
+            set(MenuAction::PasteLocation, item(ui, icon::CLIPBOARD_TEXT, tr("Ort einfügen"), tr("Strg+V"), true));
             ui.separator();
-            set(MenuAction::OpenDataFolder, item(ui, icon::FOLDER, "Datenordner öffnen", "", true));
-            set(MenuAction::OpenLog, item(ui, icon::FILE_TEXT, "Protokoll öffnen (fractalzoom.log)", "", true));
+            set(MenuAction::OpenDataFolder, item(ui, icon::FOLDER, tr("Datenordner öffnen"), "", true));
+            set(MenuAction::OpenLog, item(ui, icon::FILE_TEXT, tr("Protokoll öffnen (fractalzoom.log)"), "", true));
             ui.separator();
-            set(MenuAction::Quit, item(ui, icon::SIGN_OUT, "Beenden", "Alt+F4", true));
+            set(MenuAction::Quit, item(ui, icon::SIGN_OUT, tr("Beenden"), "Alt+F4", true));
         });
-        ui.menu_button(format!("{}  Ansicht", icon::MONITOR), |ui| {
-            set(MenuAction::TogglePanel, check(ui, self.settings.side_panel_open, "Seitenleiste", "P"));
+        ui.menu_button(format!("{}  {}", icon::MONITOR, tr("Ansicht")), |ui| {
+            set(MenuAction::TogglePanel, check(ui, self.settings.side_panel_open, tr("Seitenleiste"), "P"));
             let full = ui.input(|i| i.viewport().fullscreen.unwrap_or(false));
-            set(MenuAction::ToggleFullscreen, check(ui, full, "Vollbild", "F11"));
-            ui.menu_button(format!("{}  Auflösung beim Erkunden", icon::FRAME_CORNERS), |ui| {
+            set(MenuAction::ToggleFullscreen, check(ui, full, tr("Vollbild"), "F11"));
+            ui.menu_button(format!("{}  {}", icon::FRAME_CORNERS, tr("Auflösung beim Erkunden")), |ui| {
                 for r in Resolution::ALL {
                     let on = self.settings.explore_resolution == r;
                     let g = if on { icon::RADIO_BUTTON } else { icon::CIRCLE };
@@ -149,39 +156,57 @@ impl App {
             let dark = self.settings.theme == ThemeChoice::Dark;
             set(
                 MenuAction::Theme(if dark { ThemeChoice::Light } else { ThemeChoice::Dark }),
-                item(ui, if dark { icon::SUN } else { icon::MOON }, if dark { "Helles Design" } else { "Dunkles Design" }, "", true),
+                item(
+                    ui,
+                    if dark { icon::SUN } else { icon::MOON },
+                    if dark { tr("Helles Design") } else { tr("Dunkles Design") },
+                    "",
+                    true,
+                ),
             );
             ui.separator();
-            set(MenuAction::RotateLeft, item(ui, icon::ARROW_COUNTER_CLOCKWISE, "Nach links drehen (15°)", "Q", true));
-            set(MenuAction::RotateRight, item(ui, icon::ARROW_CLOCKWISE, "Nach rechts drehen (15°)", "W", true));
+            set(MenuAction::RotateLeft, item(ui, icon::ARROW_COUNTER_CLOCKWISE, tr("Nach links drehen (15°)"), "Q", true));
+            set(MenuAction::RotateRight, item(ui, icon::ARROW_CLOCKWISE, tr("Nach rechts drehen (15°)"), "W", true));
             set(
                 MenuAction::ResetRotation,
-                item(ui, icon::ARROWS_COUNTER_CLOCKWISE, "Drehung zurücksetzen", "", self.loc.rotation_deg != 0.0),
+                item(ui, icon::ARROWS_COUNTER_CLOCKWISE, tr("Drehung zurücksetzen"), "", self.loc.rotation_deg != 0.0),
             );
             ui.separator();
             set(
                 MenuAction::AutoIterations(!self.settings.auto_iterations),
-                check(ui, self.settings.auto_iterations, "Iterationen automatisch", ""),
+                check(ui, self.settings.auto_iterations, tr("Iterationen automatisch"), ""),
             );
-            set(MenuAction::MoreIterations, item(ui, icon::PLUS, "Mehr Details (doppelte Iterationen)", "", true));
-            set(MenuAction::FewerIterations, item(ui, icon::MINUS, "Schneller (halbe Iterationen)", "", true));
+            set(MenuAction::MoreIterations, item(ui, icon::PLUS, tr("Mehr Details (doppelte Iterationen)"), "", true));
+            set(MenuAction::FewerIterations, item(ui, icon::MINUS, tr("Schneller (halbe Iterationen)"), "", true));
             ui.separator();
-            set(MenuAction::Settings, item(ui, icon::GEAR_SIX, "Einstellungen …", "", true));
+            set(MenuAction::Settings, item(ui, icon::GEAR_SIX, tr("Einstellungen …"), "", true));
         });
-        ui.menu_button(format!("{}  Navigation", icon::COMPASS), |ui| {
-            set(MenuAction::Back, item(ui, icon::ARROW_LEFT, "Zurück", "Rücktaste, Alt+←", self.history.can_back()));
-            set(MenuAction::Forward, item(ui, icon::ARROW_RIGHT, "Vor", "Alt+→, Strg+Y", self.history.can_forward()));
-            set(MenuAction::Home, item(ui, icon::HOUSE, "Gesamtansicht", "Pos1", true));
+        ui.menu_button(format!("{}  {}", icon::COMPASS, tr("Navigation")), |ui| {
+            set(
+                MenuAction::Back,
+                item(ui, icon::ARROW_LEFT, tr("Zurück"), tr("Rücktaste, Alt+←"), self.history.can_back()),
+            );
+            set(
+                MenuAction::Forward,
+                item(ui, icon::ARROW_RIGHT, tr("Vor"), tr("Alt+→, Strg+Y"), self.history.can_forward()),
+            );
+            set(MenuAction::Home, item(ui, icon::HOUSE, tr("Gesamtansicht"), tr("Pos1"), true));
             ui.separator();
-            set(MenuAction::ZoomIn, item(ui, icon::MAGNIFYING_GLASS_PLUS, "Hineinzoomen", "+, Mausrad", true));
-            set(MenuAction::ZoomOut, item(ui, icon::MAGNIFYING_GLASS_MINUS, "Herauszoomen", "−, Rechtsklick", true));
-            set(MenuAction::BoxZoom, item(ui, icon::SELECTION, "Rahmen aufziehen und hineinzoomen", "Umschalt+Ziehen", true));
-            ui.menu_button(format!("{}  Verschieben", icon::ARROWS_OUT_CARDINAL), |ui| {
-                set(MenuAction::Pan(1.0, 0.0), item(ui, icon::ARROW_LEFT, "Nach links", "←", true));
-                set(MenuAction::Pan(-1.0, 0.0), item(ui, icon::ARROW_RIGHT, "Nach rechts", "→", true));
-                set(MenuAction::Pan(0.0, 1.0), item(ui, icon::ARROW_UP, "Nach oben", "↑", true));
-                set(MenuAction::Pan(0.0, -1.0), item(ui, icon::ARROW_DOWN, "Nach unten", "↓", true));
-                theme::hint(ui, "Mit Umschalt: feiner. Oder einfach ziehen.");
+            set(MenuAction::ZoomIn, item(ui, icon::MAGNIFYING_GLASS_PLUS, tr("Hineinzoomen"), tr("+, Mausrad"), true));
+            set(
+                MenuAction::ZoomOut,
+                item(ui, icon::MAGNIFYING_GLASS_MINUS, tr("Herauszoomen"), tr("−, Rechtsklick"), true),
+            );
+            set(
+                MenuAction::BoxZoom,
+                item(ui, icon::SELECTION, tr("Rahmen aufziehen und hineinzoomen"), tr("Umschalt+Ziehen"), true),
+            );
+            ui.menu_button(format!("{}  {}", icon::ARROWS_OUT_CARDINAL, tr("Verschieben")), |ui| {
+                set(MenuAction::Pan(1.0, 0.0), item(ui, icon::ARROW_LEFT, tr("Nach links"), "←", true));
+                set(MenuAction::Pan(-1.0, 0.0), item(ui, icon::ARROW_RIGHT, tr("Nach rechts"), "→", true));
+                set(MenuAction::Pan(0.0, 1.0), item(ui, icon::ARROW_UP, tr("Nach oben"), "↑", true));
+                set(MenuAction::Pan(0.0, -1.0), item(ui, icon::ARROW_DOWN, tr("Nach unten"), "↓", true));
+                theme::hint(ui, tr("Mit Umschalt: feiner. Oder einfach ziehen."));
             });
             ui.separator();
             let info = self.loc.formula.info();
@@ -192,68 +217,89 @@ impl App {
                 item(
                     ui,
                     icon::FLOWER_LOTUS,
-                    if in_julia { "Julia-Modus verlassen" } else { "Julia-Modus (Bildmitte)" },
+                    if in_julia { tr("Julia-Modus verlassen") } else { tr("Julia-Modus (Bildmitte)") },
                     "J",
                     julia_ok,
                 ),
             );
             set(
                 MenuAction::PickJulia,
-                item(ui, icon::CURSOR_CLICK, "Julia-Menge zu einem Punkt wählen …", "Alt+Klick", julia_ok && !in_julia),
+                item(
+                    ui,
+                    icon::CURSOR_CLICK,
+                    tr("Julia-Menge zu einem Punkt wählen …"),
+                    tr("Alt+Klick"),
+                    julia_ok && !in_julia,
+                ),
             );
         });
-        ui.menu_button(format!("{}  Fraktal", icon::POLYGON), |ui| {
+        ui.menu_button(format!("{}  {}", icon::POLYGON, tr("Fraktal")), |ui| {
             for cat in Category::ALL {
-                ui.menu_button(cat.name_de(), |ui| {
+                ui.menu_button(tr(cat.name_de()), |ui| {
                     for f in FORMULAS.iter().filter(|f| f.category == cat) {
                         let on = f.id == self.loc.formula;
                         let g = if on { icon::RADIO_BUTTON } else { icon::CIRCLE };
-                        set(MenuAction::Formula(f.id), item(ui, g, f.name, "", true).on_hover_text(f.description));
+                        set(MenuAction::Formula(f.id), item(ui, g, tr(f.name), "", true).on_hover_text(tr(f.description)));
                     }
                 });
             }
             ui.separator();
-            set(MenuAction::Tab(Tab::Fractals), item(ui, icon::SQUARES_FOUR, "Vorschaubilder und Regler (Reiter „Fraktale“)", "", true));
+            set(
+                MenuAction::Tab(Tab::Fractals),
+                item(ui, icon::SQUARES_FOUR, tr("Vorschaubilder und Regler (Reiter „Fraktale“)"), "", true),
+            );
         });
-        ui.menu_button(format!("{}  Entdecken", icon::SPARKLE), |ui| {
+        ui.menu_button(format!("{}  {}", icon::SPARKLE, tr("Entdecken")), |ui| {
             self.discover_menu_items(ui, &mut extra);
             ui.separator();
             set(
                 MenuAction::ExpertMode,
-                check(ui, self.settings.expert_mode, "Expertenmodus (Perioden, Multiplikator)", ""),
+                check(ui, self.settings.expert_mode, tr("Expertenmodus (Perioden, Multiplikator)"), ""),
             );
             ui.separator();
-            set(MenuAction::Bookmark, item(ui, icon::BOOKMARK_SIMPLE, "Diesen Ort merken", "Strg+B", true));
-            set(MenuAction::Tab(Tab::Places), item(ui, icon::MAP_PIN, "Orte und meine Fundorte (Reiter „Orte“)", "", true));
+            set(MenuAction::Bookmark, item(ui, icon::BOOKMARK_SIMPLE, tr("Diesen Ort merken"), tr("Strg+B"), true));
+            set(
+                MenuAction::Tab(Tab::Places),
+                item(ui, icon::MAP_PIN, tr("Orte und meine Fundorte (Reiter „Orte“)"), "", true),
+            );
         });
-        ui.menu_button(format!("{}  Farben", icon::PALETTE), |ui| {
-            set(MenuAction::RandomColors, item(ui, icon::SHUFFLE, "Zufällige Farben", "R", true));
-            set(MenuAction::ColorCycle(!self.color_cycle), check(ui, self.color_cycle, "Farben laufen lassen", "Esc beendet"));
-            set(MenuAction::ReverseGradient, item(ui, icon::ARROWS_LEFT_RIGHT, "Verlauf umkehren", "", true));
-            ui.menu_button(format!("{}  Stile", icon::MAGIC_WAND), |ui| {
+        ui.menu_button(format!("{}  {}", icon::PALETTE, tr("Farben")), |ui| {
+            set(MenuAction::RandomColors, item(ui, icon::SHUFFLE, tr("Zufällige Farben"), "R", true));
+            set(
+                MenuAction::ColorCycle(!self.color_cycle),
+                check(ui, self.color_cycle, tr("Farben laufen lassen"), tr("Esc beendet")),
+            );
+            set(MenuAction::ReverseGradient, item(ui, icon::ARROWS_LEFT_RIGHT, tr("Verlauf umkehren"), "", true));
+            ui.menu_button(format!("{}  {}", icon::MAGIC_WAND, tr("Stile")), |ui| {
                 for look in fz_color::presets::looks() {
                     let on = self.coloring == look.coloring;
                     let g = if on { icon::RADIO_BUTTON } else { icon::CIRCLE };
-                    set(MenuAction::Look(look.key.to_string()), item(ui, g, look.name, "", true).on_hover_text(look.description));
+                    set(
+                        MenuAction::Look(look.key.to_string()),
+                        item(ui, g, tr(look.name), "", true).on_hover_text(tr(look.description)),
+                    );
                 }
             });
-            ui.menu_button(format!("{}  Vorlagen", icon::SWATCHES), |ui| {
+            ui.menu_button(format!("{}  {}", icon::SWATCHES, tr("Vorlagen")), |ui| {
                 egui::ScrollArea::vertical().max_height(420.0).show(ui, |ui| {
                     for grad in fz_color::presets::all().into_iter().chain(fz_color::presets::v2_gradients()) {
                         let on = self.coloring.gradient.name == grad.name;
                         let g = if on { icon::RADIO_BUTTON } else { icon::CIRCLE };
-                        set(MenuAction::Preset(grad.name.to_string()), item(ui, g, &grad.name, "", true));
+                        set(MenuAction::Preset(grad.name.to_string()), item(ui, g, tr(&grad.name), "", true));
                     }
                 });
             });
             ui.separator();
-            set(MenuAction::Tab(Tab::Colors), item(ui, icon::SLIDERS_HORIZONTAL, "Alle Farbeinstellungen (Reiter „Farben“)", "", true));
+            set(
+                MenuAction::Tab(Tab::Colors),
+                item(ui, icon::SLIDERS_HORIZONTAL, tr("Alle Farbeinstellungen (Reiter „Farben“)"), "", true),
+            );
         });
-        ui.menu_button(format!("{}  Hilfe", icon::QUESTION), |ui| {
-            set(MenuAction::Help, item(ui, icon::QUESTION, "Hilfe und Tastenkürzel", "F1", true));
-            set(MenuAction::StartHint, item(ui, icon::HAND_WAVING, "Willkommenshinweis zeigen", "", true));
-            set(MenuAction::Notices, item(ui, icon::FILE_HTML, "Lizenzhinweise öffnen", "", true));
-            set(MenuAction::About, item(ui, icon::INFO, "Über Fractalzoom", "", true));
+        ui.menu_button(format!("{}  {}", icon::QUESTION, tr("Hilfe")), |ui| {
+            set(MenuAction::Help, item(ui, icon::QUESTION, tr("Hilfe und Tastenkürzel"), "F1", true));
+            set(MenuAction::StartHint, item(ui, icon::HAND_WAVING, tr("Willkommenshinweis zeigen"), "", true));
+            set(MenuAction::Notices, item(ui, icon::FILE_HTML, tr("Lizenzhinweise öffnen"), "", true));
+            set(MenuAction::About, item(ui, icon::INFO, tr("Über Fractalzoom"), "", true));
         });
         if extra.is_some() {
             *act = extra;
@@ -316,12 +362,12 @@ impl App {
             }
             MenuAction::BoxZoom => {
                 self.canvas.mode = crate::app::CanvasMode::BoxZoom;
-                self.toasts.info("Ziehe jetzt im Bild einen Rahmen auf (Esc bricht ab).");
+                self.toasts.info(tr("Ziehe jetzt im Bild einen Rahmen auf (Esc bricht ab)."));
             }
             MenuAction::ToggleJulia => self.toggle_julia(),
             MenuAction::PickJulia => {
                 self.canvas.mode = crate::app::CanvasMode::PickJulia;
-                self.toasts.info("Klicke jetzt auf einen Punkt im Bild: Seine Julia-Menge wird gezeigt (Esc bricht ab).");
+                self.toasts.info(tr("Klicke jetzt auf einen Punkt im Bild: Seine Julia-Menge wird gezeigt (Esc bricht ab)."));
             }
             MenuAction::Formula(f) => {
                 if f != self.loc.formula || self.loc.julia.is_some() {
@@ -358,7 +404,7 @@ impl App {
                 if let Some(l) = fz_color::presets::looks().into_iter().find(|l| l.key == key) {
                     self.grad_edit.selected = None;
                     self.set_coloring(l.coloring);
-                    self.toasts.info(format!("Stil „{}“", l.name));
+                    self.toasts.info(trf!("Stil „{}“", tr(l.name)));
                 }
             }
             MenuAction::ReverseGradient => {
@@ -446,41 +492,42 @@ pub fn action_by_name(name: &str) -> Option<MenuAction> {
     })
 }
 
-/// Alle Menü-Aktionen mit Tastenkürzel, für die Hilfe (F1): (Gruppe, Funktion, Kürzel).
+/// Alle Menü-Aktionen mit Tastenkürzel, für die Hilfe (F1): (Gruppe, Funktion, Kürzel). Deutsche
+/// Schlüssel, angezeigt mit `tr`.
 pub const SHORTCUTS: &[(&str, &str, &str)] = &[
-    ("Datei", "Bild speichern", "Strg+S"),
-    ("Datei", "Ort öffnen (auch PNG)", "Strg+O"),
-    ("Datei", "Ort speichern unter", "Strg+Umschalt+S"),
-    ("Datei", "Ort kopieren / einfügen", "Strg+C / Strg+V"),
-    ("Ansicht", "Seitenleiste ein/aus", "P"),
-    ("Ansicht", "Vollbild", "F11"),
-    ("Ansicht", "Drehen links / rechts (15°)", "Q / W"),
-    ("Navigation", "Zoomen an der Mausposition", "Mausrad"),
-    ("Navigation", "Verschieben", "Ziehen, Pfeiltasten (Umschalt: fein)"),
-    ("Navigation", "4× hinein, Stelle in die Mitte", "Doppelklick"),
-    ("Navigation", "4× heraus", "Rechtsklick, Mittelklick"),
-    ("Navigation", "Hinein / heraus (2×)", "+ / −"),
-    ("Navigation", "Rahmen aufziehen", "Umschalt+Ziehen"),
-    ("Navigation", "Zurück / Vor", "Rücktaste, Alt+←, Strg+Z / Alt+→, Strg+Y"),
-    ("Navigation", "Gesamtansicht", "Pos1"),
-    ("Navigation", "Julia-Menge zu einem Punkt", "Alt+Klick"),
-    ("Navigation", "Julia-Modus an/aus", "J"),
-    ("Entdecken", "Vorschläge in der Nähe", "E"),
-    ("Entdecken", "Minibrot: Ziel wählen (Julia-Form, Form verdoppeln, Minibrot)", "M"),
-    ("Entdecken", "Zielwahl: Karte 1, 2, 3", "1 / 2 / 3"),
-    ("Entdecken", "Was ist hier? (Minibrots und Spiralen markieren)", "I"),
-    ("Entdecken", "Form verdoppeln (dann in die Form klicken)", "F"),
-    ("Entdecken", "Zum Spiralzentrum", "S"),
-    ("Entdecken", "Spiralflug an/aus", "Umschalt+S"),
-    ("Entdecken", "Interessant-Karte an/aus", "H"),
-    ("Entdecken", "Vielfalt-Galerie (viele verschiedene Stellen)", "G"),
-    ("Entdecken", "Autopilot an/aus", "A"),
-    ("Entdecken", "Autopilot: Gefällt mir / Zurück / Pause", "L / Rücktaste / Leertaste"),
-    ("Entdecken", "Symmetrie aufbauen (Vorschläge: 1–6)", "B"),
-    ("Entdecken", "Diesen Ort merken", "Strg+B"),
-    ("Farben", "Zufällige Farben", "R"),
-    ("Allgemein", "Dialog, Vorschläge, Modus oder Farbanimation beenden", "Esc"),
-    ("Hilfe", "Hilfe", "F1"),
+    (n_("Datei"), n_("Bild speichern"), n_("Strg+S")),
+    (n_("Datei"), n_("Ort öffnen (auch PNG)"), n_("Strg+O")),
+    (n_("Datei"), n_("Ort speichern unter"), n_("Strg+Umschalt+S")),
+    (n_("Datei"), n_("Ort kopieren / einfügen"), n_("Strg+C / Strg+V")),
+    (n_("Ansicht"), n_("Seitenleiste ein/aus"), n_("P")),
+    (n_("Ansicht"), n_("Vollbild"), n_("F11")),
+    (n_("Ansicht"), n_("Drehen links / rechts (15°)"), n_("Q / W")),
+    (n_("Navigation"), n_("Zoomen an der Mausposition"), n_("Mausrad")),
+    (n_("Navigation"), n_("Verschieben"), n_("Ziehen, Pfeiltasten (Umschalt: fein)")),
+    (n_("Navigation"), n_("4× hinein, Stelle in die Mitte"), n_("Doppelklick")),
+    (n_("Navigation"), n_("4× heraus"), n_("Rechtsklick, Mittelklick")),
+    (n_("Navigation"), n_("Hinein / heraus (2×)"), n_("+ / −")),
+    (n_("Navigation"), n_("Rahmen aufziehen"), n_("Umschalt+Ziehen")),
+    (n_("Navigation"), n_("Zurück / Vor"), n_("Rücktaste, Alt+←, Strg+Z / Alt+→, Strg+Y")),
+    (n_("Navigation"), n_("Gesamtansicht"), n_("Pos1")),
+    (n_("Navigation"), n_("Julia-Menge zu einem Punkt"), n_("Alt+Klick")),
+    (n_("Navigation"), n_("Julia-Modus an/aus"), n_("J")),
+    (n_("Entdecken"), n_("Vorschläge in der Nähe"), n_("E")),
+    (n_("Entdecken"), n_("Minibrot: Ziel wählen (Julia-Form, Form verdoppeln, Minibrot)"), n_("M")),
+    (n_("Entdecken"), n_("Zielwahl: Karte 1, 2, 3"), n_("1 / 2 / 3")),
+    (n_("Entdecken"), n_("Was ist hier? (Minibrots und Spiralen markieren)"), n_("I")),
+    (n_("Entdecken"), n_("Form verdoppeln (dann in die Form klicken)"), n_("F")),
+    (n_("Entdecken"), n_("Zum Spiralzentrum"), n_("S")),
+    (n_("Entdecken"), n_("Spiralflug an/aus"), n_("Umschalt+S")),
+    (n_("Entdecken"), n_("Interessant-Karte an/aus"), n_("H")),
+    (n_("Entdecken"), n_("Vielfalt-Galerie (viele verschiedene Stellen)"), n_("G")),
+    (n_("Entdecken"), n_("Autopilot an/aus"), n_("A")),
+    (n_("Entdecken"), n_("Autopilot: Gefällt mir / Zurück / Pause"), n_("L / Rücktaste / Leertaste")),
+    (n_("Entdecken"), n_("Symmetrie aufbauen (Vorschläge: 1–6)"), n_("B")),
+    (n_("Entdecken"), n_("Diesen Ort merken"), n_("Strg+B")),
+    (n_("Farben"), n_("Zufällige Farben"), n_("R")),
+    (n_("Allgemein"), n_("Dialog, Vorschläge, Modus oder Farbanimation beenden"), n_("Esc")),
+    (n_("Hilfe"), n_("Hilfe"), n_("F1")),
 ];
 
 #[cfg(test)]

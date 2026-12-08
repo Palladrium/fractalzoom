@@ -3,6 +3,8 @@
 use std::io::BufWriter;
 use std::path::Path;
 
+use fz_i18n::trf;
+
 /// Pixeldaten für [`write_png`].
 pub enum Pixels<'a> {
     Rgba8(&'a [u8]),
@@ -21,19 +23,19 @@ pub fn write_png(
     let expected = width as usize * height as usize * 4;
     match &pixels {
         Pixels::Rgba8(d) if d.len() != expected => {
-            return Err(format!("Bilddaten passen nicht ({} statt {expected})", d.len()));
+            return Err(trf!("Bilddaten passen nicht ({} statt {})", d.len(), expected));
         }
         Pixels::Rgba16(d) if d.len() != expected => {
-            return Err(format!("Bilddaten passen nicht ({} statt {expected})", d.len()));
+            return Err(trf!("Bilddaten passen nicht ({} statt {})", d.len(), expected));
         }
         _ => {}
     }
     if let Some(dir) = path.parent() {
-        std::fs::create_dir_all(dir).map_err(|e| format!("Ordner nicht anlegbar: {e}"))?;
+        std::fs::create_dir_all(dir).map_err(|e| trf!("Ordner nicht anlegbar: {}", e))?;
     }
     let tmp = path.with_extension("png.tmp");
     let res = (|| -> Result<(), String> {
-        let f = std::fs::File::create(&tmp).map_err(|e| format!("Datei nicht anlegbar: {e}"))?;
+        let f = std::fs::File::create(&tmp).map_err(|e| trf!("Datei nicht anlegbar: {}", e))?;
         let w = BufWriter::with_capacity(1 << 20, f);
         let mut enc = png::Encoder::new(w, width, height);
         enc.set_color(png::ColorType::Rgba);
@@ -61,7 +63,7 @@ pub fn write_png(
         Ok(())
     })();
     match res {
-        Ok(()) => std::fs::rename(&tmp, path).map_err(|e| format!("Umbenennen fehlgeschlagen: {e}")),
+        Ok(()) => std::fs::rename(&tmp, path).map_err(|e| trf!("Umbenennen fehlgeschlagen: {}", e)),
         Err(e) => {
             let _ = std::fs::remove_file(&tmp);
             Err(e)

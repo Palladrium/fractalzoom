@@ -41,6 +41,7 @@ use fz_core::{Location, RawImage};
 use fz_engine::{
     ImageFormat, ImageJob, ImageJobOptions, JobEvent, JobPriority, JobSubmitter, MinibrotTarget, NavEvent, TargetRequest,
 };
+use fz_i18n::{n_, tr, trf};
 
 use super::metrics::{self, ImageMetrics};
 
@@ -76,24 +77,25 @@ impl Structure {
     pub const ALL: [Structure; 5] =
         [Structure::Minibrot, Structure::Spiral, Structure::JuliaForm, Structure::Filament, Structure::Basin];
 
+    /// Deutscher Name (auch in `galerie.json`); in der Oberfläche mit `tr(..)` übersetzt.
     pub fn name_de(self) -> &'static str {
         match self {
-            Structure::Minibrot => "Minibrot",
-            Structure::Spiral => "Spirale",
-            Structure::JuliaForm => "Julia-Form",
-            Structure::Filament => "Fäden",
-            Structure::Basin => "Beckengrenze",
+            Structure::Minibrot => n_("Minibrot"),
+            Structure::Spiral => n_("Spirale"),
+            Structure::JuliaForm => n_("Julia-Form"),
+            Structure::Filament => n_("Fäden"),
+            Structure::Basin => n_("Beckengrenze"),
         }
     }
 
-    /// Erklärung für Laien (Tooltip).
+    /// Erklärung für Laien (Tooltip, in der Sprache der Oberfläche).
     pub fn tip(self) -> &'static str {
         match self {
-            Structure::Minibrot => "Stellen mit einer kleinen Kopie der ganzen Form (Insel)",
-            Structure::Spiral => "Stellen um ein Spiralzentrum: Das Bild dreht sich beim Zoomen endlos",
-            Structure::JuliaForm => "Symmetrische Formen um eine Mitte (verdoppelte Formen, Julia-Formen)",
-            Structure::Filament => "Feine Fäden, Verzweigungen und Ränder",
-            Structure::Basin => "Grenzen zwischen Einzugsgebieten (Newton-Fraktale und Verwandte)",
+            Structure::Minibrot => tr("Stellen mit einer kleinen Kopie der ganzen Form (Insel)"),
+            Structure::Spiral => tr("Stellen um ein Spiralzentrum: Das Bild dreht sich beim Zoomen endlos"),
+            Structure::JuliaForm => tr("Symmetrische Formen um eine Mitte (verdoppelte Formen, Julia-Formen)"),
+            Structure::Filament => tr("Feine Fäden, Verzweigungen und Ränder"),
+            Structure::Basin => tr("Grenzen zwischen Einzugsgebieten (Newton-Fraktale und Verwandte)"),
         }
     }
 
@@ -161,13 +163,13 @@ pub fn depth_class(zoom_log10: f64, start_log10: f64) -> u8 {
     DEPTH_BOUNDS_DEC.iter().filter(|b| d >= **b).count() as u8
 }
 
-/// Name einer Dimensionsklasse (Filter).
+/// Name einer Dimensionsklasse (Filter, in der Sprache der Oberfläche).
 pub fn dimension_name(c: u8) -> &'static str {
     match c {
-        0 => "ruhig",
-        1 => "ausgewogen",
-        2 => "reich",
-        _ => "sehr fein",
+        0 => tr("ruhig"),
+        1 => tr("ausgewogen"),
+        2 => tr("reich"),
+        _ => tr("sehr fein"),
     }
 }
 
@@ -198,18 +200,27 @@ pub enum Mutation {
 }
 
 impl Mutation {
+    /// Deutscher Name (Weg in `galerie.json`); Oberfläche: [`Mutation::display_name`].
     pub fn name_de(self) -> String {
         match self {
-            Mutation::Start => "Start".into(),
-            Mutation::Zoom => "Hinein".into(),
-            Mutation::Minibrot => "Minibrot".into(),
-            Mutation::Julia => "Julia-Form".into(),
+            Mutation::Start => n_("Start").into(),
+            Mutation::Zoom => n_("Hinein").into(),
+            Mutation::Minibrot => n_("Minibrot").into(),
+            Mutation::Julia => n_("Julia-Form").into(),
             Mutation::Shape(k) => format!("Form {}-fach", 1u32 << k.min(8)),
-            Mutation::Spiral => "Spirale".into(),
-            Mutation::Morph => "Morph".into(),
-            Mutation::Side => "Seitwärts".into(),
-            Mutation::Out => "Heraus".into(),
-            Mutation::Island => "Zur Insel".into(),
+            Mutation::Spiral => n_("Spirale").into(),
+            Mutation::Morph => n_("Morph").into(),
+            Mutation::Side => n_("Seitwärts").into(),
+            Mutation::Out => n_("Heraus").into(),
+            Mutation::Island => n_("Zur Insel").into(),
+        }
+    }
+
+    /// Name in der Sprache der Oberfläche (Weg in der Galerie).
+    pub fn display_name(self) -> String {
+        match self {
+            Mutation::Shape(k) => trf!("Form {}-fach", 1u32 << k.min(8)),
+            m => tr(&m.name_de()).to_string(),
         }
     }
 
@@ -358,14 +369,23 @@ pub struct Elite {
 }
 
 impl Elite {
-    /// Weg als Text („Start → Hinein → Minibrot“, gekürzt).
+    /// Weg als Text („Start → Hinein → Minibrot“, gekürzt), deutsch (`galerie.json`).
     pub fn path_text(&self) -> String {
-        let names: Vec<String> = self.path.iter().map(|m| m.name_de()).collect();
-        if names.len() <= 6 {
-            names.join(" → ")
-        } else {
-            format!("{} → … → {}", names[..2].join(" → "), names[names.len() - 3..].join(" → "))
-        }
+        join_path(self.path.iter().map(|m| m.name_de()).collect())
+    }
+
+    /// Weg als Text in der Sprache der Oberfläche (Galerie).
+    pub fn path_label(&self) -> String {
+        join_path(self.path.iter().map(|m| m.display_name()).collect())
+    }
+}
+
+/// Namen eines Wegs mit Pfeilen verbinden, lange Wege gekürzt.
+fn join_path(names: Vec<String>) -> String {
+    if names.len() <= 6 {
+        names.join(" → ")
+    } else {
+        format!("{} → … → {}", names[..2].join(" → "), names[names.len() - 3..].join(" → "))
     }
 }
 
@@ -541,9 +561,10 @@ pub struct RunStatus {
     pub evaluations: u32,
     pub elapsed_s: f64,
     pub budget: Budget,
+    /// Phase (deutscher Schlüssel; die Oberfläche übersetzt in `GalleryState::status`).
     pub phase: String,
     pub done: bool,
-    /// Warum der Lauf endete (Budget, abgebrochen, nichts zu verändern).
+    /// Warum der Lauf endete (Budget, abgebrochen, nichts zu verändern; deutscher Schlüssel wie `phase`).
     pub end_reason: String,
     /// Verworfene Kinder (leer, Rauschen, zu teuer, Doppel).
     pub rejected: u32,
@@ -572,14 +593,14 @@ impl GalleryRun {
     /// Startet einen Lauf; `archive` = vorhandenes Archiv zum Weitersuchen (sonst neu am Start).
     pub fn start(cfg: RunConfig, sub: JobSubmitter, archive: Option<Archive>) -> GalleryRun {
         let archive = Arc::new(Mutex::new(archive.unwrap_or_else(|| Archive::new(cfg.start.clone()))));
-        let status = Arc::new(Mutex::new(RunStatus { budget: cfg.budget, phase: "Start".into(), ..Default::default() }));
+        let status = Arc::new(Mutex::new(RunStatus { budget: cfg.budget, phase: n_("Start").into(), ..Default::default() }));
         let cancel = Arc::new(AtomicBool::new(false));
         let (a, s, c) = (archive.clone(), status.clone(), cancel.clone());
         let spawned = std::thread::Builder::new().name("fz-vielfalt".into()).spawn(move || {
             let res = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(&cfg, &sub, &a, &s, &c)));
             let mut st = s.lock().unwrap_or_else(|e| e.into_inner());
             if res.is_err() {
-                st.end_reason = "interner Fehler".into();
+                st.end_reason = n_("interner Fehler").into();
             }
             st.done = true;
         });
@@ -631,18 +652,18 @@ fn run(cfg: &RunConfig, sub: &JobSubmitter, archive: &Mutex<Archive>, status: &M
     let deadline = t0 + Duration::from_secs_f64(cfg.budget.seconds.max(1.0));
     // Startbild (nur bei leerem Archiv)
     if archive.lock().map(|a| a.is_empty()).unwrap_or(true) {
-        set_phase(status, "Startbild bewerten");
+        set_phase(status, n_("Startbild bewerten"));
         let kids = vec![Child { loc: cfg.start.clone(), mutation: Mutation::Start, path: vec![Mutation::Start] }];
         evaluate_batch(kids, cfg, sub, archive, status, cancel, deadline, start_log10, t0);
     }
     let mut empty_rounds = 0;
     loop {
         if cancel.load(Ordering::Relaxed) {
-            finish(status, "abgebrochen", t0);
+            finish(status, n_("abgebrochen"), t0);
             return;
         }
         if status.lock().map(|s| over(&s)).unwrap_or(true) {
-            finish(status, "Budget erreicht", t0);
+            finish(status, n_("Budget erreicht"), t0);
             return;
         }
         // Eltern: zufällige besetzte Zellen
@@ -669,10 +690,10 @@ fn run(cfg: &RunConfig, sub: &JobSubmitter, archive: &Mutex<Archive>, status: &M
             }
         };
         if parents.is_empty() {
-            finish(status, "Hier gibt es nichts zu verändern (das Startbild ist leer oder nur Rauschen)", t0);
+            finish(status, n_("Hier gibt es nichts zu verändern (das Startbild ist leer oder nur Rauschen)"), t0);
             return;
         }
-        set_phase(status, "Stellen verändern");
+        set_phase(status, n_("Stellen verändern"));
         let jobs: Vec<(Elite, Mutation, u64)> =
             parents.into_iter().map(|p| (p, choose_mutation(&mut rng, structural), rng.next_u64())).collect();
         let kids: Vec<Child> = std::thread::scope(|s| {
@@ -690,13 +711,13 @@ fn run(cfg: &RunConfig, sub: &JobSubmitter, archive: &Mutex<Archive>, status: &M
         if n_kids == 0 {
             empty_rounds += 1;
             if empty_rounds > 40 {
-                finish(status, "Keine neuen Stellen mehr gefunden", t0);
+                finish(status, n_("Keine neuen Stellen mehr gefunden"), t0);
                 return;
             }
             continue;
         }
         empty_rounds = 0;
-        set_phase(status, "Bilder rechnen und bewerten");
+        set_phase(status, n_("Bilder rechnen und bewerten"));
         evaluate_batch(kids, cfg, sub, archive, status, cancel, deadline, start_log10, t0);
     }
 }
@@ -705,7 +726,7 @@ fn finish(status: &Mutex<RunStatus>, reason: &str, t0: Instant) {
     if let Ok(mut st) = status.lock() {
         st.end_reason = reason.to_string();
         st.elapsed_s = t0.elapsed().as_secs_f64();
-        st.phase = "fertig".into();
+        st.phase = n_("fertig").into();
     }
 }
 
